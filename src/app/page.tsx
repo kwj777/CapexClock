@@ -4,9 +4,12 @@ import ForecastMockup from "@/components/ForecastMockup";
 import SignupForm from "@/components/SignupForm";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { pageMetadata } from "@/lib/metadata";
-import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
+import { SITE_DESCRIPTION } from "@/lib/site";
 
-export const metadata: Metadata = pageMetadata({ title: SITE_TITLE, description: SITE_DESCRIPTION, path: "/" });
+// The home page's own title. Other pages keep the site-wide default title from the layout.
+const HOME_TITLE = "CapEx Reserve Calculator for Landlords | CapexClock";
+
+export const metadata: Metadata = pageMetadata({ title: HOME_TITLE, description: SITE_DESCRIPTION, path: "/" });
 
 const PROBLEMS = [
   {
@@ -15,7 +18,7 @@ const PROBLEMS = [
   },
   {
     title: "Your PM software tracks rent, not roofs",
-    body: "It knows who paid in March. It has no idea your boiler is 22 years old.",
+    body: "It knows who paid in March. It has no idea your boiler is 22 years old. CapexClock works alongside your PM software, with nothing to connect.",
   },
   {
     title: "You find out when a tenant calls",
@@ -97,7 +100,7 @@ function CtaButton({ className = "" }: { className?: string }) {
       href="/capex-calculator"
       className={`inline-flex items-center justify-center rounded-lg bg-amber-500 px-6 py-3 text-base font-semibold text-slate-950 shadow-sm transition hover:bg-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 ${className}`}
     >
-      Try the free calculator
+      Get my monthly reserve number (free, no signup)
     </Link>
   );
 }
@@ -117,7 +120,7 @@ export default function Home() {
         <section className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pb-20 pt-10 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:pt-16">
           <div>
             <h1 className="text-4xl font-semibold tracking-tight text-balance text-slate-950 dark:text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
-              Know when every system in your building runs out.
+              Know exactly how much to reserve for capex, per unit, every month.
             </h1>
             <p className="mt-6 max-w-xl text-lg text-pretty text-slate-600 dark:text-slate-300">
               CapexClock turns your building&apos;s roofs, HVAC, and water heaters into a
@@ -126,7 +129,7 @@ export default function Home() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <CtaButton />
-              <span className="text-sm text-slate-500 dark:text-slate-400">For landlords with 1–50 units</span>
+              <span className="text-sm text-slate-500 dark:text-slate-400">For self-managing landlords, from one rental to 100+ units</span>
             </div>
           </div>
           <ForecastMockup />
@@ -146,6 +149,11 @@ export default function Home() {
                 </div>
               ))}
             </div>
+            <p className="mt-10 max-w-3xl text-lg text-pretty text-slate-700 dark:text-slate-300">
+              Still reserving a flat 5–10% of rent? That rule ignores how old your roof, boiler and water heaters
+              actually are. CapexClock builds your reserve from your building&apos;s real components and install years,
+              so you can see whether your number is too low before a big bill proves it.
+            </p>
           </div>
         </section>
 
@@ -163,6 +171,23 @@ export default function Home() {
               </li>
             ))}
           </ol>
+          <div className="mt-12 max-w-3xl rounded-xl bg-slate-50 p-6 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+            <h3 className="font-semibold text-slate-950 dark:text-white">Where the numbers come from</h3>
+            <p className="mt-2 text-slate-600 dark:text-slate-400">
+              Each component starts with a typical lifespan range, and the forecast uses the middle of it until you
+              change it for your building. The calculator works out your reserve only from the replacement costs you enter, in
+              today&apos;s dollars with no inflation: the smallest monthly amount that has enough saved for each
+              replacement by the year it&apos;s due. The typical cost ranges we show for comparison come from published
+              cost guides, named on each{" "}
+              <Link
+                href="/lifespan"
+                className="font-medium text-amber-700 underline underline-offset-2 hover:text-amber-800 dark:text-amber-400"
+              >
+                component&apos;s lifespan page
+              </Link>
+              .
+            </p>
+          </div>
           <div className="mt-12">
             <CtaButton />
           </div>
@@ -210,7 +235,7 @@ export default function Home() {
         <section id="signup" className="scroll-mt-8 bg-slate-950 dark:border-y dark:border-slate-800 dark:bg-slate-900">
           <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2">
             <div className="text-white">
-              <h2 className="text-3xl font-semibold tracking-tight">Get early access to what&apos;s next</h2>
+              <h2 className="text-3xl font-semibold tracking-tight">Using the calculator? Get reminders before something&apos;s due</h2>
               <p className="mt-4 max-w-md text-lg text-slate-300">
                 The calculator is free to use today. We&apos;re deciding what to build next, like replacement
                 reminders and a condition report for lenders and buyers. Join the list to hear first. Your
