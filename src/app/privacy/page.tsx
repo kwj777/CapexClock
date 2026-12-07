@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 // Keep this page in step with what the code does (src/lib/analytics.ts,
 // netlify/edge-functions/posthog-relay.ts, src/lib/supabase, src/components/SignupForm.tsx, src/components/paid,
 // src/lib/turnstile.ts, the Stripe links in src/lib/paid-ideas.ts) whenever those change.
-const UPDATED = "November 27, 2026";
+const UPDATED = "December 7, 2026";
 
 // The sign-in check is mentioned only on deploys that have it switched on.
 const CAPTCHA_ON = turnstileSiteKey(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) !== null;
@@ -142,7 +142,9 @@ export default function PrivacyPage() {
               If a link with tracking tags (&ldquo;UTM tags&rdquo;, for example on one of our posts) or another website
               brought you here, your browser also remembers that for 30 days. When you make an account, we send those
               tags, your account&apos;s random ID and the date (never your email) to our own marketing tool, so we can
-              see which posts bring owners in.
+              see which posts bring owners in. On each day you use the app while signed in, we also send that tool your
+              account&apos;s random ID (never your email), so we can count how many owners use CapexClock each week and
+              month.
             </p>
             <p className="mt-3">
               Analytics go to PostHog through capexclock.com rather than straight to PostHog, so we don&apos;t lose
