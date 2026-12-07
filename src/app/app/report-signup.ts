@@ -1,7 +1,7 @@
 "use server";
 
 import { CAME_FROM_FIELDS, cleanTag, type CameFromField } from "@/lib/came-from";
-import { reportSignup } from "@/lib/gosocially";
+import { reportActive, reportSignup } from "@/lib/gosocially";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -30,4 +30,17 @@ export async function reportSignupAction(input: { cameFrom?: Record<string, unkn
     tester: input?.tester === true,
   });
   return sent ? user.id : null;
+}
+
+/**
+ * Tells GoSocially the signed-in owner used CapexClock today (active users).
+ * TrackWelcome calls it at most once a day per browser. True once GoSocially
+ * has it, so the browser stops asking until tomorrow.
+ */
+export async function reportActiveAction(input: { tester?: boolean }): Promise<boolean> {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  const user = data.user;
+  if (!user) return false;
+  return reportActive(user.id, input?.tester === true);
 }

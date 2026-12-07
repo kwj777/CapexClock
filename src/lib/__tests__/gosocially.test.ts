@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, jest } from "@jest/globals";
-import { reportSignup, signupBody, SOURCE_WINDOW_MS } from "../gosocially";
+import { ACTIVE_URL, activeBody, reportActive, reportSignup, signupBody, SOURCE_WINDOW_MS } from "../gosocially";
 
 const NOW = Date.parse("2026-11-27T12:00:00Z");
 const base = { userId: "u-1", firstSignInAt: "2026-11-26T12:00:00Z", cameFrom: { utm_source: "gosocially", utm_content: "linkedin" } };
@@ -41,5 +41,33 @@ describe("reportSignup", () => {
     global.fetch = jest.fn<typeof fetch>().mockRejectedValue(new TypeError("offline"));
     jest.spyOn(console, "error").mockImplementation(() => {});
     expect(await reportSignup(base, "k".repeat(40))).toBe(false);
+  });
+});
+
+describe("reportActive", () => {
+  const realFetch = global.fetch;
+  afterEach(() => {
+    global.fetch = realFetch;
+  });
+
+  it("sends only the account id, or a test flag", () => {
+    expect(activeBody("u-1")).toEqual({ id: "u-1" });
+    expect(activeBody("u-1", true)).toEqual({ id: "u-1", tester: true });
+  });
+
+  it("sends nothing without a key", async () => {
+    const fetchMock = jest.fn<typeof fetch>();
+    global.fetch = fetchMock;
+    expect(await reportActive("u-1", false, "")).toBe(false);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("posts to the active-users webhook and never throws", async () => {
+    const fetchMock = jest.fn<typeof fetch>().mockResolvedValue(new Response("{}", { status: 200 }));
+    global.fetch = fetchMock;
+    expect(await reportActive("u-1", false, "k".repeat(40))).toBe(true);
+    expect(fetchMock.mock.calls[0][0]).toBe(ACTIVE_URL);
+    global.fetch = jest.fn<typeof fetch>().mockRejectedValue(new Error("down"));
+    expect(await reportActive("u-1", false, "k".repeat(40))).toBe(false);
   });
 });

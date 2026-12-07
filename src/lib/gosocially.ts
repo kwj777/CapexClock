@@ -15,6 +15,7 @@ import type { CameFromField } from "./came-from";
  */
 
 export const SIGNUP_URL = "https://gosocially.netlify.app/.netlify/functions/signup";
+export const ACTIVE_URL = "https://gosocially.netlify.app/.netlify/functions/active";
 
 /** Accounts first signed in longer ago than this get no link tags: today's visit didn't bring them. */
 export const SOURCE_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
@@ -54,6 +55,35 @@ export async function reportSignup(signup: AccountSignup, key = process.env.GOSO
     return response.ok;
   } catch (problem) {
     console.error(`[gosocially] Couldn't report a new account: ${problem instanceof Error ? problem.name : "error"}`);
+    return false;
+  }
+}
+
+/** What's sent to GoSocially when a signed-in owner opens the app. */
+export function activeBody(userId: string, tester = false): Record<string, unknown> {
+  return tester ? { id: userId, tester: true } : { id: userId };
+}
+
+/**
+ * Tells GoSocially a signed-in owner used CapexClock today, for its 30-day,
+ * weekly and monthly active-users report. Sent at most once a day per browser
+ * (TrackWelcome). Only the account's random id; GoSocially keeps a scrambled
+ * copy. Never throws; false when nothing reached GoSocially.
+ */
+export async function reportActive(userId: string, tester = false, key = process.env.GOSOCIALLY_SIGNUP_KEY?.trim()): Promise<boolean> {
+  if (!key || !userId) return false;
+  try {
+    const response = await fetch(ACTIVE_URL, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
+      body: JSON.stringify(activeBody(userId, tester)),
+      signal: AbortSignal.timeout(5000),
+      cache: "no-store",
+    });
+    if (!response.ok) console.error(`[gosocially] Couldn't report an active owner: HTTP ${response.status}`);
+    return response.ok;
+  } catch (problem) {
+    console.error(`[gosocially] Couldn't report an active owner: ${problem instanceof Error ? problem.name : "error"}`);
     return false;
   }
 }
