@@ -14,6 +14,7 @@ import {
 } from "../phrasing";
 
 const bySlug = (s: string) => COMPONENT_LIBRARY.find((c) => c.slug === s)!;
+const HAND_WRITTEN = new Set(["laminate-countertops"]);
 const added = (name: string, category = "Other"): LibraryComponent => ({
   slug: "new-thing",
   category,
@@ -111,10 +112,22 @@ describe("lifespan titles and descriptions", () => {
     for (const c of COMPONENT_LIBRARY) {
       const title = lifespanTitle(c);
       expect(title.length).toBeLessThanOrEqual(MAX_TITLE_LENGTH);
-      expect(title).toContain(`${c.lifeLow}–${c.lifeHigh} Years`);
       const description = lifespanDescription(c, notesFor(c.slug) !== undefined);
       expect(description.length).toBeLessThanOrEqual(MAX_DESCRIPTION_LENGTH);
+      // A hand-written title names what the page adds instead; its description keeps the range.
+      if (HAND_WRITTEN.has(c.slug)) expect(description).toContain(`${c.lifeLow} to ${c.lifeHigh} years`);
+      else expect(title).toContain(`${c.lifeLow}–${c.lifeHigh} Years`);
     }
+  });
+
+  it("uses the hand-written title and description for laminate countertops", () => {
+    const item = bySlug("laminate-countertops");
+    expect(lifespanTitle(item)).toBe("How Long Do Laminate Countertops Last? Signs, Care & Cost");
+    expect(lifespanDescription(item, true)).toBe(
+      "Laminate countertops typically last 10 to 20 years, less with hot pans, knives and a leaky sink seam. See the signs they're done and what a new top costs.",
+    );
+    // A range edited in the dashboard still shows in the description.
+    expect(lifespanDescription({ ...item, lifeLow: 12, lifeHigh: 18 }, true)).toContain("last 12 to 18 years");
   });
 
   it("adds the brand only when it fits and falls back to a shorter form", () => {

@@ -13,9 +13,9 @@ import { CONDITION_TEXT } from "@/verticals/landlord";
 import { FAQ, faqJsonLd } from "./faq";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Free CapEx Spreadsheet Template for Rentals | CapexClock",
+  title: "Free CapEx Tracking Spreadsheet for Rentals (Excel Template)",
   description:
-    "Free CapEx spreadsheet for Excel or Google Sheets, with a filled-in example. List your roof, HVAC and more, then import it for a monthly reserve per door.",
+    "Free CapEx tracking spreadsheet for rentals: download the Excel template (works in Google Sheets) with a filled-in example. Nothing to install, no signup.",
   path: "/capex-spreadsheet-template",
 });
 
@@ -38,7 +38,7 @@ export default async function SpreadsheetTemplatePage() {
       <main id="main" className="flex-1">
         <div className="mx-auto w-full max-w-6xl px-4 pb-20 pt-6 sm:px-6">
           <h1 className="text-3xl font-semibold tracking-tight text-balance text-slate-950 sm:text-4xl dark:text-white">
-            CapEx spreadsheet template for rental properties
+            Free CapEx tracking spreadsheet template for rental properties
           </h1>
           <p className="mt-3 max-w-2xl text-lg text-pretty text-slate-600 dark:text-slate-300">
             One row for each big item you&apos;ll replace someday, with when it went in, how long it lasts and what it
@@ -97,6 +97,11 @@ export default async function SpreadsheetTemplatePage() {
               The template has {FORMAT_COLUMNS.length} columns. For a forecast, each row needs a Component and a Cost each,
               and a Useful life for anything we don&apos;t know by name. Leave Install year blank to use the year built,
               and leave Quantity blank on anything counted per unit to use the unit count. The rest make it more useful.
+              Typical lifespans for each item are in our{" "}
+              <Link href="/lifespan" className={link}>
+                lifespan chart
+              </Link>
+              .
             </p>
             <dl className="mt-6 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
               {FORMAT_COLUMNS.map((c) => (
@@ -189,6 +194,33 @@ export default async function SpreadsheetTemplatePage() {
             <SetupOffer where="template_page" id="setup-offer" className="mt-6 scroll-mt-6" />
           </section>
 
+          <section className="mt-16 max-w-3xl" aria-labelledby="tracking-heading">
+            <h2 id="tracking-heading" className={sectionHeading}>
+              Tracking replacements as they happen
+            </h2>
+            <p className="mt-3 text-slate-600 dark:text-slate-400">
+              When you replace something, change its Install year to this year and its Cost each to what you actually
+              paid. Put the date, contractor and invoice number in Notes. Next year&apos;s forecast then starts from the
+              real replacement, not the old guess. If you use the calculator, download your component list, make the
+              changes there and import it again; rows update in place.
+            </p>
+          </section>
+
+          <section className="mt-14 max-w-3xl" aria-labelledby="no-install-heading">
+            <h2 id="no-install-heading" className={sectionHeading}>
+              A spreadsheet, not software to install
+            </h2>
+            <p className="mt-3 text-slate-600 dark:text-slate-400">
+              The template is a plain Excel file that opens in Excel, Google Sheets and Numbers. If you want the
+              forecast worked out for you, the free{" "}
+              <Link href="/capex-calculator" className={link}>
+                CapEx calculator
+              </Link>{" "}
+              runs in your browser: there&apos;s nothing to download or install, and your sheet is read in your
+              browser, not uploaded.
+            </p>
+          </section>
+
           <section className="mt-16 max-w-3xl" aria-labelledby="faq-heading">
             <h2 id="faq-heading" className={sectionHeading}>
               Questions about the template
@@ -216,7 +248,15 @@ export default async function SpreadsheetTemplatePage() {
             <Link href="/lifespan" className={link}>
               typical lifespans
             </Link>{" "}
-            for {library.length} building components.
+            for {library.length} building components. Not sure how much to save? Read{" "}
+            <Link href="/blog/how-much-to-set-aside-for-capex-on-a-rental" className={link}>
+              how much to set aside for CapEx on a rental
+            </Link>
+            , and check{" "}
+            <Link href="/blog/how-long-do-rental-property-systems-last" className={link}>
+              how long common systems last
+            </Link>
+            .
           </p>
         </div>
       </main>

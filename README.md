@@ -264,6 +264,11 @@ When a new file appears in `supabase/migrations`, run it once on the live projec
   runs, everything else still saves and a saved property's buffer goes back to none. It needs
   0002 and 0004 first. It's safe to run again. Don't run 0002 or 0004 again after it: that
   brings back a save that ignores the buffer. If that happens, run 0007 again.
+- `0008_laminate_lifespan.sql`: changes laminate countertops from 15 to 20 years to 10 to 20
+  (Kevin, December 8, 2026), so the calculator's default for them moves from 17 to 15 years and
+  their /lifespan page says 10 to 20. It only changes the row if it still says 15 to 20, so an edit
+  made in the dashboard stays. Saved properties keep the useful life they were saved with. It's
+  safe to run again. Until it runs, the live site keeps showing 15 to 20.
 
 The component library can be edited under **Table Editor → component_library**. The calculators and
 the /lifespan pages read it from Supabase and pick up edits within an hour. A new row gets its

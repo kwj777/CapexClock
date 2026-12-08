@@ -103,6 +103,16 @@ export default async function CapexCalculatorPage() {
               ))}
             </dl>
             <p className="mt-8 text-slate-600 dark:text-slate-300">
+              For the reasoning behind the monthly number and a worked example, see{" "}
+              <Link
+                href="/blog/how-much-to-set-aside-for-capex-on-a-rental"
+                className="font-medium text-amber-700 underline underline-offset-2 hover:text-amber-800 dark:text-amber-400"
+              >
+                how much to set aside for CapEx on a rental
+              </Link>
+              .
+            </p>
+            <p className="mt-4 text-slate-600 dark:text-slate-300">
               Want a reminder before something comes due?{" "}
               <Link href="/#signup" className="font-medium text-amber-700 underline underline-offset-2 hover:text-amber-800 dark:text-amber-400">
                 Get early access to reminders

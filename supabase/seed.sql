@@ -22,7 +22,7 @@ values
   ('luxury-vinyl-plank', 'Flooring', 'Luxury vinyl plank', 15, 25, 'per_sq_ft', 14, 4, 8, 'sq_ft'),
   ('interior-paint', 'Interior', 'Interior paint (turnover)', 3, 7, 'per_unit', 15, 1800, 3600, 'apartment'),
   ('kitchen-cabinets', 'Interior', 'Kitchen cabinets', 20, 30, 'per_unit', 16, 2000, 6000, 'apartment'),
-  ('laminate-countertops', 'Interior', 'Laminate countertops', 15, 20, 'per_unit', 17, 500, 1500, 'apartment'),
+  ('laminate-countertops', 'Interior', 'Laminate countertops', 10, 20, 'per_unit', 17, 500, 1500, 'apartment'),
   ('vinyl-windows', 'Exterior', 'Windows (vinyl)', 20, 30, 'per_unit', 18, 3200, 7200, 'apartment'),
   ('exterior-paint', 'Exterior', 'Exterior paint', 7, 10, 'per_building', 19, 900, 2800, 'apartment'),
   ('vinyl-siding', 'Exterior', 'Vinyl siding', 20, 40, 'per_building', 20, 1600, 3200, 'apartment'),

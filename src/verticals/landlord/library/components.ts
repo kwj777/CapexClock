@@ -42,7 +42,7 @@ export const COMPONENT_LIBRARY: LibraryComponent[] = [
   { slug: "luxury-vinyl-plank", category: "Flooring", name: "Luxury vinyl plank", lifeLow: 15, lifeHigh: 25, unitLabel: "per_sq_ft" },
   { slug: "interior-paint", category: "Interior", name: "Interior paint (turnover)", lifeLow: 3, lifeHigh: 7, unitLabel: "per_unit" },
   { slug: "kitchen-cabinets", category: "Interior", name: "Kitchen cabinets", lifeLow: 20, lifeHigh: 30, unitLabel: "per_unit" },
-  { slug: "laminate-countertops", category: "Interior", name: "Laminate countertops", lifeLow: 15, lifeHigh: 20, unitLabel: "per_unit" },
+  { slug: "laminate-countertops", category: "Interior", name: "Laminate countertops", lifeLow: 10, lifeHigh: 20, unitLabel: "per_unit" },
   { slug: "vinyl-windows", category: "Exterior", name: "Windows (vinyl)", lifeLow: 20, lifeHigh: 30, unitLabel: "per_unit" },
   { slug: "exterior-paint", category: "Exterior", name: "Exterior paint", lifeLow: 7, lifeHigh: 10, unitLabel: "per_building" },
   { slug: "vinyl-siding", category: "Exterior", name: "Vinyl siding", lifeLow: 20, lifeHigh: 40, unitLabel: "per_building" },

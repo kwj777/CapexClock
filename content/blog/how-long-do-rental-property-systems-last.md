@@ -73,7 +73,7 @@ Once you have an age and a typical lifespan for each system, you can see roughly
 1. **Something is closer than you thought.** Often a water heater or an AC unit that's quietly near the end.
 2. **Several things line up in the same few years.** Systems installed together tend to wear out together, which can make for one very expensive stretch.
 
-Seeing that ahead of time is the whole point. It gives you years, not days, to set money aside.
+Seeing that ahead of time is the whole point. It gives you years, not days, to set money aside. Once you know the ages, here's [how much to set aside each month](/blog/how-much-to-set-aside-for-capex-on-a-rental).
 
 If you'd like help with that step, the free [CapEx calculator](/capex-calculator) takes each system's age and cost and lays out a 10-year replacement forecast with a monthly reserve number.
 
