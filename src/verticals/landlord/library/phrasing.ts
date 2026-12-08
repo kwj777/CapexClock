@@ -148,8 +148,27 @@ export function relatedHeading(category: string): string {
 export const MAX_TITLE_LENGTH = 60;
 export const MAX_DESCRIPTION_LENGTH = 155;
 
+/**
+ * Hand-written search titles and descriptions for pages that rank for a question the generated
+ * ones answer too briefly. The description takes the range from the library, so an edit in the
+ * dashboard still shows; one that no longer fits falls back to the generated text.
+ */
+const SEARCH_OVERRIDES: Record<string, { title: string; description: (item: LibraryComponent) => string }> = {
+  "laminate-countertops": {
+    title: "How Long Do Laminate Countertops Last? Signs, Care & Cost",
+    description: (item) =>
+      `Laminate countertops typically last ${item.lifeLow} to ${item.lifeHigh} years, less with hot pans, knives and a leaky sink seam. See the signs they're done and what a new top costs.`,
+  },
+};
+
+function searchOverride(item: LibraryComponent) {
+  return Object.prototype.hasOwnProperty.call(SEARCH_OVERRIDES, item.slug) ? SEARCH_OVERRIDES[item.slug] : undefined;
+}
+
 /** Keeps the year range in view: the brand only if it fits, a shorter form if the question doesn't. */
 export function lifespanTitle(item: LibraryComponent): string {
+  const override = searchOverride(item)?.title;
+  if (override && override.length <= MAX_TITLE_LENGTH) return override;
   const { noun, plural } = subjectFor(item);
   const years = `${item.lifeLow}–${item.lifeHigh} Years`;
   const question = `How Long ${plural ? "Do" : "Does"} ${titleCase(noun)} Last? (${years})`;
@@ -174,6 +193,8 @@ function shorten(text: string, max: number): string {
 
 /** Mentions what shortens its life and the end-of-life signs only when the page shows them. */
 export function lifespanDescription(item: LibraryComponent, hasNotes: boolean): string {
+  const override = searchOverride(item)?.description(item);
+  if (override && override.length <= MAX_DESCRIPTION_LENGTH) return override;
   const { noun, plural } = subjectFor(item);
   const lead = `${capitalize(noun)} typically ${plural ? "last" : "lasts"} ${item.lifeLow} to ${item.lifeHigh} years.`;
   const them = plural ? "them" : "it";

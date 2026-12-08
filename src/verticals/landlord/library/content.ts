@@ -14,6 +14,10 @@ export interface LifespanNotes {
   rental?: string;
   /** When a repair is enough and when it's time to replace. General guidance, not a quote. */
   repairOrReplace?: string;
+  /** Habits that make it last longer, for owners and tenants. */
+  care?: string;
+  /** How it compares with the alternatives an owner might choose instead. No numbers the library can't back. */
+  compare?: { heading: string; text: string };
 }
 
 export const LIFESPAN_NOTES: Record<string, LifespanNotes> = {
@@ -131,6 +135,11 @@ export const LIFESPAN_NOTES: Record<string, LifespanNotes> = {
     signs: ["Swelling at seams or around the sink", "Chips and burns", "Lifting edges", "Stains that don't come out"],
     rental: "Tenants put hot pans and knives straight on laminate, and water at the sink seam does the most damage. A good sink seal and caulk at every turnover help.",
     repairOrReplace: "Small chips and loose edges can be fixed, but swelling at seams and burns can't be undone. Laminate is inexpensive, so replacing is usually better than extensive repairs.",
+    care: "Use trivets and cutting boards, since heat and knives cause most damage. Keep the seal around the sink and backsplash tight and recaulk at every turnover. Clean with mild soap, not abrasive powders, which dull the surface. Wipe up standing water at seams quickly.",
+    compare: {
+      heading: "Laminate vs other countertops in a rental",
+      text: "Laminate costs much less than quartz, granite or solid surface and is quick to replace between tenants, which is why it's common in rentals. Stone and quartz last far longer and stand up to heat better, so they can make sense in a higher-rent unit where you'd otherwise replace laminate more than once while you own it.",
+    },
   },
   "vinyl-windows": {
     factors: ["Sun exposure", "Seal and glazing quality", "Installation and flashing", "Operating hardware wear"],

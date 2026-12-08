@@ -156,7 +156,9 @@ describe("the quick estimate", () => {
     for (let yearBuilt = EARLIEST_YEAR_BUILT; yearBuilt <= 2026; yearBuilt++) {
       const { perUnit } = quickEstimate(systems, TICKED_BY_DEFAULT, 12, yearBuilt, 2026, true)!;
       expect(roundEstimate(perUnit.low)).toBeGreaterThanOrEqual(125);
-      expect(roundEstimate(perUnit.high)).toBeLessThanOrEqual(395);
+      // typical-costs.md gave $395 at most. Laminate countertops moving from 15–20 to 10–20 years
+      // (Kevin, December 8, 2026) raises the busiest year built to $400.
+      expect(roundEstimate(perUnit.high)).toBeLessThanOrEqual(400);
     }
   });
 

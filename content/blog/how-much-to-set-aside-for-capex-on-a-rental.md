@@ -1,7 +1,8 @@
 ---
-title: How much should you set aside for CapEx on a rental property?
-description: Rules of thumb like 5% or 10% of rent are a start, but your roof and HVAC don't know your rent. Here's how to work out a CapEx number from your actual building.
+title: How Much to Set Aside for CapEx on a Rental (5% or 10%?)
+description: Is 5% or 10% of rent enough for CapEx? Work out a monthly reserve from your roof, HVAC and water heater instead, with a worked example and free calculator.
 date: 2026-11-10
+updated: 2026-12-08
 ---
 
 Ask ten landlords how much to set aside for capital expenditures and you'll hear "5% of rent," "10% of rent," "$100 a door," and "whatever's left." All of them can be right for someone. None of them is based on the thing that actually breaks: your building.
@@ -24,13 +25,19 @@ A percentage of rent is easy to use, and for a lot of small portfolios it's a re
 
 So a percentage can leave you over-saving on a newer property and badly under-saving on an older one.
 
+## Is $100 a door, 5% or 10% of rent enough?
+
+Sometimes. Each rule is a guess at the same thing: your building's replacement costs spread over the years until they're due. To check yours, work out the per-system number below for one property, divide it by the number of units, and compare it with what your rule gives. If the rule is lower, you're under-saving for that building. If it's much higher, you may have more cash tied up than you need, which matters when you're buying the next property.
+
+The gap is usually biggest in two places: older buildings with several systems near the end of their life, and newer buildings where a flat percentage saves for replacements that are 15 years away.
+
 ## A better way: one line per system
 
 Instead of starting from rent, start from the building. For each big system, you need three numbers:
 
 1. **What it costs to replace.** A recent quote or invoice is best. A typical range is fine to start.
-2. **How long it lasts.** Most components have a typical lifespan. A tank water heater might last around 8 to 12 years, an asphalt shingle roof around 20 to 30. See the [component lifespan chart](/lifespan) for common ranges.
-3. **How old yours is.** The install date, or your best guess from an inspection report.
+2. **How long it lasts.** Most components have a typical lifespan. A [tank water heater](/lifespan/tank-water-heater) might last around 8 to 12 years, an [asphalt shingle roof](/lifespan/asphalt-shingle-roof) around 20 to 25. See the [component lifespan chart](/lifespan) for common ranges, including [gas furnaces](/lifespan/gas-furnace) and [laminate countertops](/lifespan/laminate-countertops).
+3. **How old yours is.** The install date, or your best guess from an inspection report. Not sure? Here's [how to find the age of a furnace, boiler or water heater](/blog/find-age-furnace-boiler-water-heater).
 
 From those, the monthly amount for one system is roughly:
 
@@ -42,7 +49,7 @@ Say a duplex has a water heater that cost $1,800 to replace, is expected to last
 
 > $1,800 ÷ 48 months ≈ $38 a month
 
-Now do the same for the roof, the furnace, the AC, the appliances and the flooring, and add the lines up. That total is your building's CapEx number, based on what's actually there.
+Now do the same for the roof, the furnace, the AC, the appliances and the flooring. Adding the lines up gives you a safe upper bound. You can usually save a little less than that, because the systems don't all come due at once: what you need is the smallest steady monthly amount that has the cash ready for every replacement by the year it's due. That's the "never run short" number the [CapEx calculator](/capex-calculator) works out for you.
 
 The example numbers are just examples. Use your own costs, because local prices vary a lot.
 
@@ -52,14 +59,24 @@ The example numbers are just examples. Use your own costs, because local prices 
 
 **Everything coming due at once.** Systems installed in the same year tend to wear out in the same few years. A building where the roof, HVAC and water heater were all replaced in 2012 can face a very expensive stretch around the same time. Lay your replacements out on a timeline so you can see the busy years coming.
 
-**Forgetting the small big things.** Appliances, flooring and paint turnovers don't feel like CapEx, but across several units they add up. Give them a line too.
+**Forgetting the small big things.** Appliances, flooring and paint turnovers don't feel like CapEx, but across several units they add up. Give them a line too. Laminate [countertops](/lifespan/laminate-countertops), [carpet](/lifespan/carpet) and [interior paint](/lifespan/interior-paint) are the usual ones.
 
 ## How to keep it simple
 
-You don't need a perfect model. A list of your major systems with a cost, a lifespan and an age gets you most of the way. Revisit it once a year, update anything you replaced, and adjust costs when you get new quotes.
+You don't need a perfect model. A list of your major systems with a cost, a lifespan and an age gets you most of the way. The free [CapEx spreadsheet template](/capex-spreadsheet-template) has the columns ready, with a filled-in example. Revisit it once a year, update anything you replaced, and adjust costs when you get new quotes.
 
 If you'd like a head start, the free [CapEx calculator](/capex-calculator) turns that list into a 10-year replacement forecast and one monthly reserve number, and the [reserve calculator](/reserve-calculator) gives a quick estimate if you only have a few minutes.
 
 ## The short answer
 
 How much should you set aside? Enough to cover each system's replacement by the time it's due. Percentage rules are a fine place to start, but the number that will actually protect you comes from your own roof, HVAC and water heaters.
+
+## Common questions
+
+**Is CapEx the same as maintenance?** No. Maintenance is the steady stream of small repairs. CapEx is the big, occasional replacements: roof, HVAC, water heaters, appliances, flooring. Budget them separately so a repair-heavy month doesn't eat the roof money.
+
+**Should my CapEx budget include inflation?** You can keep it simple by working in today's dollars and updating your costs once a year from new quotes. That's how the CapexClock calculator works.
+
+**What if something is already past its lifespan?** There are no months left to spread it over, so treat it as cash you may need now, separate from the monthly amount.
+
+**Where do I keep CapEx money?** A separate savings account makes it harder to spend by accident and easy to compare with your plan.

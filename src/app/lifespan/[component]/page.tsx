@@ -24,6 +24,8 @@ import {
   type TypicalCost,
 } from "@/verticals/landlord";
 
+const link = "text-amber-700 underline underline-offset-2 hover:text-amber-800 dark:text-amber-400";
+
 // Library edits in Supabase show up within an hour; new components get pages on first visit.
 export const revalidate = 3600;
 
@@ -195,6 +197,20 @@ export default async function LifespanPage({ params }: PageProps<"/lifespan/[com
             </section>
           )}
 
+          {notes?.care && (
+            <section className="mt-10">
+              <h2 className="text-xl font-semibold text-slate-950 dark:text-white">How to make {plural ? "them" : "it"} last longer</h2>
+              <p className="mt-3 text-slate-600 dark:text-slate-300">{notes.care}</p>
+            </section>
+          )}
+
+          {notes?.compare && (
+            <section className="mt-10">
+              <h2 className="text-xl font-semibold text-slate-950 dark:text-white">{notes.compare.heading}</h2>
+              <p className="mt-3 text-slate-600 dark:text-slate-300">{notes.compare.text}</p>
+            </section>
+          )}
+
           <p className="mt-8 text-sm text-slate-500 dark:text-slate-400">
             This is general guidance, not an inspection. If something about yours worries you, have a licensed pro look
             at it.
@@ -211,6 +227,18 @@ export default async function LifespanPage({ params }: PageProps<"/lifespan/[com
               ))}
             </dl>
           </section>
+
+          <p className="mt-8 text-slate-600 dark:text-slate-300">
+            Working out a monthly number? See{" "}
+            <Link href="/blog/how-much-to-set-aside-for-capex-on-a-rental" className={link}>
+              how much to set aside for CapEx
+            </Link>
+            , or keep your list in the free{" "}
+            <Link href="/capex-spreadsheet-template" className={link}>
+              CapEx spreadsheet template
+            </Link>
+            .
+          </p>
 
           <PlanEveryReplacement className="mt-12" />
 

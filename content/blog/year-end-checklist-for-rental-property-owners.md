@@ -44,7 +44,7 @@ Compare what you have set aside for capital expenses with what's coming due:
 - **Did you spend more than you saved** this year? If so, why?
 - **Is a big year coming** in the next three to five years, when several systems line up?
 
-If the numbers don't line up, now is the time to adjust your monthly set-aside. A small increase starting in January is much easier than a scramble in July. The [reserve calculator](/reserve-calculator) gives a quick estimate if you want a starting point.
+If the numbers don't line up, now is the time to adjust your [monthly set-aside](/blog/how-much-to-set-aside-for-capex-on-a-rental). A small increase starting in January is much easier than a scramble in July. The [reserve calculator](/reserve-calculator) gives a quick estimate if you want a starting point.
 
 ## 5. Gather your records
 

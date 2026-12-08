@@ -25,6 +25,14 @@ export const FAQ: readonly { q: string; a: string }[] = [
     a: "In the calculator, click Download component list (Excel). Change it in any spreadsheet app, then import it again. Rows keep their CapexClock ID, so they're updated in place instead of added twice. Rows you deleted from the file are only removed if you say so.",
   },
   {
+    q: "Is there free CapEx software I can download instead?",
+    a: "You don't need to install anything. Download this free Excel template to keep your list, or use the free CapEx calculator in your browser to turn it into a 10-year forecast and a monthly reserve. Your spreadsheet is read in your browser and never uploaded.",
+  },
+  {
+    q: "Does the template account for inflation?",
+    a: "No. Enter what each replacement would cost today and update the costs once a year from new quotes. The calculator works the same way, in today's dollars.",
+  },
+  {
     q: "Is my spreadsheet uploaded anywhere?",
     a: "No. Excel and CSV files are read in your browser and never uploaded. The rows stay in this browser until you save them to an account.",
   },
