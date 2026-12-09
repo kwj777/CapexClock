@@ -1,5 +1,6 @@
 import type { CaptureOptions, CaptureResult, PostHog } from "posthog-js";
 import { applyCountMe, COUNT_ME_EVENT, sendsPrivacySignal } from "./count-me";
+import { detailOf, noteUse } from "./uses";
 
 /**
  * Where PostHog sends from the browser by default: this site, which passes it on to
@@ -89,8 +90,12 @@ export function captureOptions(sendNow: boolean): CaptureOptions | undefined {
   return sendNow ? { send_instantly: true, transport: "sendBeacon" } : undefined;
 }
 
-/** Sends an event. See captureOptions for `sendNow`. */
+/**
+ * Sends an event. See captureOptions for `sendNow`. It's also noted for
+ * GoSocially's daily counts of what's used (uses.ts), once a day per browser.
+ */
 export async function track(event: string, properties?: EventProperties, { sendNow = false } = {}) {
+  if (typeof window !== "undefined" && countsThisBrowser()) noteUse(event, detailOf(properties));
   const posthog = await initAnalytics();
   posthog?.capture(event, properties, captureOptions(sendNow));
 }

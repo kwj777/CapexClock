@@ -1,9 +1,24 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { countsThisBrowser, initAnalytics } from "@/lib/analytics";
+import { noteUse, pageUse, startUses } from "@/lib/uses";
 
 export default function Analytics() {
+  const pathname = usePathname();
+
+  // GoSocially's daily counts of what's used (src/lib/uses.ts): opening one of the tools.
+  useEffect(() => {
+    if (!countsThisBrowser()) return;
+    const use = pageUse(pathname);
+    if (!use) return;
+    noteUse("open");
+    noteUse(use);
+  }, [pathname]);
+
+  useEffect(() => (countsThisBrowser() ? startUses() : undefined), []);
+
   useEffect(() => {
     // ?count-me= is saved right away; only PostHog itself waits for a quiet moment.
     countsThisBrowser();
