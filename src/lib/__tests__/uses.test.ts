@@ -1,5 +1,5 @@
 import { describe, expect, it, jest } from "@jest/globals";
-import { addNote, beaconNotes, cleanNotes, detailOf, isDay, markSent, pageUse, sendNotes, waitingNotes, WAITING_KEY } from "../uses";
+import { addNote, cleanNotes, detailOf, isDay, pageUse, putBack, sendNotes, takeWaiting, waitingNotes, WAITING_KEY } from "../uses";
 
 /** A stand-in for the browser's local storage. */
 function memoryStore(start: Record<string, string> = {}) {
@@ -64,37 +64,46 @@ describe("the notes on this browser", () => {
     expect(addNote(store, "2026-12-09", "open")).toBe(false);
     expect(addNote(store, "2026-12-09", "pdf_exported")).toBe(true);
     expect(addNote(store, "2026-12-09", "Typed text")).toBe(false);
-    const sending = waitingNotes(store, "2026-12-09");
+    const sending = takeWaiting(store, "2026-12-09");
+    expect(sending.map((n) => n.event)).toEqual(["open", "pdf_exported"]);
+    expect(waitingNotes(store, "2026-12-09")).toEqual([]);
     addNote(store, "2026-12-09", "property_saved");
-    markSent(store, "2026-12-09", sending);
-    expect(waitingNotes(store, "2026-12-09")).toEqual([{ day: "2026-12-09", event: "property_saved", detail: "" }]);
+    // The send failed: they go back, in front of the one that joined meanwhile.
+    putBack(store, "2026-12-09", sending);
+    expect(waitingNotes(store, "2026-12-09").map((n) => n.event)).toEqual(["open", "pdf_exported", "property_saved"]);
     // Too old for GoSocially to take: dropped.
     expect(waitingNotes(store, "2026-12-12")).toEqual([]);
   });
 
-  it("sends the waiting notes and forgets them once the site has them", async () => {
+  it("sends the waiting notes and puts them back only if the site didn't take them", async () => {
     const store = memoryStore();
     addNote(store, today(), "open");
     const failing = jest.fn<typeof fetch>().mockResolvedValue(new Response(null, { status: 503 }));
     expect(await sendNotes(store, failing)).toBe(false);
     expect(waitingNotes(store, today())).toHaveLength(1);
+    const offline = jest.fn<typeof fetch>().mockRejectedValue(new TypeError("Failed to fetch"));
+    expect(await sendNotes(store, offline)).toBe(false);
+    expect(waitingNotes(store, today())).toHaveLength(1);
     const working = jest.fn<typeof fetch>().mockResolvedValue(new Response(null, { status: 204 }));
     expect(await sendNotes(store, working)).toBe(true);
     expect(waitingNotes(store, today())).toEqual([]);
     expect(working.mock.calls[0][0]).toBe("/api/uses");
+    expect(working.mock.calls[0][1]?.keepalive).toBe(true);
     expect(JSON.parse(String(working.mock.calls[0][1]?.body))).toEqual({ uses: [{ day: today(), event: "open", detail: "" }] });
   });
 
-  it("hands the notes to a beacon when the page is hidden, and keeps them if the browser won't take it", () => {
+  it("never sends a note twice when the timer and the page hiding overlap", async () => {
     const store = memoryStore();
     addNote(store, today(), "csv_exported");
-    expect(beaconNotes(store, () => false)).toBe(false);
-    expect(waitingNotes(store, today())).toHaveLength(1);
-    const beacon = jest.fn<(url: string, body: Blob) => boolean>(() => true);
-    expect(beaconNotes(store, beacon)).toBe(true);
-    expect(beacon.mock.calls[0][0]).toBe("/api/uses");
+    let answer: (response: Response) => void = () => undefined;
+    const slow = jest.fn<typeof fetch>(() => new Promise<Response>((resolve) => { answer = resolve; }));
+    const first = sendNotes(store, slow);
+    const second = sendNotes(store, slow);
+    expect(await second).toBe(true);
+    expect(slow).toHaveBeenCalledTimes(1);
+    answer(new Response(null, { status: 204 }));
+    expect(await first).toBe(true);
     expect(waitingNotes(store, today())).toEqual([]);
-    expect(beaconNotes(store, beacon)).toBe(false);
   });
 
   it("ignores a waiting list that isn't one", () => {

@@ -8,7 +8,10 @@
  * lifespan pages, the spreadsheet template, the app). Notes wait in local
  * storage and go to /api/uses (src/app/api/uses/route.ts, which adds the
  * signup key and passes them on) about 15 seconds after the first new one,
- * and as a beacon when the page is hidden, so a short visit is counted too.
+ * and again when the page is hidden (a keepalive request, which outlives the
+ * page), so a short visit is counted too. Sending takes the notes out of the
+ * waiting list first and puts them back only if the request fails, so the
+ * timer and the page hiding (or two tabs) never send the same note twice.
  *
  * Nothing in a note says who used it: no id, no email, no property, nothing
  * anyone typed. Names are lower case letters, digits and _ (details also -),
@@ -117,10 +120,22 @@ export function addNote(store: Store, today: string, event: string, detail = "")
   return true;
 }
 
-/** Takes notes that went out of the waiting list (new ones may have joined it meanwhile). */
-export function markSent(store: Store, today: string, sent: UseNote[]): void {
-  const gone = new Set(sent.map((n) => `${n.day}|${n.event}|${n.detail}`));
-  store.setItem(WAITING_KEY, JSON.stringify(waitingNotes(store, today).filter((n) => !gone.has(`${n.day}|${n.event}|${n.detail}`))));
+/**
+ * Takes the waiting notes OUT of the list, for sending. Until they are put
+ * back, no other send (the timer, the page hiding, another tab) can see them,
+ * so a note is never sent twice.
+ */
+export function takeWaiting(store: Store, today: string): UseNote[] {
+  const notes = waitingNotes(store, today);
+  if (notes.length) store.setItem(WAITING_KEY, "[]");
+  return notes;
+}
+
+/** Puts notes that didn't arrive back, in front of any that joined the list meanwhile. */
+export function putBack(store: Store, today: string, notes: UseNote[]): void {
+  const earliest = addDays(today, -KEPT_DAYS);
+  const merged = cleanNotes([...notes, ...waitingNotes(store, today)].slice(-NOTES_MAX)).filter((note) => note.day >= earliest);
+  if (merged.length) store.setItem(WAITING_KEY, JSON.stringify(merged));
 }
 
 /** Today on this device, YYYY-MM-DD. */
@@ -131,57 +146,40 @@ function today(): string {
 }
 
 let timer: ReturnType<typeof setTimeout> | null = null;
-let sending = false;
 
-/** Sends the waiting notes and forgets them once the site has them. True when nothing is left waiting. */
+/**
+ * Sends the waiting notes: takes them out of the list, sends them (as a
+ * keepalive request, which outlives the page), and puts them back only if the
+ * site didn't take them. True when they arrived or nothing was waiting.
+ */
 export async function sendNotes(store: Store = window.localStorage, send: typeof fetch = fetch): Promise<boolean> {
   if (timer) clearTimeout(timer);
   timer = null;
-  if (sending) return false;
   const day = today();
   let notes: UseNote[];
   try {
-    notes = waitingNotes(store, day);
+    notes = takeWaiting(store, day);
   } catch {
     return false;
   }
   if (!notes.length) return true;
-  sending = true;
   try {
     const response = await send(USES_PATH, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ uses: notes }),
+      keepalive: true,
     });
-    if (!response.ok) return false;
-    markSent(store, day, notes);
-    return true;
+    if (response.ok) return true;
   } catch {
-    // They stay waiting for next time.
-    return false;
-  } finally {
-    sending = false;
+    // Put back below.
   }
-}
-
-/**
- * When the page is hidden (often the end of a visit): hands the waiting notes
- * to the browser as a beacon, which it delivers even as the page closes, and
- * forgets them, since no answer comes back to say they arrived.
- */
-export function beaconNotes(store: Store = window.localStorage, beacon = (url: string, body: Blob) => navigator.sendBeacon(url, body)): boolean {
   try {
-    const day = today();
-    const notes = waitingNotes(store, day);
-    if (!notes.length) return false;
-    if (!beacon(USES_PATH, new Blob([JSON.stringify({ uses: notes })], { type: "application/json" }))) return false;
-    markSent(store, day, notes);
-    if (timer) clearTimeout(timer);
-    timer = null;
-    return true;
+    putBack(store, today(), notes);
   } catch {
-    return false;
+    // Storage went away: these are lost, which only undercounts.
   }
+  return false;
 }
 
 /** Notes a use for today (once a day per browser) and sends it soon. Never throws. */
@@ -196,11 +194,11 @@ export function noteUse(event: string, detail = ""): void {
   timer ??= setTimeout(() => void sendNotes(), SEND_AFTER_MS);
 }
 
-/** Sends notes left from a visit that ended before they went, and beacons the rest when the page is hidden. */
+/** Sends notes left from a visit that ended before they went, and sends the rest when the page is hidden. */
 export function startUses(): () => void {
   timer ??= setTimeout(() => void sendNotes(), SEND_AFTER_MS);
   const onHide = () => {
-    if (document.visibilityState === "hidden") beaconNotes();
+    if (document.visibilityState === "hidden") void sendNotes();
   };
   document.addEventListener("visibilitychange", onHide);
   return () => document.removeEventListener("visibilitychange", onHide);
