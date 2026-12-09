@@ -1,4 +1,5 @@
 import type { CameFromField } from "./came-from";
+import type { UseNote } from "./uses";
 
 /**
  * Tells GoSocially (the marketing tool at gosocially.netlify.app) about each
@@ -16,6 +17,7 @@ import type { CameFromField } from "./came-from";
 
 export const SIGNUP_URL = "https://gosocially.netlify.app/.netlify/functions/signup";
 export const ACTIVE_URL = "https://gosocially.netlify.app/.netlify/functions/active";
+export const USES_URL = "https://gosocially.netlify.app/.netlify/functions/uses";
 
 /** Accounts first signed in longer ago than this get no link tags: today's visit didn't bring them. */
 export const SOURCE_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
@@ -85,5 +87,36 @@ export async function reportActive(userId: string, tester = false, key = process
   } catch (problem) {
     console.error(`[gosocially] Couldn't report an active owner: ${problem instanceof Error ? problem.name : "error"}`);
     return false;
+  }
+}
+
+/** What's sent to GoSocially for one browser's usage notes (uses.ts): the uses and their days, nothing else. */
+export function usesBody(notes: UseNote[]): { uses: (UseNote & { platform: "web" })[] } {
+  return { uses: notes.map((note) => ({ day: note.day, event: note.event, detail: note.detail, platform: "web" })) };
+}
+
+/**
+ * Tells GoSocially which parts of CapexClock a browser used (uses.ts), for its
+ * Reports > App usage. Only the use names and days are sent: no id, email or
+ * anything typed. "sent" when GoSocially has them (or they're not to be sent:
+ * no key, or GoSocially turned them down, which sending again wouldn't
+ * change), "later" when it couldn't take them yet. Never throws.
+ */
+export async function reportUses(notes: UseNote[], key = process.env.GOSOCIALLY_SIGNUP_KEY?.trim()): Promise<"sent" | "later"> {
+  if (!notes.length || !key) return "sent";
+  try {
+    const response = await fetch(USES_URL, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
+      body: JSON.stringify(usesBody(notes)),
+      signal: AbortSignal.timeout(5000),
+      cache: "no-store",
+    });
+    if (response.ok) return "sent";
+    console.error(`[gosocially] Couldn't report usage notes: HTTP ${response.status}`);
+    return response.status === 400 ? "sent" : "later";
+  } catch (problem) {
+    console.error(`[gosocially] Couldn't report usage notes: ${problem instanceof Error ? problem.name : "error"}`);
+    return "later";
   }
 }

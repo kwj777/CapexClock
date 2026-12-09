@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 // Keep this page in step with what the code does (src/lib/analytics.ts,
 // netlify/edge-functions/posthog-relay.ts, src/lib/supabase, src/components/SignupForm.tsx, src/components/paid,
 // src/lib/turnstile.ts, the Stripe links in src/lib/paid-ideas.ts) whenever those change.
-const UPDATED = "December 7, 2026";
+const UPDATED = "December 9, 2026";
 
 // The sign-in check is mentioned only on deploys that have it switched on.
 const CAPTCHA_ON = turnstileSiteKey(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) !== null;
@@ -144,7 +144,10 @@ export default function PrivacyPage() {
               tags, your account&apos;s random ID and the date (never your email) to our own marketing tool, so we can
               see which posts bring owners in. On each day you use the app while signed in, we also send that tool your
               account&apos;s random ID (never your email), so we can count how many owners use CapexClock each week and
-              month.
+              month. And on each day you use one of the tools (the calculators, the lifespan pages, the spreadsheet
+              template or the app), your browser sends us which of the steps above it took that day, like starting the
+              calculator or exporting, and we pass them to that tool as plain counts: no ID goes with them, and nothing
+              you type is ever sent.
             </p>
             <p className="mt-3">
               Analytics go to PostHog through capexclock.com rather than straight to PostHog, so we don&apos;t lose
@@ -163,8 +166,8 @@ export default function PrivacyPage() {
               <a href="/?count-me=on" className={link}>
                 ?count-me=on
               </a>{" "}
-              to turn them back on). If your browser sends the Global Privacy Control signal, we don&apos;t load
-              analytics at all.
+              to turn them back on). That also stops the daily counts above. If your browser sends the Global Privacy
+              Control signal, we don&apos;t load analytics or send those counts at all.
             </p>
           </Section>
 
