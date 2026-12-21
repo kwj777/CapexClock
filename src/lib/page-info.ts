@@ -23,19 +23,23 @@ export const PAGE_UPDATED = {
 export type DatedPage = keyof typeof PAGE_UPDATED;
 
 /**
- * The person behind CapexClock, as named on the about page and in every byline. Only what Kevin
- * says publicly on lunarwebstudio.com/about: his first name, the studio and its about page.
+ * The person behind CapexClock, as named on the about page and in every byline: "By Kevin, Lunar
+ * Web Studio", the format Kevin chose for all his sites (December 2026). Only what Kevin says
+ * publicly on lunarwebstudio.com/about: Kevin's first name, the studio and its about page.
  */
 export const AUTHOR = {
   name: "Kevin",
   role: "who builds and runs CapexClock",
   aboutPath: "/about",
   studio: { name: LEGAL_NAME, url: "https://lunarwebstudio.com/" },
+  byline: "Lunar Web Studio",
   studioAboutUrl: "https://lunarwebstudio.com/about",
 } as const;
 
+// The same @id Lunar Web Studio's own pages give Kevin, so assistants see one person across sites.
 export const AUTHOR_JSON_LD = {
   "@type": "Person",
+  "@id": "https://lunarwebstudio.com/about#kevin",
   name: AUTHOR.name,
   url: `${SITE_URL}${AUTHOR.aboutPath}`,
   description: "Builds and runs CapexClock.",

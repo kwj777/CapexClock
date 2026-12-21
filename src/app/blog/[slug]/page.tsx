@@ -61,6 +61,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
             <Link href={AUTHOR.aboutPath} rel="author" className="underline underline-offset-2 hover:text-slate-900 dark:hover:text-white">
               {AUTHOR.name}
             </Link>
+            {`, ${AUTHOR.byline}`}
             {" · "}
             <time dateTime={post.date}>{formatPostDate(post.date)}</time>
             {post.updated && post.updated !== post.date && (

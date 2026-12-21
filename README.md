@@ -718,7 +718,7 @@ Written so search engines and AI assistants can quote the site (AEO, December 20
 
 - Each main page opens with a 40 to 60 word answer to the question it targets, its headings are
   questions, and its questions are also given as FAQPage data, word for word.
-- Each main page shows "By Kevin · Last updated <date>" and gives the same date as `dateModified`
+- Each main page shows "By Kevin, Lunar Web Studio · Last updated <date>" and gives the same date as `dateModified`
   and as its sitemap `lastModified`. The dates live in one place, `PAGE_UPDATED` in
   `src/lib/page-info.ts`: **when you change what a page says, set its date to the commit date.**
   `src/lib/__tests__/page-info.test.ts` fails when a page's file has a newer commit than its date.

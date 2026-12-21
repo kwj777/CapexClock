@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { AUTHOR, formatDay } from "@/lib/page-info";
 
 /**
- * "By Kevin · Last updated December 21, 2026" under a page's heading. The date is the one the
+ * "By Kevin, Lunar Web Studio · Last updated December 21, 2026" under a page's heading. The date is the one the
  * page also gives as dateModified (src/lib/page-info.ts), so what people see and what search
  * engines read can't disagree.
  */
@@ -14,6 +14,7 @@ export default function PageByline({ updated, label = "Last updated", className 
       <Link href={AUTHOR.aboutPath} rel="author" className="underline underline-offset-2 hover:text-slate-900 dark:hover:text-white">
         {AUTHOR.name}
       </Link>
+      {`, ${AUTHOR.byline}`}
       {" · "}
       {label} <time dateTime={updated}>{formatDay(updated)}</time>
     </p>
