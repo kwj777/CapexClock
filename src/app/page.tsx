@@ -4,7 +4,7 @@ import ForecastMockup from "@/components/ForecastMockup";
 import SignupForm from "@/components/SignupForm";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { pageMetadata } from "@/lib/metadata";
-import { SITE_DESCRIPTION } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
 
 // The home page's own title. Other pages keep the site-wide default title from the layout.
 const HOME_TITLE = "CapEx Reserve Calculator for Landlords | CapexClock";
@@ -94,6 +94,20 @@ const faqJsonLd = {
   })),
 };
 
+// Who and what the site is, for search engines and AI assistants: the home page otherwise
+// carries only the FAQ, so nothing on it says CapexClock is a free web app or who publishes it.
+const appJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "CapexClock",
+  url: `${SITE_URL}/`,
+  description: SITE_DESCRIPTION,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Any",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  publisher: { "@type": "Organization", name: "CapexClock", url: `${SITE_URL}/` },
+};
+
 function CtaButton({ className = "" }: { className?: string }) {
   return (
     <Link
@@ -111,6 +125,10 @@ export default function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(appJsonLd) }}
       />
 
       <SiteHeader />

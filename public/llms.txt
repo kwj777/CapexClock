@@ -1,0 +1,58 @@
+# CapexClock
+
+> CapexClock is a free capital expenditure (CapEx) forecaster for self-managing landlords and small rental property owners. It turns a building's roofs, HVAC, water heaters and other components into a 10-year replacement forecast and a monthly reserve per door.
+
+The calculators are free with no signup. A $12/month founding membership adds automatic reminders, and a $29 condition report is made by hand. Lifespan figures are typical ranges for planning, not guarantees for a specific building.
+
+## Free tools
+
+- [CapEx Reserve Calculator for Landlords](https://capexclock.com/): A free CapEx forecaster for small rental owners. Turn your roofs, HVAC and water heaters into a 10-year replacement forecast and a monthly reserve number.
+- [Free CapEx Calculator: Monthly Reserve per Door](https://capexclock.com/capex-calculator): Find out how much to set aside each month per rental unit for the roof, HVAC, water heaters and more, and what's due in the next 10 years. Free, no signup.
+- [Free CapEx Tracking Spreadsheet for Rentals (Excel Template)](https://capexclock.com/capex-spreadsheet-template): Free CapEx tracking spreadsheet for rentals: download the Excel template (works in Google Sheets) with a filled-in example. Nothing to install, no signup.
+- [Pricing](https://capexclock.com/pricing): CapexClock is free today, with no limits during early access. A $12/month founding membership adds automatic reminders, and a $29 condition report is made by hand.
+- [Reserve Calculator for Rental Properties](https://capexclock.com/reserve-calculator): Estimate a monthly reserve per unit from your building's age and systems, or list known expenses and when they're due. Free, no signup.
+
+## Component lifespans
+
+- [How Long Do Building Components Last? Lifespan and Cost Chart](https://capexclock.com/lifespan): Typical useful life and replacement cost of roofs, HVAC, water heaters, appliances, flooring and more in a rental building, in one sortable chart.
+- [How Long Does an Asphalt Shingle Roof Last? (20–25 Years)](https://capexclock.com/lifespan/asphalt-shingle-roof): An asphalt shingle roof typically lasts 20 to 25 years. See what shortens its life, the signs it's near the end, and what to set aside to replace it.
+- [How Long Does a Boiler Last? (20–30 Years)](https://capexclock.com/lifespan/boiler): A boiler typically lasts 20 to 30 years. See what shortens its life, the signs it's near the end, and what to set aside to replace it.
+- [How Long Does Carpet Last? (5–10 Years)](https://capexclock.com/lifespan/carpet): Carpet typically lasts 5 to 10 years. See what shortens its life, the signs it's near the end, and what to set aside to replace it.
+- [How Long Does a Central AC Condenser Last? (12–15 Years)](https://capexclock.com/lifespan/central-ac): A central AC condenser typically lasts 12 to 15 years. See what shortens its life, the signs it's near the end, and what to set aside to replace it.
+- [How Long Does a Dishwasher Last? (9–12 Years)](https://capexclock.com/lifespan/dishwasher): A dishwasher typically lasts 9 to 12 years. See what shortens its life, the signs it's near the end, and what to set aside to replace it.
+- [How Long Does an Electrical Panel Last? (25–40 Years)](https://capexclock.com/lifespan/electrical-panel): An electrical panel typically lasts 25 to 40 years. See what shortens its life, the signs it's near the end, and what to set aside to replace it.
+- [How Long Does Exterior Paint Last? (7–10 Years)](https://capexclock.com/lifespan/exterior-paint): Exterior paint typically lasts 7 to 10 years. See what shortens its life, the signs it's near the end, and what to set aside to replace it.
+- [How Long Does a Fire Alarm Panel Last? (15–20 Years)](https://capexclock.com/lifespan/fire-alarm-panel): A fire alarm panel typically lasts 15 to 20 years. See what shortens its life, the signs it's near the end, and what to set aside to replace it.
+- [How Long Does a Flat or Membrane Roof Last? (15–25 Years)](https://capexclock.com/lifespan/flat-membrane-roof): A flat or membrane roof typically lasts 15 to 25 years. See what shortens its life, the signs it's near the end, and what to set aside to replace it.
+- [How Long Does a Gas Furnace Last? (15–20 Years)](https://capexclock.com/lifespan/gas-furnace): A gas furnace typically lasts 15 to 20 years. See what shortens its life, the signs it's near the end, and what to set aside to replace it.
+- [How Long Do Gutters and Downspouts Last? (20–30 Years)](https://capexclock.com/lifespan/gutters): Gutters and downspouts typically last 20 to 30 years. See what shortens their life, the signs they're near the end, and what to set aside to replace them.
+- [How Long Does a Heat Pump Last? (12–15 Years)](https://capexclock.com/lifespan/heat-pump): A heat pump typically lasts 12 to 15 years. See what shortens its life, the signs it's near the end, and what to set aside to replace it.
+- [How Long Does Interior Paint Last? (3–7 Years)](https://capexclock.com/lifespan/interior-paint): Interior paint typically lasts 3 to 7 years. See what shortens its life, the signs it's near the end, and what to set aside to replace it.
+- [How Long Do Kitchen Cabinets Last? (20–30 Years)](https://capexclock.com/lifespan/kitchen-cabinets): Kitchen cabinets typically last 20 to 30 years. See what shortens their life, the signs they're near the end, and what to set aside to replace them.
+- [How Long Do Laminate Countertops Last? Signs, Care & Cost](https://capexclock.com/lifespan/laminate-countertops): Laminate countertops typically last 10 to 20 years, less with hot pans, knives and a leaky sink seam. See the signs they're done and what a new top costs.
+- [Luxury Vinyl Plank Flooring Lifespan: 15–25 Years](https://capexclock.com/lifespan/luxury-vinyl-plank): Luxury vinyl plank flooring typically lasts 15 to 25 years. See what shortens its life, the signs it's near the end, and what to set aside to replace it.
+- [How Long Does a Resurfaced Parking Lot Last? (15–20 Years)](https://capexclock.com/lifespan/parking-lot-resurface): A resurfaced parking lot typically lasts 15 to 20 years. See what shortens its life, the signs it's near the end, and what to set aside to replace it.
+- [How Long Does a Parking Lot Seal Coat Last? (3–5 Years)](https://capexclock.com/lifespan/parking-lot-seal-coat): A parking lot seal coat typically lasts 3 to 5 years. See what shortens its life, the signs it's near the end, and what to set aside to replace it.
+- [How Long Does a Range or Oven Last? (13–15 Years)](https://capexclock.com/lifespan/range-oven): A range or oven typically lasts 13 to 15 years. See what shortens its life, the signs it's near the end, and what to set aside to replace it.
+- [How Long Does a Refrigerator Last? (10–15 Years)](https://capexclock.com/lifespan/refrigerator): A refrigerator typically lasts 10 to 15 years. See what shortens its life, the signs it's near the end, and what to set aside to replace it.
+- [How Long Does a Tank Water Heater Last? (8–12 Years)](https://capexclock.com/lifespan/tank-water-heater): A tank water heater typically lasts 8 to 12 years. See what shortens its life, the signs it's near the end, and what to set aside to replace it.
+- [How Long Does a Tankless Water Heater Last? (15–20 Years)](https://capexclock.com/lifespan/tankless-water-heater): A tankless water heater typically lasts 15 to 20 years. See what shortens its life, the signs it's near the end, and what to set aside to replace it.
+- [How Long Does Vinyl Siding Last? (20–40 Years)](https://capexclock.com/lifespan/vinyl-siding): Vinyl siding typically lasts 20 to 40 years. See what shortens its life, the signs it's near the end, and what to set aside to replace it.
+- [How Long Do Vinyl Windows Last? (20–30 Years)](https://capexclock.com/lifespan/vinyl-windows): Vinyl windows typically last 20 to 30 years. See what shortens their life, the signs they're near the end, and what to set aside to replace them.
+- [How Long Does a Washer and Dryer Last? (10–13 Years)](https://capexclock.com/lifespan/washer-dryer): A washer and dryer typically lasts 10 to 13 years. See what shortens its life, the signs it's near the end, and what to set aside to replace it.
+
+## Guides
+
+- [CapEx Blog for Small Rental Owners](https://capexclock.com/blog): Plain-English guides to capital expenditures, replacement reserves and component lifespans for owners of 1 to 50 rental units.
+- [How to Find the Age of a Furnace, Boiler or Water Heater](https://capexclock.com/blog/find-age-furnace-boiler-water-heater): A practical guide for landlords to find how old the heating equipment and water heaters in each rental are, using labels, serial numbers, and paperwork.
+- [Furnace or Boiler Died in Winter and No Reserves? What to Do](https://capexclock.com/blog/furnace-boiler-died-winter-no-reserves): A calm plan for landlords when a rental's heat fails in winter with no capex reserves: keep tenants safe, fund the fix, then rebuild your reserve.
+- [How long do roofs, HVAC and water heaters last in a rental?](https://capexclock.com/blog/how-long-do-rental-property-systems-last): Typical lifespans for the big-ticket systems in a rental property, why your building may not match the average, and how to use the numbers to plan replacements.
+- [How Much to Set Aside for CapEx on a Rental (5% or 10%?)](https://capexclock.com/blog/how-much-to-set-aside-for-capex-on-a-rental): Is 5% or 10% of rent enough for CapEx? Work out a monthly reserve from your roof, HVAC and water heater instead, with a worked example and free calculator.
+- [Repair or Replace an Old Furnace or Boiler in a Rental?](https://capexclock.com/blog/repair-or-replace-old-furnace-boiler-rental): A calm, step-by-step way to decide whether to repair or replace an aging furnace or boiler in a rental, especially when it fails in the middle of winter.
+- [A year-end checklist for small rental property owners](https://capexclock.com/blog/year-end-checklist-for-rental-property-owners): December is a good time to look back at your rentals and plan ahead. A short checklist covering replacements, reserves, records and what's coming due next year.
+
+## Optional
+
+- [Privacy](https://capexclock.com/privacy): What CapexClock collects, why, and who helps run the site: PostHog analytics, Supabase accounts, Netlify Forms and Stripe payments. We don't sell your data.
+- [Terms](https://capexclock.com/terms): The terms for CapexClock's free tools, the $12/month founding membership and the $29 condition report: renewals, canceling, refunds and what a report is.
+
