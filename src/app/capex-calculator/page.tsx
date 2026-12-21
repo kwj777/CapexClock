@@ -1,19 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CalculatorLoader from "@/components/calculator/CalculatorLoader";
+import PageByline from "@/components/PageByline";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { getLibrary, getTypicalCosts } from "@/lib/library/source";
 import { pageMetadata } from "@/lib/metadata";
+import { faqJsonLd, jsonLdString, PAGE_UPDATED, webPageJsonLd } from "@/lib/page-info";
 import { supabaseEnv } from "@/lib/supabase/env";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Free CapEx Calculator: Monthly Reserve per Door | CapexClock",
-  description:
-    "Find out how much to set aside each month per rental unit for the roof, HVAC, water heaters and more, and what's due in the next 10 years. Free, no signup.",
-  path: "/capex-calculator",
-});
+const TITLE = "Free CapEx Calculator: Monthly Reserve per Door | CapexClock";
+const DESCRIPTION =
+  "Find out how much to set aside each month per rental unit for the roof, HVAC, water heaters and more, and what's due in the next 10 years. Free, no signup.";
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/capex-calculator" });
+
+// The page's opening answer, 40 to 60 words so an assistant can quote it whole.
+const ANSWER =
+  "A CapEx calculator tells you how much to set aside each month for the big replacements in a rental. Enter each component, the year it went in and what replacing it costs today. CapexClock forecasts every replacement over the next 10 years and works out the smallest monthly reserve per unit that has the cash ready when each comes due.";
 
 const FAQ = [
+  {
+    q: "How do I estimate capital expenditures on a rental property?",
+    a: "List the big items you'll replace someday, like the roof, furnace, AC, water heaters, appliances and flooring. For each, note how many there are, the year it was installed, how long it typically lasts and what a replacement costs today. Each one is due when its age reaches its lifespan. This calculator does that math and adds up what's due each year.",
+  },
   {
     q: "How is the monthly reserve calculated?",
     a: "It's the smallest steady monthly amount that, starting from zero, has the cash ready for every replacement on time. We look 30 years ahead so a big item due just after the 10-year chart is still saved for. Anything overdue or due this year is shown separately as needed now, since there's no time to save for it. The per-unit figure divides the monthly reserve by your number of units.",
@@ -56,35 +65,22 @@ const FAQ = [
   },
 ];
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQ.map(({ q, a }) => ({
-    "@type": "Question",
-    name: q,
-    acceptedAnswer: { "@type": "Answer", text: a },
-  })),
-};
+const pageJsonLd = webPageJsonLd({ page: "/capex-calculator", name: TITLE, description: DESCRIPTION });
 
 export default async function CapexCalculatorPage() {
   const [library, typicalCosts] = await Promise.all([getLibrary(), getTypicalCosts()]);
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd(FAQ)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(pageJsonLd) }} />
       <SiteHeader />
       <main id="main" className="flex-1">
         <div className="mx-auto w-full max-w-6xl px-4 pb-20 pt-6 sm:px-6">
           <h1 className="text-3xl font-semibold tracking-tight text-balance text-slate-950 sm:text-4xl dark:text-white">
             CapEx calculator for rental properties
           </h1>
-          <p className="mt-3 max-w-2xl text-lg text-pretty text-slate-600 dark:text-slate-300">
-            List your building&apos;s major components with install years and replacement costs.
-            See what&apos;s due over the next 10 years and how much to reserve each month. Free, no
-            signup.
-          </p>
+          <p className="mt-3 max-w-2xl text-lg text-pretty text-slate-600 dark:text-slate-300">{ANSWER} Free, no signup.</p>
+          <PageByline updated={PAGE_UPDATED["/capex-calculator"]} className="mt-3" />
 
           <div className="mt-8">
             <CalculatorLoader accountsEnabled={supabaseEnv() !== null} library={library} typicalCosts={typicalCosts} />
@@ -92,7 +88,7 @@ export default async function CapexCalculatorPage() {
 
           <section className="mt-16 max-w-3xl" aria-labelledby="faq-heading">
             <h2 id="faq-heading" className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">
-              How the calculator works
+              How does the CapEx calculator work?
             </h2>
             <dl className="mt-6 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
               {FAQ.map(({ q, a }) => (

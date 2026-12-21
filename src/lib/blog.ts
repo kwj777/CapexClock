@@ -2,11 +2,13 @@ import posts from "./blog-posts.json";
 
 /**
  * The blog. Posts are Markdown files in content/blog/<slug>.md with title, description and date
- * (YYYY-MM-DD) front matter. scripts/build-blog-data.mjs copies them into blog-posts.json, which is
+ * (YYYY-MM-DD) front matter, plus an optional updated date and answer (a 40 to 60 word "Short
+ * answer" shown first). scripts/build-blog-data.mjs copies them into blog-posts.json, which is
  * bundled with the pages, so a post dated in the future is already deployed but hidden: the blog
  * pages revalidate hourly and show it from the morning of its date (US Central).
  */
-export type BlogPost = { slug: string; title: string; description: string; date: string; updated?: string; body: string };
+/** answer: an optional 40 to 60 word direct answer, shown first as "Short answer". */
+export type BlogPost = { slug: string; title: string; description: string; date: string; updated?: string; answer?: string; body: string };
 
 const ALL: BlogPost[] = posts as BlogPost[];
 

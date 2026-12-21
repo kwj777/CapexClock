@@ -3,8 +3,10 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import BuyNow from "@/components/paid/BuyNow";
 import NotOnSaleForm from "@/components/paid/NotOnSaleForm";
+import PageByline from "@/components/PageByline";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { pageMetadata } from "@/lib/metadata";
+import { jsonLdString, PAGE_UPDATED, webPageJsonLd } from "@/lib/page-info";
 import {
   FOUNDING_PRICE_TEXT,
   FOUNDING_PROMISE_TEXT,
@@ -16,12 +18,13 @@ import {
 } from "@/lib/paid-ideas";
 import { CONTACT_EMAIL } from "@/lib/site";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Pricing | CapexClock",
-  description:
-    "CapexClock is free today, with no limits during early access. A $12/month founding membership adds automatic reminders, and a $29 condition report is made by hand.",
-  path: "/pricing",
-});
+const TITLE = "Pricing | CapexClock";
+const DESCRIPTION =
+  "CapexClock is free today, with no limits during early access. A $12/month founding membership adds automatic reminders, and a $29 condition report is made by hand.";
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/pricing" });
+
+const pageJsonLd = webPageJsonLd({ page: "/pricing", name: TITLE, description: DESCRIPTION });
 
 // Baked in at build time. An offer without a link says it isn't on sale right now.
 const LINKS = presaleLinksFromEnv();
@@ -73,6 +76,7 @@ export default function PricingPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(pageJsonLd) }} />
       <SiteHeader />
       <main id="main" className="flex-1">
         <div className="mx-auto w-full max-w-6xl px-4 pb-20 pt-6 sm:px-6">
@@ -81,6 +85,7 @@ export default function PricingPage() {
             CapexClock is free today, with no limits during early access. We&apos;re also testing two paid extras
             while we decide what to build next.
           </p>
+          <PageByline updated={PAGE_UPDATED["/pricing"]} className="mt-3" />
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             <Plan name="Free" price="$0" summary="Free today, with no limits during early access.">

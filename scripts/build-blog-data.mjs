@@ -28,6 +28,7 @@ export function parsePost(file, text) {
   if (!/^[a-z0-9-]+$/.test(slug)) throw new Error(`${file}: file name must be lowercase-with-hyphens`);
   const post = { slug, title: data.title, description: data.description, date: data.date, body: m[2].trim() + "\n" };
   if (data.updated) post.updated = data.updated;
+  if (data.answer) post.answer = data.answer;
   return post;
 }
 

@@ -2,7 +2,8 @@
 title: How Much to Set Aside for CapEx on a Rental (5% or 10%?)
 description: Is 5% or 10% of rent enough for CapEx? Work out a monthly reserve from your roof, HVAC and water heater instead, with a worked example and free calculator.
 date: 2026-11-10
-updated: 2026-12-08
+updated: 2026-12-21
+answer: There's no single right percentage. 5% or 10% of rent and $100 a door are rules of thumb that can over-save on a newer building and badly under-save on an older one. For your own number, take each system's replacement cost, spread it over the months until it's due, and add the lines up.
 ---
 
 Ask ten landlords how much to set aside for capital expenditures and you'll hear "5% of rent," "10% of rent," "$100 a door," and "whatever's left." All of them can be right for someone. None of them is based on the thing that actually breaks: your building.

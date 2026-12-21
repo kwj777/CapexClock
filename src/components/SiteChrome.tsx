@@ -85,8 +85,14 @@ export function SiteFooter() {
           <Link href="/blog" className="hover:text-slate-900 dark:hover:text-white">
             Blog
           </Link>
+          <Link href="/capexclock-vs-spreadsheet" className="hover:text-slate-900 dark:hover:text-white">
+            CapexClock vs a spreadsheet
+          </Link>
         </nav>
         <div className="flex flex-wrap gap-x-5 gap-y-1 *:py-1">
+          <Link href="/about" className="hover:text-slate-900 dark:hover:text-white">
+            About
+          </Link>
           <Link href="/pricing" className="hover:text-slate-900 dark:hover:text-white">
             Pricing
           </Link>
