@@ -4,9 +4,11 @@ import { notFound } from "next/navigation";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import LifespanEstimator from "@/components/lifespan/LifespanEstimator";
 import PlanEveryReplacement from "@/components/lifespan/PlanEveryReplacement";
+import PageByline from "@/components/PageByline";
 import { formatCostRange } from "@/components/calculator/format";
 import { getLibrary, getTypicalCosts } from "@/lib/library/source";
 import { pageMetadata } from "@/lib/metadata";
+import { faqJsonLd, jsonLdString, PAGE_UPDATED, webPageJsonLd } from "@/lib/page-info";
 import {
   buildingCostOf,
   capitalize,
@@ -87,15 +89,17 @@ export default async function LifespanPage({ params }: PageProps<"/lifespan/[com
       a: `By default ${plural ? "they're" : "it's"} priced ${UNIT_LABEL_TEXT[item.unitLabel]}. Enter your own quote or recent invoice. Where we have one, we show a typical range to compare with; the math only uses the cost you enter.`,
     },
   ];
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
-  };
+  const pageJsonLd = webPageJsonLd({
+    page: "/lifespan/*",
+    path: `/lifespan/${item.slug}`,
+    name: lifespanTitle(item),
+    description: lifespanDescription(item, notes !== undefined),
+  });
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd(faq)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(pageJsonLd) }} />
       <SiteHeader />
       <main id="main" className="flex-1">
         <article className="mx-auto w-full max-w-3xl px-4 pb-20 pt-6 sm:px-6">
@@ -125,7 +129,9 @@ export default async function LifespanPage({ params }: PageProps<"/lifespan/[com
               {item.lifeLow} to {item.lifeHigh} years
             </strong>
             . Where yours {plural ? "fall" : "falls"} in that range depends on {lifeDrivers(item)}.
+            {cost && ` Replacing ${plural ? "them" : "it"} typically costs ${cost.sentence.replace(/^Typically /, "")}`}
           </p>
+          <PageByline updated={PAGE_UPDATED["/lifespan/*"]} className="mt-3" />
 
           {notes?.safety && (
             <p
@@ -143,7 +149,7 @@ export default async function LifespanPage({ params }: PageProps<"/lifespan/[com
           {notes && (
             <div className="mt-10 grid gap-8 sm:grid-cols-2">
               <section>
-                <h2 className="text-xl font-semibold text-slate-950 dark:text-white">What affects {plural ? "their" : "its"} lifespan</h2>
+                <h2 className="text-xl font-semibold text-slate-950 dark:text-white">What affects {plural ? "their" : "its"} lifespan?</h2>
                 <ul className="mt-3 list-disc space-y-1.5 pl-5 text-slate-600 dark:text-slate-300">
                   {notes.factors.map((f) => (
                     <li key={f}>{f}</li>
@@ -151,7 +157,7 @@ export default async function LifespanPage({ params }: PageProps<"/lifespan/[com
                 </ul>
               </section>
               <section>
-                <h2 className="text-xl font-semibold text-slate-950 dark:text-white">Signs {plural ? "they're" : "it's"} near the end</h2>
+                <h2 className="text-xl font-semibold text-slate-950 dark:text-white">What are the signs {plural ? "they're" : "it's"} near the end?</h2>
                 <ul className="mt-3 list-disc space-y-1.5 pl-5 text-slate-600 dark:text-slate-300">
                   {notes.signs.map((s) => (
                     <li key={s}>{s}</li>
@@ -163,7 +169,7 @@ export default async function LifespanPage({ params }: PageProps<"/lifespan/[com
 
           {cost && (
             <section className="mt-10">
-              <h2 className="text-xl font-semibold text-slate-950 dark:text-white">What a replacement costs</h2>
+              <h2 className="text-xl font-semibold text-slate-950 dark:text-white">How much does a replacement cost?</h2>
               <p className="mt-3 text-slate-600 dark:text-slate-300">{cost.sentence}</p>
               {cost.basis && <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Based on {cost.basis}.</p>}
               {cost.sources.length > 0 && (
@@ -185,7 +191,7 @@ export default async function LifespanPage({ params }: PageProps<"/lifespan/[com
 
           {notes?.rental && (
             <section className="mt-10">
-              <h2 className="text-xl font-semibold text-slate-950 dark:text-white">In a rental</h2>
+              <h2 className="text-xl font-semibold text-slate-950 dark:text-white">What&apos;s different in a rental?</h2>
               <p className="mt-3 text-slate-600 dark:text-slate-300">{notes.rental}</p>
             </section>
           )}
@@ -199,7 +205,7 @@ export default async function LifespanPage({ params }: PageProps<"/lifespan/[com
 
           {notes?.care && (
             <section className="mt-10">
-              <h2 className="text-xl font-semibold text-slate-950 dark:text-white">How to make {plural ? "them" : "it"} last longer</h2>
+              <h2 className="text-xl font-semibold text-slate-950 dark:text-white">How can you make {plural ? "them" : "it"} last longer?</h2>
               <p className="mt-3 text-slate-600 dark:text-slate-300">{notes.care}</p>
             </section>
           )}
@@ -217,7 +223,7 @@ export default async function LifespanPage({ params }: PageProps<"/lifespan/[com
           </p>
 
           <section className="mt-12">
-            <h2 className="text-xl font-semibold text-slate-950 dark:text-white">Questions</h2>
+            <h2 className="text-xl font-semibold text-slate-950 dark:text-white">Common questions</h2>
             <dl className="mt-4 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
               {faq.map(({ q, a }) => (
                 <div key={q} className="py-4">

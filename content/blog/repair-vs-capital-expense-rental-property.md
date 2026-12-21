@@ -2,6 +2,7 @@
 title: Repair or Capital Expense? How to Sort Rental Property Costs
 description: A plain guide for small landlords on telling repairs, maintenance and capital expenses apart, so your reserves and your records make sense in the new year.
 date: 2026-12-29
+answer: A capital expense replaces a whole system or major component, like a new roof, furnace or water heater, or makes one last much longer. A repair keeps something working the way it already was, like fixing a leak or swapping a thermostat. Keep them apart so repairs don't drain your reserve, and ask your tax preparer how to treat each.
 ---
 
 The end of December is when a lot of small landlords open their spreadsheet, scroll through a year of receipts, and wonder which ones were "real" capital expenses and which were just repairs. A $400 water heater element and a $1,600 water heater replacement both say "water heater" on the invoice. They mean very different things for your reserves.

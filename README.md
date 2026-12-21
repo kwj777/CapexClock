@@ -711,3 +711,18 @@ Once a month, paste from **Performance → Search results** (last 28 days): tota
 impressions, and the top pages. **Indexing → Pages** shows how many pages Google has indexed.
 Also paste `https://capexclock.com/capex-spreadsheet-template` into the **Inspect any URL** box
 at the top: "URL is on Google" means the template page is in Google results.
+
+## Answers, bylines and "Last updated" dates
+
+Written so search engines and AI assistants can quote the site (AEO, December 2026):
+
+- Each main page opens with a 40 to 60 word answer to the question it targets, its headings are
+  questions, and its questions are also given as FAQPage data, word for word.
+- Each main page shows "By Kevin · Last updated <date>" and gives the same date as `dateModified`
+  and as its sitemap `lastModified`. The dates live in one place, `PAGE_UPDATED` in
+  `src/lib/page-info.ts`: **when you change what a page says, set its date to the commit date.**
+  `src/lib/__tests__/page-info.test.ts` fails when a page's file has a newer commit than its date.
+- Blog posts can carry an `answer:` line in their front matter (40 to 60 words, checked by the
+  same test), shown first as "The quick answer". Set `updated:` when you change a live post.
+- `/about` says who makes CapexClock, using only what Kevin says publicly on
+  lunarwebstudio.com/about. `/capexclock-vs-spreadsheet` is the comparison page.

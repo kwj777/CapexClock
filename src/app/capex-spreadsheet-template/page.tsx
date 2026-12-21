@@ -3,21 +3,24 @@ import Link from "next/link";
 import SetupOffer from "@/components/import/SetupOffer";
 import TemplateImport from "@/components/import/TemplateImport";
 import TemplateLink from "@/components/import/TemplateLink";
+import PageByline from "@/components/PageByline";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { EXAMPLE_BUILDING, exampleRows } from "@/lib/export/component-list";
 import { COUNTED_PER_TEXT, FORMAT_COLUMNS } from "@/lib/import/format";
 import { getLibrary } from "@/lib/library/source";
 import { pageMetadata } from "@/lib/metadata";
+import { jsonLdString, PAGE_UPDATED, webPageJsonLd } from "@/lib/page-info";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { CONDITION_TEXT } from "@/verticals/landlord";
 import { FAQ, faqJsonLd } from "./faq";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Free CapEx Tracking Spreadsheet for Rentals (Excel Template)",
-  description:
-    "Free CapEx tracking spreadsheet for rentals: download the Excel template (works in Google Sheets) with a filled-in example. Nothing to install, no signup.",
-  path: "/capex-spreadsheet-template",
-});
+const TITLE = "Free CapEx Tracking Spreadsheet for Rentals (Excel Template)";
+const DESCRIPTION =
+  "Free CapEx tracking spreadsheet for rentals: download the Excel template (works in Google Sheets) with a filled-in example. Nothing to install, no signup.";
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/capex-spreadsheet-template" });
+
+const pageJsonLd = webPageJsonLd({ page: "/capex-spreadsheet-template", name: TITLE, description: DESCRIPTION });
 
 const link = "font-medium text-amber-700 underline underline-offset-2 hover:text-amber-800 dark:text-amber-400";
 const sectionHeading = "text-2xl font-semibold tracking-tight text-slate-950 dark:text-white";
@@ -34,6 +37,7 @@ export default async function SpreadsheetTemplatePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd()).replace(/</g, "\\u003c") }}
       />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(pageJsonLd) }} />
       <SiteHeader />
       <main id="main" className="flex-1">
         <div className="mx-auto w-full max-w-6xl px-4 pb-20 pt-6 sm:px-6">
@@ -41,13 +45,15 @@ export default async function SpreadsheetTemplatePage() {
             Free CapEx tracking spreadsheet template for rental properties
           </h1>
           <p className="mt-3 max-w-2xl text-lg text-pretty text-slate-600 dark:text-slate-300">
-            One row for each big item you&apos;ll replace someday, with when it went in, how long it lasts and what it
-            costs. Fill it in, then{" "}
+            A CapEx spreadsheet has one row for each big item you&apos;ll replace someday: what it is, how many, the
+            year it went in, how long it lasts and what a replacement costs today. This free template has those columns
+            and opens in Excel, Google Sheets and Numbers. Fill it in, then{" "}
             <a href="#import-heading" className={link}>
               import it
             </a>{" "}
             to see what&apos;s due over the next 10 years and how much to set aside each month. Free, no signup.
           </p>
+          <PageByline updated={PAGE_UPDATED["/capex-spreadsheet-template"]} className="mt-3" />
           <div className="mt-6 flex flex-wrap gap-3">
             <TemplateLink
               file="template"
@@ -91,7 +97,7 @@ export default async function SpreadsheetTemplatePage() {
 
           <section className="mt-14 max-w-3xl" aria-labelledby="columns-heading">
             <h2 id="columns-heading" className={sectionHeading}>
-              What to track, and why
+              What columns does the template have, and why?
             </h2>
             <p className="mt-3 text-slate-600 dark:text-slate-400">
               The template has {FORMAT_COLUMNS.length} columns. For a forecast, each row needs a Component and a Cost each,
@@ -118,7 +124,7 @@ export default async function SpreadsheetTemplatePage() {
 
           <section className="mt-14" aria-labelledby="example-heading">
             <h2 id="example-heading" className={sectionHeading}>
-              A filled-in example
+              What does a filled-in example look like?
             </h2>
             <p className="mt-3 max-w-3xl text-slate-600 dark:text-slate-400">
               {EXAMPLE_BUILDING.name.replace(/^Example: /, "A ")}, built in {EXAMPLE_BUILDING.yearBuilt}. The download
@@ -180,7 +186,7 @@ export default async function SpreadsheetTemplatePage() {
 
           <section className="mt-14 max-w-3xl" aria-labelledby="import-heading">
             <h2 id="import-heading" className={`${sectionHeading} scroll-mt-6`}>
-              Import your spreadsheet
+              How do I turn my spreadsheet into a forecast?
             </h2>
             <p className="mt-3 mb-5 text-slate-600 dark:text-slate-400">
               Already have a sheet? Excel and CSV files both work, in these columns or your own. You see every row
@@ -196,7 +202,7 @@ export default async function SpreadsheetTemplatePage() {
 
           <section className="mt-16 max-w-3xl" aria-labelledby="tracking-heading">
             <h2 id="tracking-heading" className={sectionHeading}>
-              Tracking replacements as they happen
+              How do I record a replacement when it happens?
             </h2>
             <p className="mt-3 text-slate-600 dark:text-slate-400">
               When you replace something, change its Install year to this year and its Cost each to what you actually
@@ -208,7 +214,7 @@ export default async function SpreadsheetTemplatePage() {
 
           <section className="mt-14 max-w-3xl" aria-labelledby="no-install-heading">
             <h2 id="no-install-heading" className={sectionHeading}>
-              A spreadsheet, not software to install
+              Do I need to install CapEx software?
             </h2>
             <p className="mt-3 text-slate-600 dark:text-slate-400">
               The template is a plain Excel file that opens in Excel, Google Sheets and Numbers. If you want the

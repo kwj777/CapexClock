@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ForecastMockup from "@/components/ForecastMockup";
+import PageByline from "@/components/PageByline";
 import SignupForm from "@/components/SignupForm";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { pageMetadata } from "@/lib/metadata";
+import { AUTHOR, AUTHOR_JSON_LD, faqJsonLd, jsonLdString, PAGE_UPDATED, PUBLISHER_JSON_LD, webPageJsonLd } from "@/lib/page-info";
 import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
 
 // The home page's own title. Other pages keep the site-wide default title from the layout.
 const HOME_TITLE = "CapEx Reserve Calculator for Landlords | CapexClock";
 
 export const metadata: Metadata = pageMetadata({ title: HOME_TITLE, description: SITE_DESCRIPTION, path: "/" });
+
+// The page's opening answer to "What is CapexClock?", 40 to 60 words so an assistant can quote it
+// whole. The FAQ below repeats it word for word.
+const WHAT_IS =
+  "CapexClock is a free CapEx forecaster for small rental owners. List your building's roofs, HVAC, water heaters and other components with the year each went in, and it turns them into a 10-year replacement forecast, a list of what's at risk now and a monthly reserve number per unit, so the next big expense isn't a surprise.";
 
 const PROBLEMS = [
   {
@@ -68,6 +75,7 @@ const POPULAR_LIFESPANS = [
 ];
 
 const FAQ = [
+  { q: "What is CapexClock?", a: WHAT_IS },
   { q: "Is it free?", a: "Yes. The calculator, saved properties and exports are free." },
   {
     q: "Who is it for?",
@@ -82,17 +90,20 @@ const FAQ = [
     q: "Where does my data go?",
     a: "The free calculators work without an account. What you enter stays in your browser until you save it to an account. We don't sell your data or share it with advertisers.",
   },
+  {
+    q: "How much should a landlord set aside for CapEx per door each month?",
+    a: "It depends on the building. Rules of thumb like 5% to 10% of rent or $100 a door can be plenty for a newer building and far too low for an older one. A better number comes from each component's replacement cost and the years until it's due, which is what the free CapEx calculator works out, per unit.",
+  },
+  {
+    q: "What's the difference between CapEx and repairs?",
+    a: "CapEx is the big, occasional replacement of a whole system or major component, like a new roof, furnace or water heater. A repair keeps something working the way it already was, like fixing a leak or swapping a thermostat. Keeping them apart stops repairs draining your replacement reserve. For how to treat a cost on your taxes, ask your tax preparer.",
+  },
+  {
+    q: "Who makes CapexClock?",
+    a: `${AUTHOR.name}, who builds and runs it through ${AUTHOR.studio.name}, a small software studio in Texas.`,
+  },
 ];
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQ.map(({ q, a }) => ({
-    "@type": "Question",
-    name: q,
-    acceptedAnswer: { "@type": "Answer", text: a },
-  })),
-};
 
 // Who and what the site is, for search engines and AI assistants: the home page otherwise
 // carries only the FAQ, so nothing on it says CapexClock is a free web app or who publishes it.
@@ -105,8 +116,12 @@ const appJsonLd = {
   applicationCategory: "BusinessApplication",
   operatingSystem: "Any",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-  publisher: { "@type": "Organization", name: "CapexClock", url: `${SITE_URL}/` },
+  dateModified: PAGE_UPDATED["/"],
+  author: AUTHOR_JSON_LD,
+  publisher: PUBLISHER_JSON_LD,
 };
+
+const pageJsonLd = webPageJsonLd({ page: "/", name: HOME_TITLE, description: SITE_DESCRIPTION });
 
 function CtaButton({ className = "" }: { className?: string }) {
   return (
@@ -122,14 +137,9 @@ function CtaButton({ className = "" }: { className?: string }) {
 export default function Home() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(appJsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd(FAQ)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(appJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(pageJsonLd) }} />
 
       <SiteHeader />
 
@@ -140,11 +150,7 @@ export default function Home() {
             <h1 className="text-4xl font-semibold tracking-tight text-balance text-slate-950 dark:text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
               Know exactly how much to reserve for capex, per unit, every month.
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-pretty text-slate-600 dark:text-slate-300">
-              CapexClock turns your building&apos;s roofs, HVAC, and water heaters into a
-              10-year replacement forecast and a monthly reserve number, so the next big
-              expense isn&apos;t a surprise.
-            </p>
+            <p className="mt-6 max-w-xl text-lg text-pretty text-slate-600 dark:text-slate-300">{WHAT_IS}</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <CtaButton />
               <span className="text-sm text-slate-500 dark:text-slate-400">For self-managing landlords, from one rental to 100+ units</span>
@@ -177,7 +183,7 @@ export default function Home() {
 
         {/* How it works */}
         <section className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-950 dark:text-white">How it works</h2>
+          <h2 className="text-3xl font-semibold tracking-tight text-slate-950 dark:text-white">How does CapexClock work?</h2>
           <ol className="mt-10 grid gap-8 md:grid-cols-3">
             {STEPS.map((s, i) => (
               <li key={s.title}>
@@ -190,7 +196,7 @@ export default function Home() {
             ))}
           </ol>
           <div className="mt-12 max-w-3xl rounded-xl bg-slate-50 p-6 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
-            <h3 className="font-semibold text-slate-950 dark:text-white">Where the numbers come from</h3>
+            <h3 className="font-semibold text-slate-950 dark:text-white">Where do the numbers come from?</h3>
             <p className="mt-2 text-slate-600 dark:text-slate-400">
               Each component starts with a typical lifespan range, and the forecast uses the middle of it until you
               change it for your building. The calculator works out your reserve only from the replacement costs you enter, in
@@ -215,7 +221,7 @@ export default function Home() {
         <section className="border-t border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/50">
           <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
             <h2 className="text-3xl font-semibold tracking-tight text-slate-950 dark:text-white">
-              Free tools you can use today
+              What can I use for free?
             </h2>
             <p className="mt-3 max-w-2xl text-lg text-slate-600 dark:text-slate-300">No signup needed.</p>
             <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -279,6 +285,7 @@ export default function Home() {
               </div>
             ))}
           </dl>
+          <PageByline updated={PAGE_UPDATED["/"]} className="mt-8" />
         </section>
       </main>
 

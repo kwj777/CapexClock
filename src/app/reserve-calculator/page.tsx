@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageByline from "@/components/PageByline";
 import QuickEstimate from "@/components/reserve/QuickEstimate";
 import ReserveCalculator from "@/components/reserve/ReserveCalculator";
 import ReserveTabs from "@/components/reserve/ReserveTabs";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { getLibrary, getTypicalCosts } from "@/lib/library/source";
 import { pageMetadata } from "@/lib/metadata";
+import { faqJsonLd, jsonLdString, PAGE_UPDATED, webPageJsonLd } from "@/lib/page-info";
 import { SPREAD_REPLACEMENTS } from "@/verticals/landlord";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Reserve Calculator for Rental Properties | CapexClock",
-  description:
-    "Estimate a monthly reserve per unit from your building's age and systems, or list known expenses and when they're due. Free, no signup.",
-  path: "/reserve-calculator",
-});
+const TITLE = "Reserve Calculator for Rental Properties | CapexClock";
+const DESCRIPTION =
+  "Estimate a monthly reserve per unit from your building's age and systems, or list known expenses and when they're due. Free, no signup.";
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/reserve-calculator" });
+
+// The page's opening answer, 40 to 60 words so an assistant can quote it whole.
+const ANSWER =
+  "A rental property should keep enough in reserve to pay for each major replacement when it comes due. This calculator gives you a monthly amount two ways: a quick estimate from your building's age and the systems it has, priced at typical costs, or an exact figure from the expenses you list, when each is due and what you've already saved.";
 
 const FAQ = [
   {
@@ -40,27 +45,22 @@ const FAQ = [
   },
 ];
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQ.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
-};
+const pageJsonLd = webPageJsonLd({ page: "/reserve-calculator", name: TITLE, description: DESCRIPTION });
 
 export default async function ReserveCalculatorPage() {
   const [library, typicalCosts] = await Promise.all([getLibrary(), getTypicalCosts()]);
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd(FAQ)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(pageJsonLd) }} />
       <SiteHeader />
       <main id="main" className="flex-1">
         <div className="mx-auto w-full max-w-3xl px-4 pb-20 pt-6 sm:px-6">
           <h1 className="text-3xl font-semibold tracking-tight text-balance text-slate-950 sm:text-4xl dark:text-white">
             Reserve calculator for rental properties
           </h1>
-          <p className="mt-3 text-lg text-pretty text-slate-600 dark:text-slate-300">
-            See how much to set aside every month. Start with a quick estimate from your building&apos;s age and
-            systems, or list the expenses you already know about. Free, no signup.
-          </p>
+          <p className="mt-3 text-lg text-pretty text-slate-600 dark:text-slate-300">{ANSWER} Free, no signup.</p>
+          <PageByline updated={PAGE_UPDATED["/reserve-calculator"]} className="mt-3" />
           <div className="mt-8">
             <ReserveTabs
               panels={{
@@ -71,7 +71,7 @@ export default async function ReserveCalculatorPage() {
           </div>
           <section className="mt-16" aria-labelledby="faq-heading">
             <h2 id="faq-heading" className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">
-              How it works
+              How does the reserve calculator work?
             </h2>
             <dl className="mt-6 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
               {FAQ.map(({ q, a }) => (

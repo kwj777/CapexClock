@@ -11,6 +11,8 @@ The calculators are free with no signup. A $12/month founding membership adds au
 - [Free CapEx Tracking Spreadsheet for Rentals (Excel Template)](https://capexclock.com/capex-spreadsheet-template): Free CapEx tracking spreadsheet for rentals: download the Excel template (works in Google Sheets) with a filled-in example. Nothing to install, no signup.
 - [Pricing](https://capexclock.com/pricing): CapexClock is free today, with no limits during early access. A $12/month founding membership adds automatic reminders, and a $29 condition report is made by hand.
 - [Reserve Calculator for Rental Properties](https://capexclock.com/reserve-calculator): Estimate a monthly reserve per unit from your building's age and systems, or list known expenses and when they're due. Free, no signup.
+- [CapexClock vs a CapEx Spreadsheet](https://capexclock.com/capexclock-vs-spreadsheet): A spreadsheet or a CapEx calculator for your rentals? What each does well, side by side, and how to use both.
+- [About CapexClock](https://capexclock.com/about): Who makes CapexClock (Kevin, at Lunar Web Studio LLC), where its lifespan and cost numbers come from, and what it isn't.
 
 ## Component lifespans
 
