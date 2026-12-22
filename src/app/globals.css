@@ -1,7 +1,81 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-schibsted);
+  /* The site's palette. Values are below, one set per theme; use these before slate-*. */
+  --color-page: var(--page);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-tint: var(--tint);
+  --color-card: var(--card);
+  --color-ground: var(--ground);
+  --color-on-ground: var(--on-ground);
+  --color-on-ground-muted: var(--on-ground-muted);
+  --color-panel: var(--panel);
+  --color-on-panel-muted: var(--on-panel-muted);
+  --color-brick: var(--brick);
+  --color-accent: #f7b32b;
+  --color-accent-hover: #ffc54f;
+  --color-on-accent: #17203a;
+}
+
+/*
+ * Cutaway palette: amber ground, navy ink, brick. In dark mode the ground is a
+ * night sky and amber moves to the buttons.
+ */
+:root {
+  --page: #ffffff;
+  --ink: #17203a;
+  --muted: #4c5468;
+  --line: #d9dbe1;
+  --tint: #fdf0d0;
+  --card: #ffffff;
+  --ground: #f7b32b;
+  --on-ground: #17203a;
+  --on-ground-muted: #2e3448;
+  --panel: #17203a;
+  --on-panel-muted: #ccd2e2;
+  --brick: #a8371f;
+  /* The home page building (src/components/home/BuildingCutaway.tsx) */
+  --cut-sun: #fff3d1;
+  --cut-asphalt: #3d4765;
+  --cut-roof: #3a4362;
+  --cut-roof-light: #4d5880;
+  --cut-line: #17203a;
+  --cut-pointer: #17203a;
+  --cut-glass: #8fc3dd;
+  --cut-glass-light: #b5dcec;
+  --cut-wall-a: #fff6e2;
+  --cut-wall-b: #ffe9bd;
+  --cut-wall-c: #f6dcc9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0e1427;
+    --ink: #ffffff;
+    --muted: #b9c1d6;
+    --line: #2f3a5c;
+    --tint: #161e38;
+    --card: #1f294a;
+    --ground: #1d2850;
+    --on-ground: #ffffff;
+    --on-ground-muted: #ccd4ea;
+    --panel: #080d1c;
+    --brick: #8c2d19;
+    --cut-sun: #f3ecd8;
+    --cut-asphalt: #2a3352;
+    --cut-roof: #46527a;
+    --cut-roof-light: #5a6896;
+    --cut-line: #0b1122;
+    --cut-pointer: #f7b32b;
+    --cut-glass: #24305a;
+    --cut-glass-light: #34437a;
+    --cut-wall-a: #ffe3a0;
+    --cut-wall-b: #ffd277;
+    --cut-wall-c: #f3c58d;
+  }
 }
 
 html {
@@ -15,15 +89,8 @@ html {
 }
 
 body {
-  background: #ffffff;
-  color: #0f172a;
-}
-
-@media (prefers-color-scheme: dark) {
-  body {
-    background: #020617;
-    color: #f1f5f9;
-  }
+  background: var(--page);
+  color: var(--ink);
 }
 
 /*
@@ -45,6 +112,16 @@ body {
 :where(input, select, textarea):focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
+}
+
+/* On the amber ground (and the dark panels) the usual brown ring disappears, so focus takes the text color. */
+.focus-inherit {
+  --focus-ring: currentColor;
+}
+.focus-inherit :where(a, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 /*
