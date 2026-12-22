@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageBand, { pageLead, pageTitle } from "@/components/PageBand";
 import PageByline from "@/components/PageByline";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { getLibrary } from "@/lib/library/source";
@@ -82,8 +83,8 @@ const FAQ = [
   },
 ];
 
-const link = "font-medium text-amber-700 underline underline-offset-2 hover:text-amber-800 dark:text-amber-400";
-const h2 = "text-xl font-semibold text-slate-950 dark:text-white";
+const link = "font-medium text-ink underline underline-offset-2 hover:decoration-2";
+const h2 = "text-2xl font-extrabold tracking-tight text-balance text-ink";
 
 export default async function VsSpreadsheetPage() {
   const library = await getLibrary();
@@ -92,108 +93,111 @@ export default async function VsSpreadsheetPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd(FAQ)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(pageJsonLd) }} />
-      <SiteHeader />
+      <SiteHeader flush />
       <main id="main" className="flex-1">
-        <article className="mx-auto w-full max-w-4xl px-4 pb-20 pt-6 sm:px-6">
-          <h1 className="text-3xl font-semibold tracking-tight text-balance text-slate-950 sm:text-4xl dark:text-white">
-            CapexClock vs a CapEx spreadsheet: which should you use?
-          </h1>
-          <p className="mt-4 max-w-3xl text-lg text-pretty text-slate-600 dark:text-slate-300">{ANSWER}</p>
-          <PageByline updated={PAGE_UPDATED["/capexclock-vs-spreadsheet"]} className="mt-3" />
-
-          <section className="mt-10" aria-labelledby="compare-heading">
-            <h2 id="compare-heading" className={h2}>
-              How do they compare?
-            </h2>
-            {/* On a phone each row stacks, with its own labels, so nothing scrolls sideways. */}
-            <div className="mt-4 rounded-xl ring-1 ring-slate-200 dark:ring-slate-800">
-              <table className="w-full text-left text-sm max-sm:block">
-                <thead className="bg-slate-50 text-slate-950 max-sm:sr-only dark:bg-slate-900 dark:text-white">
-                  <tr>
-                    <th scope="col" className="w-1/5 px-3 py-2 font-semibold">
-                      <span className="sr-only">What</span>
-                    </th>
-                    <th scope="col" className="px-3 py-2 font-semibold">
-                      A spreadsheet
-                    </th>
-                    <th scope="col" className="px-3 py-2 font-semibold">
-                      CapexClock
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200 text-slate-600 max-sm:block dark:divide-slate-800 dark:text-slate-300">
-                  {rows(library.length).map((r) => (
-                    <tr key={r.what} className="max-sm:block max-sm:py-2">
-                      <th scope="row" className="px-3 py-2 align-top font-semibold text-slate-950 max-sm:block max-sm:pb-0 dark:text-white">
-                        {r.what}
+        <article>
+          <PageBand>
+            <h1 className={pageTitle}>
+              CapexClock vs a CapEx spreadsheet: which should you use?
+            </h1>
+            <p className={pageLead}>{ANSWER}</p>
+            <PageByline updated={PAGE_UPDATED["/capexclock-vs-spreadsheet"]} onGround className="mt-2" />
+          </PageBand>
+          <div className="mx-auto w-full max-w-6xl px-4 pb-20 pt-2 sm:px-6">
+            <section className="mt-10" aria-labelledby="compare-heading">
+              <h2 id="compare-heading" className={h2}>
+                How do they compare?
+              </h2>
+              {/* On a phone each row stacks, with its own labels, so nothing scrolls sideways. */}
+              <div className="mt-4 rounded-lg ring-1 ring-line">
+                <table className="w-full text-left text-sm max-sm:block">
+                  <thead className="bg-tint text-ink max-sm:sr-only">
+                    <tr>
+                      <th scope="col" className="w-1/5 px-3 py-2 font-semibold">
+                        <span className="sr-only">What</span>
                       </th>
-                      <td className="px-3 py-2 align-top max-sm:block max-sm:py-1">
-                        <span className="font-medium text-slate-800 sm:hidden dark:text-slate-200">A spreadsheet: </span>
-                        {r.sheet}
-                      </td>
-                      <td className="px-3 py-2 align-top max-sm:block max-sm:py-1">
-                        <span className="font-medium text-slate-800 sm:hidden dark:text-slate-200">CapexClock: </span>
-                        {r.clock}
-                      </td>
+                      <th scope="col" className="px-3 py-2 font-semibold">
+                        A spreadsheet
+                      </th>
+                      <th scope="col" className="px-3 py-2 font-semibold">
+                        CapexClock
+                      </th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <div className="mt-10 grid gap-8 sm:grid-cols-2">
-            <section>
-              <h2 className={h2}>When is a spreadsheet the better choice?</h2>
-              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-slate-600 dark:text-slate-300">
-                <li>You like building your own formulas and checking them.</li>
-                <li>You track things CapexClock doesn&apos;t, like inflation or loan payments, in the same file.</li>
-                <li>You want to work offline in a file you already use.</li>
-              </ul>
+                  </thead>
+                  <tbody className="divide-y divide-line text-muted max-sm:block">
+                    {rows(library.length).map((r) => (
+                      <tr key={r.what} className="max-sm:block max-sm:py-2">
+                        <th scope="row" className="px-3 py-2 align-top font-semibold text-ink max-sm:block max-sm:pb-0">
+                          {r.what}
+                        </th>
+                        <td className="px-3 py-2 align-top max-sm:block max-sm:py-1">
+                          <span className="font-medium text-ink sm:hidden">A spreadsheet: </span>
+                          {r.sheet}
+                        </td>
+                        <td className="px-3 py-2 align-top max-sm:block max-sm:py-1">
+                          <span className="font-medium text-ink sm:hidden">CapexClock: </span>
+                          {r.clock}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </section>
-            <section>
-              <h2 className={h2}>When is CapexClock the better choice?</h2>
-              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-slate-600 dark:text-slate-300">
-                <li>You want the forecast and monthly reserve without writing formulas.</li>
-                <li>You don&apos;t know every install year and want the guesses marked.</li>
-                <li>Your spreadsheet has grown a tab per building and is getting hard to trust.</li>
-              </ul>
+
+            <div className="mt-10 grid gap-8 sm:grid-cols-2">
+              <section>
+                <h2 className={h2}>When is a spreadsheet the better choice?</h2>
+                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-muted">
+                  <li>You like building your own formulas and checking them.</li>
+                  <li>You track things CapexClock doesn&apos;t, like inflation or loan payments, in the same file.</li>
+                  <li>You want to work offline in a file you already use.</li>
+                </ul>
+              </section>
+              <section>
+                <h2 className={h2}>When is CapexClock the better choice?</h2>
+                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-muted">
+                  <li>You want the forecast and monthly reserve without writing formulas.</li>
+                  <li>You don&apos;t know every install year and want the guesses marked.</li>
+                  <li>Your spreadsheet has grown a tab per building and is getting hard to trust.</li>
+                </ul>
+              </section>
+            </div>
+
+            <section className="mt-10 max-w-3xl">
+              <h2 className={h2}>How do I use both?</h2>
+              <p className="mt-3 text-muted">
+                Keep your list in the free{" "}
+                <Link href="/capex-spreadsheet-template" className={link}>
+                  CapEx spreadsheet template
+                </Link>
+                , or in your own sheet, and import it into the{" "}
+                <Link href="/capex-calculator" className={link}>
+                  CapEx calculator
+                </Link>{" "}
+                whenever you want a fresh forecast. Your sheet is read in your browser and never uploaded. To check your
+                lifespans first, see{" "}
+                <Link href="/lifespan" className={link}>
+                  how long building components last
+                </Link>
+                .
+              </p>
+            </section>
+
+            <section className="mt-10 max-w-3xl" aria-labelledby="faq-heading">
+              <h2 id="faq-heading" className={h2}>
+                Common questions
+              </h2>
+              <dl className="mt-4 divide-y divide-line border-y border-line">
+                {FAQ.map(({ q, a }) => (
+                  <div key={q} className="py-4">
+                    <dt className="text-lg font-bold text-ink">{q}</dt>
+                    <dd className="mt-1 text-muted">{a}</dd>
+                  </div>
+                ))}
+              </dl>
             </section>
           </div>
-
-          <section className="mt-10 max-w-3xl">
-            <h2 className={h2}>How do I use both?</h2>
-            <p className="mt-3 text-slate-600 dark:text-slate-300">
-              Keep your list in the free{" "}
-              <Link href="/capex-spreadsheet-template" className={link}>
-                CapEx spreadsheet template
-              </Link>
-              , or in your own sheet, and import it into the{" "}
-              <Link href="/capex-calculator" className={link}>
-                CapEx calculator
-              </Link>{" "}
-              whenever you want a fresh forecast. Your sheet is read in your browser and never uploaded. To check your
-              lifespans first, see{" "}
-              <Link href="/lifespan" className={link}>
-                how long building components last
-              </Link>
-              .
-            </p>
-          </section>
-
-          <section className="mt-10 max-w-3xl" aria-labelledby="faq-heading">
-            <h2 id="faq-heading" className={h2}>
-              Common questions
-            </h2>
-            <dl className="mt-4 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
-              {FAQ.map(({ q, a }) => (
-                <div key={q} className="py-4">
-                  <dt className="font-semibold text-slate-950 dark:text-white">{q}</dt>
-                  <dd className="mt-1 text-slate-600 dark:text-slate-400">{a}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
         </article>
       </main>
       <SiteFooter />

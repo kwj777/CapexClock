@@ -22,7 +22,7 @@ const METHOD_OPTIONS = [
 type Status = "idle" | "submitting" | "success" | "error";
 
 const fieldClass =
-  "mt-1.5 block w-full rounded-md border border-slate-500 bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-slate-500 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/30 dark:bg-page dark:placeholder:text-slate-400";
+  "mt-1.5 block w-full rounded-md border border-field bg-card px-3.5 py-2.5 text-base text-ink placeholder:text-muted dark:bg-page";
 
 export default function SignupForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -69,7 +69,7 @@ export default function SignupForm() {
           <div
             ref={successRef}
             tabIndex={-1}
-            className="rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center focus:outline-none dark:border-emerald-900 dark:bg-emerald-950"
+            className="rounded-lg border border-emerald-200 bg-emerald-50 p-8 text-center focus:outline-none dark:border-emerald-900 dark:bg-emerald-950"
           >
             <p className="text-xl font-semibold text-emerald-900 dark:text-emerald-100">
               You&apos;re on the list.
@@ -82,13 +82,13 @@ export default function SignupForm() {
               <Link
                 href="/app"
                 prefetch={false}
-                className="inline-flex items-center justify-center rounded-md bg-accent px-5 py-2.5 text-base font-bold text-on-accent transition hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-emerald-950"
+                className="inline-flex items-center justify-center rounded-md bg-accent px-5 py-2.5 text-base font-bold text-on-accent transition hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 dark:focus-visible:ring-offset-emerald-950"
               >
                 Save your property with a free account
               </Link>
               <Link
                 href="/capex-calculator"
-                className="text-sm font-medium text-emerald-900 underline underline-offset-2 hover:text-emerald-950 dark:text-emerald-100 dark:hover:text-white"
+                className="text-sm font-medium text-emerald-900 underline underline-offset-2 hover:text-emerald-950 dark:text-emerald-100"
               >
                 Run the free calculator
               </Link>
@@ -210,7 +210,7 @@ function EarlyAccessForm({
       </p>
 
       {status === "error" && (
-        <p role="alert" className="text-sm text-red-700 dark:text-red-400">
+        <p role="alert" className="text-sm text-alert">
           Something went wrong. Please try again, or email us at{" "}
           <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-2">
             {CONTACT_EMAIL}

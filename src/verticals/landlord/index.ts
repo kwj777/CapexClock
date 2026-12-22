@@ -49,7 +49,6 @@ export * from "./portfolio";
 export * from "./compare";
 export * from "./cluster";
 export * from "./lifespan";
-export * from "./mockup";
 export * from "./library/components";
 export * from "./library/typical-costs";
 export * from "./library/typical-cost-sources";

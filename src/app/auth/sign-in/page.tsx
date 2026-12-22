@@ -32,14 +32,14 @@ export default async function SignInPage({ searchParams }: PageProps<"/auth/sign
       <main id="main" className="flex-1">
         <div className="mx-auto w-full max-w-md px-4 pb-24 pt-10 sm:px-6">
           {signedOut && (
-            <p role="status" className="mb-6 rounded-lg bg-slate-100 p-3 text-sm text-slate-800 dark:bg-slate-800 dark:text-slate-200">
+            <p role="status" className="mb-6 rounded-lg bg-tint p-3 text-sm text-ink">
               You&apos;re signed out.
             </p>
           )}
-          <h1 className="text-3xl font-semibold tracking-tight text-slate-950 dark:text-white">
+          <h1 className="text-3xl font-extrabold tracking-tight text-balance text-ink">
             {saving ? "Save your calculator work" : "Sign in or create a free account"}
           </h1>
-          <p className="mt-3 text-slate-600 dark:text-slate-300">
+          <p className="mt-3 text-muted">
             {saving
               ? "Enter your email and we'll send a link. New here? That creates your free account."
               : "We'll email you a link. No password needed, and it's free."}

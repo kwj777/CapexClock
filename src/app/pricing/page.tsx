@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import BuyNow from "@/components/paid/BuyNow";
 import NotOnSaleForm from "@/components/paid/NotOnSaleForm";
+import PageBand, { pageLead, pageTitle } from "@/components/PageBand";
 import PageByline from "@/components/PageByline";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { pageMetadata } from "@/lib/metadata";
@@ -70,23 +71,24 @@ const faqJsonLd = {
   mainEntity: FAQ.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
 };
 
-const link = "text-amber-700 underline underline-offset-2 hover:text-amber-800 dark:text-amber-400";
+const link = "text-ink underline underline-offset-2 hover:decoration-2";
 
 export default function PricingPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(pageJsonLd) }} />
-      <SiteHeader />
+      <SiteHeader flush />
       <main id="main" className="flex-1">
-        <div className="mx-auto w-full max-w-6xl px-4 pb-20 pt-6 sm:px-6">
-          <h1 className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl dark:text-white">Pricing</h1>
-          <p className="mt-4 max-w-2xl text-lg text-pretty text-slate-600 dark:text-slate-300">
+        <PageBand>
+          <h1 className={pageTitle}>Pricing</h1>
+          <p className={pageLead}>
             CapexClock is free today, with no limits during early access. We&apos;re also testing two paid extras
             while we decide what to build next.
           </p>
-          <PageByline updated={PAGE_UPDATED["/pricing"]} className="mt-3" />
-
+          <PageByline updated={PAGE_UPDATED["/pricing"]} onGround className="mt-2" />
+        </PageBand>
+        <div className="mx-auto w-full max-w-6xl px-4 pb-20 pt-2 sm:px-6">
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             <Plan name="Free" price="$0" summary="Free today, with no limits during early access.">
               <ul className="list-disc space-y-1.5 pl-5">
@@ -98,7 +100,7 @@ export default function PricingPage() {
               </ul>
               <Link
                 href="/capex-calculator"
-                className="mt-6 inline-block rounded-md px-4 py-2 text-sm font-semibold text-slate-900 ring-1 ring-slate-300 hover:bg-slate-50 dark:text-white dark:ring-slate-700 dark:hover:bg-slate-800"
+                className="mt-6 inline-block rounded-md px-4 py-2 text-sm font-semibold text-ink ring-1 ring-field hover:bg-tint"
               >
                 Open the free calculator
               </Link>
@@ -132,7 +134,7 @@ export default function PricingPage() {
             </Plan>
           </div>
 
-          <p className="mt-8 max-w-3xl text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-8 max-w-3xl text-sm text-muted">
             You pay on Stripe&apos;s secure page, and we never see your card number. Buying means you agree to our{" "}
             <Link href="/terms" className={link}>
               terms
@@ -145,12 +147,12 @@ export default function PricingPage() {
           </p>
 
           <section className="mt-16 max-w-3xl">
-            <h2 className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">Questions</h2>
-            <dl className="mt-6 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+            <h2 className="text-2xl font-extrabold tracking-tight text-balance text-ink">Questions</h2>
+            <dl className="mt-6 divide-y divide-line border-y border-line">
               {FAQ.map(({ q, a }) => (
                 <div key={q} className="py-4">
-                  <dt className="font-semibold text-slate-950 dark:text-white">{q}</dt>
-                  <dd className="mt-1 text-slate-600 dark:text-slate-400">{withEmailLink(a)}</dd>
+                  <dt className="text-lg font-bold text-ink">{q}</dt>
+                  <dd className="mt-1 text-muted">{withEmailLink(a)}</dd>
                 </div>
               ))}
             </dl>
@@ -182,14 +184,14 @@ function Plan({ name, price, summary, children }: { name: string; price: string;
   return (
     <section
       aria-labelledby={id}
-      className="flex flex-col rounded-2xl bg-white p-6 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"
+      className="flex flex-col rounded-lg bg-card p-6 ring-1 ring-line"
     >
-      <h2 id={id} className="text-lg font-semibold text-slate-950 dark:text-white">
+      <h2 id={id} className="text-xl font-bold text-ink">
         {name}
       </h2>
-      <p className="mt-2 text-3xl font-semibold tabular-nums text-slate-950 dark:text-white">{price}</p>
-      <p className="mt-2 font-medium text-slate-900 dark:text-slate-100">{summary}</p>
-      <div className="mt-4 text-slate-600 dark:text-slate-300">{children}</div>
+      <p className="mt-2 text-4xl font-extrabold tracking-tight text-ink">{price}</p>
+      <p className="mt-2 font-medium text-ink">{summary}</p>
+      <div className="mt-4 text-muted">{children}</div>
     </section>
   );
 }
@@ -209,8 +211,8 @@ function Buy({ offer }: { offer: Offer }) {
     );
   }
   return (
-    <div className="mt-6 rounded-lg bg-slate-50 p-3 text-sm dark:bg-slate-800/60">
-      <p className="font-medium text-slate-900 dark:text-white">{OFFER_TEXT[offer].priceNote}</p>
+    <div className="mt-6 rounded-lg bg-tint p-3 text-sm">
+      <p className="font-medium text-ink">{OFFER_TEXT[offer].priceNote}</p>
       <p className="mt-1">Not on sale right now. Want to hear when it is?</p>
       <NotOnSaleForm offer={offer} />
     </div>

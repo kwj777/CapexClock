@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PlanEveryReplacement from "@/components/lifespan/PlanEveryReplacement";
 import { DirectAnswer } from "@/components/PageByline";
+import PageBand, { pageTitle, readingColumn } from "@/components/PageBand";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { formatPostDate, livePost, livePosts, markdownToHtml } from "@/lib/blog";
 import { pageMetadata } from "@/lib/metadata";
@@ -43,42 +44,46 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
   };
   return (
     <>
-      <SiteHeader />
+      <SiteHeader flush />
       <main id="main" className="flex-1">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-        <article className="mx-auto w-full max-w-3xl px-4 pb-20 pt-6 sm:px-6">
-          <p className="text-sm">
-            <Link href="/blog" className="text-amber-700 underline underline-offset-2 hover:text-amber-800 dark:text-amber-400">
-              ← All posts
-            </Link>
-          </p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-balance text-slate-950 sm:text-4xl dark:text-white">
-            {post.title}
-          </h1>
-          {/* The same dates as datePublished and dateModified above. */}
-          <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
-            By{" "}
-            <Link href={AUTHOR.aboutPath} rel="author" className="underline underline-offset-2 hover:text-slate-900 dark:hover:text-white">
-              {AUTHOR.name}
-            </Link>
-            {`, ${AUTHOR.byline}`}
-            {" · "}
-            <time dateTime={post.date}>{formatPostDate(post.date)}</time>
-            {post.updated && post.updated !== post.date && (
-              <>
-                {" · "}
-                Last updated <time dateTime={post.updated}>{formatPostDate(post.updated)}</time>
-              </>
+        <article>
+          <PageBand>
+            <p className="text-sm">
+              <Link href="/blog" className="underline underline-offset-2 hover:decoration-2">
+                ← All posts
+              </Link>
+            </p>
+            <h1 className={`mt-3 ${pageTitle}`}>
+              {post.title}
+            </h1>
+            {/* The same dates as datePublished and dateModified above. */}
+            <p className="mt-3 text-sm">
+              By{" "}
+              <Link href={AUTHOR.aboutPath} rel="author" className="underline underline-offset-2">
+                {AUTHOR.name}
+              </Link>
+              {`, ${AUTHOR.byline}`}
+              {" · "}
+              <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+              {post.updated && post.updated !== post.date && (
+                <>
+                  {" · "}
+                  Last updated <time dateTime={post.updated}>{formatPostDate(post.updated)}</time>
+                </>
+              )}
+            </p>
+          </PageBand>
+          <div className={readingColumn}>
+            {post.answer && (
+              <DirectAnswer question="The quick answer" className="mt-6">
+                {post.answer}
+              </DirectAnswer>
             )}
-          </p>
-          {post.answer && (
-            <DirectAnswer question="The quick answer" className="mt-6">
-              {post.answer}
-            </DirectAnswer>
-          )}
-          {/* Our own Markdown, rendered with everything but a small subset escaped (src/lib/blog.ts). */}
-          <div className="blog-body mt-8" dangerouslySetInnerHTML={{ __html: markdownToHtml(post.body) }} />
-          <PlanEveryReplacement className="mt-12" />
+            {/* Our own Markdown, rendered with everything but a small subset escaped (src/lib/blog.ts). */}
+            <div className="blog-body mt-8" dangerouslySetInnerHTML={{ __html: markdownToHtml(post.body) }} />
+            <PlanEveryReplacement className="mt-12" />
+          </div>
         </article>
       </main>
       <SiteFooter />

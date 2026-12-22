@@ -14,8 +14,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const heading = "text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl dark:text-white";
-const link = "text-amber-700 underline underline-offset-2 hover:text-amber-800 dark:text-amber-400";
+const heading = "text-3xl font-extrabold tracking-tight text-balance text-ink sm:text-4xl";
+const link = "text-ink underline underline-offset-2 hover:decoration-2";
 
 export default async function UnsubscribePage({ searchParams }: PageProps<"/email/unsubscribe">) {
   const { t, k } = await searchParams;
@@ -44,7 +44,7 @@ export default async function UnsubscribePage({ searchParams }: PageProps<"/emai
           ) : (
             <>
               <h1 className={heading}>This unsubscribe link didn&apos;t work</h1>
-              <p className="mt-4 text-lg text-slate-600 dark:text-slate-300">
+              <p className="mt-4 text-lg text-muted">
                 This link is incomplete. Turn emails off under Email settings in{" "}
                 <Link href="/app" className={link}>
                   My properties

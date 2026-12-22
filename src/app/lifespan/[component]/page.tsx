@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import LifespanEstimator from "@/components/lifespan/LifespanEstimator";
 import PlanEveryReplacement from "@/components/lifespan/PlanEveryReplacement";
+import PageBand, { pageLead, pageTitle } from "@/components/PageBand";
 import PageByline from "@/components/PageByline";
 import { formatCostRange } from "@/components/calculator/format";
 import { getLibrary, getTypicalCosts } from "@/lib/library/source";
@@ -26,7 +27,7 @@ import {
   type TypicalCost,
 } from "@/verticals/landlord";
 
-const link = "text-amber-700 underline underline-offset-2 hover:text-amber-800 dark:text-amber-400";
+const link = "text-ink underline underline-offset-2 hover:decoration-2";
 
 // Library edits in Supabase show up within an hour; new components get pages on first visit.
 export const revalidate = 3600;
@@ -100,173 +101,181 @@ export default async function LifespanPage({ params }: PageProps<"/lifespan/[com
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd(faq)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(pageJsonLd) }} />
-      <SiteHeader />
+      <SiteHeader flush />
       <main id="main" className="flex-1">
-        <article className="mx-auto w-full max-w-3xl px-4 pb-20 pt-6 sm:px-6">
-          <nav aria-label="Breadcrumb" className="text-sm text-slate-500 dark:text-slate-400">
-            <ol className="flex flex-wrap gap-x-1.5">
-              <li>
-                <Link href="/lifespan" className="hover:text-slate-900 dark:hover:text-white">
-                  Component lifespans
-                </Link>
-              </li>
-              <li>
-                <span aria-hidden="true">› </span>
-                {item.category}
-              </li>
-              <li aria-current="page">
-                <span aria-hidden="true">› </span>
-                {item.name}
-              </li>
-            </ol>
-          </nav>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-balance text-slate-950 sm:text-4xl dark:text-white">
-            How long {does} {noun} last?
-          </h1>
-          <p className="mt-4 text-lg text-pretty text-slate-600 dark:text-slate-300">
-            {capitalize(noun)} typically {lasts}{" "}
-            <strong className="text-slate-950 dark:text-white">
-              {item.lifeLow} to {item.lifeHigh} years
-            </strong>
-            . Where yours {plural ? "fall" : "falls"} in that range depends on {lifeDrivers(item)}.
-            {cost && ` Replacing ${plural ? "them" : "it"} typically costs ${cost.sentence.replace(/^Typically /, "")}`}
-          </p>
-          <PageByline updated={PAGE_UPDATED["/lifespan/*"]} className="mt-3" />
-
-          {notes?.safety && (
-            <p
-              role="note"
-              className="mt-6 rounded-xl border border-red-200 bg-red-50 p-4 text-red-900 dark:border-red-900 dark:bg-red-950 dark:text-red-100"
-            >
-              <strong className="font-semibold">Safety first:</strong> {notes.safety}
+        <article>
+          <PageBand>
+            <nav aria-label="Breadcrumb" className="text-sm">
+              <ol className="flex flex-wrap gap-x-1.5">
+                <li>
+                  <Link href="/lifespan" className="underline underline-offset-2 hover:decoration-2">
+                    Component lifespans
+                  </Link>
+                </li>
+                <li>
+                  <span aria-hidden="true">› </span>
+                  {item.category}
+                </li>
+                <li aria-current="page">
+                  <span aria-hidden="true">› </span>
+                  {item.name}
+                </li>
+              </ol>
+            </nav>
+            <h1 className={`mt-3 ${pageTitle}`}>
+              How long {does} {noun} last?
+            </h1>
+            <p className={pageLead}>
+              {capitalize(noun)} typically {lasts}{" "}
+              <strong>
+                {item.lifeLow} to {item.lifeHigh} years
+              </strong>
+              . Where yours {plural ? "fall" : "falls"} in that range depends on {lifeDrivers(item)}.
+              {cost && ` Replacing ${plural ? "them" : "it"} typically costs ${cost.sentence.replace(/^Typically /, "")}`}
             </p>
-          )}
+            <PageByline updated={PAGE_UPDATED["/lifespan/*"]} onGround className="mt-2" />
+          </PageBand>
+          <div className="mx-auto w-full max-w-6xl px-4 pb-20 pt-2 sm:px-6">
+            {notes?.safety && (
+              <p
+                role="note"
+                className="mt-6 rounded-lg border border-red-200 bg-red-50 p-4 text-red-900 dark:border-red-900 dark:bg-red-950 dark:text-red-100"
+              >
+                <strong className="font-semibold">Safety first:</strong> {notes.safety}
+              </p>
+            )}
 
-          <div className="mt-8">
-            <LifespanEstimator item={item} typical={typical} />
-          </div>
+            {/* The estimate comes first on a phone, and stays beside the article where there's room. */}
+            <div className="mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start lg:gap-12">
+              <div className="lg:order-last [@media(min-width:64rem)_and_(min-height:48rem)]:sticky [@media(min-width:64rem)_and_(min-height:48rem)]:top-6">
+                <LifespanEstimator item={item} typical={typical} />
+              </div>
 
-          {notes && (
-            <div className="mt-10 grid gap-8 sm:grid-cols-2">
-              <section>
-                <h2 className="text-xl font-semibold text-slate-950 dark:text-white">What affects {plural ? "their" : "its"} lifespan?</h2>
-                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-slate-600 dark:text-slate-300">
-                  {notes.factors.map((f) => (
-                    <li key={f}>{f}</li>
-                  ))}
-                </ul>
-              </section>
-              <section>
-                <h2 className="text-xl font-semibold text-slate-950 dark:text-white">What are the signs {plural ? "they're" : "it's"} near the end?</h2>
-                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-slate-600 dark:text-slate-300">
-                  {notes.signs.map((s) => (
-                    <li key={s}>{s}</li>
-                  ))}
-                </ul>
-              </section>
-            </div>
-          )}
+              <div>
+                {notes && (
+                  <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:mt-0">
+                    <section>
+                      <h2 className="text-2xl font-extrabold tracking-tight text-balance text-ink">What affects {plural ? "their" : "its"} lifespan?</h2>
+                      <ul className="mt-3 list-disc space-y-1.5 pl-5 text-muted">
+                        {notes.factors.map((f) => (
+                          <li key={f}>{f}</li>
+                        ))}
+                      </ul>
+                    </section>
+                    <section>
+                      <h2 className="text-2xl font-extrabold tracking-tight text-balance text-ink">What are the signs {plural ? "they're" : "it's"} near the end?</h2>
+                      <ul className="mt-3 list-disc space-y-1.5 pl-5 text-muted">
+                        {notes.signs.map((s) => (
+                          <li key={s}>{s}</li>
+                        ))}
+                      </ul>
+                    </section>
+                  </div>
+                )}
 
-          {cost && (
-            <section className="mt-10">
-              <h2 className="text-xl font-semibold text-slate-950 dark:text-white">How much does a replacement cost?</h2>
-              <p className="mt-3 text-slate-600 dark:text-slate-300">{cost.sentence}</p>
-              {cost.basis && <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Based on {cost.basis}.</p>}
-              {cost.sources.length > 0 && (
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                  Source:{" "}
-                  {cost.sources.map((src, i) => (
-                    <span key={src.url}>
-                      {i > 0 && ", "}
-                      <a href={src.url} rel="nofollow noopener" className="underline underline-offset-2 hover:text-slate-900 dark:hover:text-white">
-                        {src.name}
-                      </a>
-                    </span>
-                  ))}
-                  . Use your own quote in the calculator; prices vary by region.
+                {cost && (
+                  <section className="mt-10">
+                    <h2 className="text-2xl font-extrabold tracking-tight text-balance text-ink">How much does a replacement cost?</h2>
+                    <p className="mt-3 text-muted">{cost.sentence}</p>
+                    {cost.basis && <p className="mt-2 text-sm text-muted">Based on {cost.basis}.</p>}
+                    {cost.sources.length > 0 && (
+                      <p className="mt-1 text-sm text-muted">
+                        Source:{" "}
+                        {cost.sources.map((src, i) => (
+                          <span key={src.url}>
+                            {i > 0 && ", "}
+                            <a href={src.url} rel="nofollow noopener" className="underline underline-offset-2 hover:text-ink">
+                              {src.name}
+                            </a>
+                          </span>
+                        ))}
+                        . Use your own quote in the calculator; prices vary by region.
+                      </p>
+                    )}
+                  </section>
+                )}
+
+                {notes?.rental && (
+                  <section className="mt-10">
+                    <h2 className="text-2xl font-extrabold tracking-tight text-balance text-ink">What&apos;s different in a rental?</h2>
+                    <p className="mt-3 text-muted">{notes.rental}</p>
+                  </section>
+                )}
+
+                {notes?.repairOrReplace && (
+                  <section className="mt-10">
+                    <h2 className="text-2xl font-extrabold tracking-tight text-balance text-ink">Repair or replace?</h2>
+                    <p className="mt-3 text-muted">{notes.repairOrReplace}</p>
+                  </section>
+                )}
+
+                {notes?.care && (
+                  <section className="mt-10">
+                    <h2 className="text-2xl font-extrabold tracking-tight text-balance text-ink">How can you make {plural ? "them" : "it"} last longer?</h2>
+                    <p className="mt-3 text-muted">{notes.care}</p>
+                  </section>
+                )}
+
+                {notes?.compare && (
+                  <section className="mt-10">
+                    <h2 className="text-2xl font-extrabold tracking-tight text-balance text-ink">{notes.compare.heading}</h2>
+                    <p className="mt-3 text-muted">{notes.compare.text}</p>
+                  </section>
+                )}
+
+                <p className="mt-8 text-sm text-muted">
+                  This is general guidance, not an inspection. If something about yours worries you, have a licensed pro look
+                  at it.
                 </p>
-              )}
-            </section>
-          )}
 
-          {notes?.rental && (
-            <section className="mt-10">
-              <h2 className="text-xl font-semibold text-slate-950 dark:text-white">What&apos;s different in a rental?</h2>
-              <p className="mt-3 text-slate-600 dark:text-slate-300">{notes.rental}</p>
-            </section>
-          )}
+                <section className="mt-12">
+                  <h2 className="text-2xl font-extrabold tracking-tight text-balance text-ink">Common questions</h2>
+                  <dl className="mt-4 divide-y divide-line border-y border-line">
+                    {faq.map(({ q, a }) => (
+                      <div key={q} className="py-4">
+                        <dt className="text-lg font-bold text-ink">{q}</dt>
+                        <dd className="mt-1 text-muted">{a}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
 
-          {notes?.repairOrReplace && (
-            <section className="mt-10">
-              <h2 className="text-xl font-semibold text-slate-950 dark:text-white">Repair or replace?</h2>
-              <p className="mt-3 text-slate-600 dark:text-slate-300">{notes.repairOrReplace}</p>
-            </section>
-          )}
+                <p className="mt-8 text-muted">
+                  Working out a monthly number? See{" "}
+                  <Link href="/blog/how-much-to-set-aside-for-capex-on-a-rental" className={link}>
+                    how much to set aside for CapEx
+                  </Link>
+                  , or keep your list in the free{" "}
+                  <Link href="/capex-spreadsheet-template" className={link}>
+                    CapEx spreadsheet template
+                  </Link>
+                  .
+                </p>
+              </div>
+            </div>
 
-          {notes?.care && (
-            <section className="mt-10">
-              <h2 className="text-xl font-semibold text-slate-950 dark:text-white">How can you make {plural ? "them" : "it"} last longer?</h2>
-              <p className="mt-3 text-slate-600 dark:text-slate-300">{notes.care}</p>
-            </section>
-          )}
+            <PlanEveryReplacement className="mt-12" />
 
-          {notes?.compare && (
-            <section className="mt-10">
-              <h2 className="text-xl font-semibold text-slate-950 dark:text-white">{notes.compare.heading}</h2>
-              <p className="mt-3 text-slate-600 dark:text-slate-300">{notes.compare.text}</p>
-            </section>
-          )}
-
-          <p className="mt-8 text-sm text-slate-500 dark:text-slate-400">
-            This is general guidance, not an inspection. If something about yours worries you, have a licensed pro look
-            at it.
-          </p>
-
-          <section className="mt-12">
-            <h2 className="text-xl font-semibold text-slate-950 dark:text-white">Common questions</h2>
-            <dl className="mt-4 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
-              {faq.map(({ q, a }) => (
-                <div key={q} className="py-4">
-                  <dt className="font-semibold text-slate-950 dark:text-white">{q}</dt>
-                  <dd className="mt-1 text-slate-600 dark:text-slate-400">{a}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-
-          <p className="mt-8 text-slate-600 dark:text-slate-300">
-            Working out a monthly number? See{" "}
-            <Link href="/blog/how-much-to-set-aside-for-capex-on-a-rental" className={link}>
-              how much to set aside for CapEx
-            </Link>
-            , or keep your list in the free{" "}
-            <Link href="/capex-spreadsheet-template" className={link}>
-              CapEx spreadsheet template
-            </Link>
-            .
-          </p>
-
-          <PlanEveryReplacement className="mt-12" />
-
-          {related.length > 0 && (
-            <section className="mt-12">
-              <h2 className="text-xl font-semibold text-slate-950 dark:text-white">
-                {sameCategory.length > 0 ? relatedHeading(item.category) : "More component lifespans"}
-              </h2>
-              <ul className="mt-3 space-y-1.5">
-                {related.map((c) => (
-                  <li key={c.slug}>
-                    <Link href={`/lifespan/${c.slug}`} className="text-amber-700 underline underline-offset-2 hover:text-amber-800 dark:text-amber-400">
-                      {c.name}
-                    </Link>{" "}
-                    <span className="text-slate-500 dark:text-slate-400">
-                      {c.lifeLow}–{c.lifeHigh} years
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+            {related.length > 0 && (
+              <section className="mt-12">
+                <h2 className="text-2xl font-extrabold tracking-tight text-balance text-ink">
+                  {sameCategory.length > 0 ? relatedHeading(item.category) : "More component lifespans"}
+                </h2>
+                <ul className="mt-3 grid gap-x-8 gap-y-1.5 sm:grid-cols-2 lg:grid-cols-3">
+                  {related.map((c) => (
+                    <li key={c.slug}>
+                      <Link href={`/lifespan/${c.slug}`} className="text-ink underline underline-offset-2 hover:decoration-2">
+                        {c.name}
+                      </Link>{" "}
+                      <span className="text-muted">
+                        {c.lifeLow}–{c.lifeHigh} years
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </div>
         </article>
       </main>
       <SiteFooter />

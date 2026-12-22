@@ -35,7 +35,7 @@ function escapeHtml(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-const LINK = "text-amber-700 underline underline-offset-2 hover:text-amber-800 dark:text-amber-400";
+const LINK = "text-ink underline underline-offset-2 hover:decoration-2";
 
 function inline(s: string): string {
   let out = escapeHtml(s);
@@ -43,7 +43,7 @@ function inline(s: string): string {
     const external = /^https?:\/\//.test(href);
     return `<a href="${href}" class="${LINK}"${external ? ' rel="noopener"' : ""}>${text}</a>`;
   });
-  out = out.replace(/\*\*([^*]+)\*\*/g, '<strong class="font-semibold text-slate-950 dark:text-white">$1</strong>');
+  out = out.replace(/\*\*([^*]+)\*\*/g, '<strong class="font-semibold text-ink">$1</strong>');
   out = out.replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\w)/g, "$1<em>$2</em>");
   return out;
 }
