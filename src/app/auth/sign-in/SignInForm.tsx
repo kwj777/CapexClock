@@ -188,7 +188,7 @@ export default function SignInForm({ next, linkFailed = false }: { next: string;
           <div
             ref={sentRef}
             tabIndex={-1}
-            className="rounded-2xl bg-emerald-50 p-6 text-emerald-900 ring-1 ring-emerald-200 focus:outline-none dark:bg-emerald-500/10 dark:text-emerald-200 dark:ring-emerald-500/30"
+            className="rounded-lg bg-emerald-50 p-6 text-emerald-900 ring-1 ring-emerald-200 focus:outline-none dark:bg-emerald-500/10 dark:text-emerald-200 dark:ring-emerald-500/30"
           >
             <p className="font-semibold">Check your email</p>
             <p className="mt-1 text-sm">
@@ -203,7 +203,7 @@ export default function SignInForm({ next, linkFailed = false }: { next: string;
                 setSendAgain(true);
                 setStatus({ kind: "idle" });
               }}
-              className="mt-3 text-sm font-semibold underline underline-offset-2 hover:text-emerald-950 dark:hover:text-white"
+              className="mt-3 text-sm font-semibold underline underline-offset-2 hover:text-emerald-950"
             >
               Wrong address or didn&apos;t get it? Send another link
             </button>
@@ -219,7 +219,7 @@ export default function SignInForm({ next, linkFailed = false }: { next: string;
             </p>
           )}
           <label className="block">
-            <span className="text-sm font-medium text-slate-700 dark:text-slate-300">Email</span>
+            <span className="text-sm font-medium text-ink">Email</span>
             <input
               ref={emailRef}
               type="email"
@@ -227,7 +227,7 @@ export default function SignInForm({ next, linkFailed = false }: { next: string;
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 block w-full rounded-lg border border-slate-500 bg-white px-3 py-2.5 text-slate-900 placeholder:text-slate-500 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/30 dark:border-slate-500 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-400"
+              className="mt-1 block w-full rounded-lg border border-field bg-card px-3 py-2.5 text-ink placeholder:text-muted"
               placeholder="you@example.com"
             />
           </label>
@@ -236,12 +236,12 @@ export default function SignInForm({ next, linkFailed = false }: { next: string;
               {/* Holds the widget's height while it loads, so the button doesn't jump. */}
               <div ref={setCaptchaBox} className={captcha.kind === "failed" ? undefined : "min-h-[65px]"} />
               {captcha.kind === "failed" && (
-                <p role="alert" className="mt-2 text-sm text-red-700 dark:text-red-400">
+                <p role="alert" className="mt-2 text-sm text-alert">
                   {withMailLink(CAPTCHA_FAILED_TEXT)}
                 </p>
               )}
               {waitShown && captcha.kind !== "failed" && (
-                <p role="alert" className="mt-2 text-sm text-amber-800 dark:text-amber-300">
+                <p role="alert" className="mt-2 text-sm text-warn">
                   {CAPTCHA_WAIT_TEXT}
                 </p>
               )}
@@ -250,22 +250,22 @@ export default function SignInForm({ next, linkFailed = false }: { next: string;
           <button
             type="submit"
             disabled={status.kind === "sending"}
-            className="w-full rounded-lg bg-amber-500 px-4 py-3 font-semibold text-slate-950 hover:bg-amber-400 disabled:opacity-60"
+            className="w-full rounded-md bg-accent px-4 py-3 font-bold text-on-accent hover:bg-accent-hover disabled:opacity-60"
           >
             {status.kind === "sending" ? "Sending…" : "Email me a sign-in link"}
           </button>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-muted">
             See how we handle your email on our{" "}
-            <Link href="/privacy" className="underline underline-offset-2 hover:text-slate-900 dark:hover:text-white">
+            <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">
               privacy page
             </Link>
             .
           </p>
           {status.kind === "error" && (
-            <div role="alert" className="text-sm text-red-700 dark:text-red-400">
+            <div role="alert" className="text-sm text-alert">
               <p>{withMailLink(status.message)}</p>
               {status.detail && (
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Details: {status.detail}</p>
+                <p className="mt-1 text-xs text-muted">Details: {status.detail}</p>
               )}
             </div>
           )}

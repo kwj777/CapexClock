@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import PresaleCompleted from "@/components/paid/PresaleCompleted";
+import PageBand, { pageLead, pageTitle, readingColumn } from "@/components/PageBand";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import {
   FOUNDING_PROMISE_TEXT,
@@ -41,7 +42,7 @@ const EMAIL_SUBJECTS: Record<Offer, string> = {
 // taken out later, members can still cancel by email.
 const PORTAL = presaleLinksFromEnv().portal;
 
-const link = "text-amber-700 underline underline-offset-2 hover:text-amber-800 dark:text-amber-400";
+const link = "text-ink underline underline-offset-2 hover:decoration-2";
 
 async function offerFrom(params: PageProps<"/thanks/[offer]">["params"]): Promise<Offer> {
   const { offer } = await params;
@@ -70,109 +71,112 @@ export default async function ThanksPage({ params }: PageProps<"/thanks/[offer]"
   return (
     <>
       <PresaleCompleted offer={offer} />
-      <SiteHeader />
+      <SiteHeader flush />
       <main id="main" className="flex-1">
-        <article className="mx-auto w-full max-w-3xl px-4 pb-20 pt-6 sm:px-6">
-          <h1 className="text-3xl font-semibold tracking-tight text-balance text-slate-950 sm:text-4xl dark:text-white">
-            {TITLES[offer]}
-          </h1>
-          <p className="mt-4 text-lg text-slate-600 dark:text-slate-300">
-            Your payment went through, and Stripe is emailing you a receipt.
-          </p>
-
-          <Section title="What happens next">
-            <ol className="list-decimal space-y-3 pl-5">
-              {offer === "membership" ? (
-                <>
-                  <li>
-                    <strong className="font-semibold text-slate-950 dark:text-white">Save your properties.</strong>{" "}
-                    <Link href="/app" prefetch={false} className={link}>
-                      Sign in to My properties
-                    </Link>{" "}
-                    with the email you paid with, and save each building with its components.
-                  </li>
-                  <li>
-                    Within 2 business days, we switch on your membership and email you from {CONTACT_EMAIL} when
-                    it&apos;s on.
-                  </li>
-                  {/* Written for this page: OFFER_TEXT's wording is a list of what's included, for /pricing. */}
-                  <li>
-                    You&apos;ll get an email from us before each replacement comes due, plus a yearly budget summary
-                    and a yearly condition report. They go out automatically from the properties you save, and you
-                    can turn any of them off under Email settings in My properties.
-                  </li>
-                  <li>
-                    Would you rather we set it up for you? {sendDetails}
-                  </li>
-                </>
-              ) : (
-                <>
-                  <li>
-                    <strong className="font-semibold text-slate-950 dark:text-white">Send us your building&apos;s details.</strong>{" "}
-                    {sendDetails} If you know each item&apos;s condition (good, fair or poor), add it, with any notes.
-                  </li>
-                  <li>We make your report by hand and email it to you within 2 business days of getting your details.</li>
-                  <li>
-                    Share it with your lender or a buyer if you like. It&apos;s a planning document, not an inspection,
-                    so they should get their own inspection too.
-                  </li>
-                </>
-              )}
-            </ol>
-          </Section>
-
-          {offer === "membership" ? (
-            <Section title="Your membership">
-              <p className="font-medium text-slate-950 dark:text-white">
-                {PORTAL ? OFFER_TEXT.membership.priceNote : MEMBERSHIP_RENEWS_TEXT}
-              </p>
-              <p className="mt-3">
-                {PORTAL ? (
+        <article>
+          <PageBand>
+            <h1 className={pageTitle}>
+              {TITLES[offer]}
+            </h1>
+            <p className={pageLead}>
+              Your payment went through, and Stripe is emailing you a receipt.
+            </p>
+          </PageBand>
+          <div className={readingColumn}>
+            <Section title="What happens next">
+              <ol className="list-decimal space-y-3 pl-5">
+                {offer === "membership" ? (
                   <>
-                    To cancel, or to change your card, use{" "}
-                    <a href={PORTAL} className={link}>
-                      Manage or cancel membership
-                    </a>
-                    . It&apos;s also at the bottom of every page.
+                    <li>
+                      <strong className="font-semibold text-ink">Save your properties.</strong>{" "}
+                      <Link href="/app" prefetch={false} className={link}>
+                        Sign in to My properties
+                      </Link>{" "}
+                      with the email you paid with, and save each building with its components.
+                    </li>
+                    <li>
+                      Within 2 business days, we switch on your membership and email you from {CONTACT_EMAIL} when
+                      it&apos;s on.
+                    </li>
+                    {/* Written for this page: OFFER_TEXT's wording is a list of what's included, for /pricing. */}
+                    <li>
+                      You&apos;ll get an email from us before each replacement comes due, plus a yearly budget summary
+                      and a yearly condition report. They go out automatically from the properties you save, and you
+                      can turn any of them off under Email settings in My properties.
+                    </li>
+                    <li>
+                      Would you rather we set it up for you? {sendDetails}
+                    </li>
                   </>
                 ) : (
                   <>
-                    To cancel, email{" "}
-                    <a href={`mailto:${CONTACT_EMAIL}`} className={link}>
-                      {CONTACT_EMAIL}
-                    </a>{" "}
-                    and we&apos;ll cancel it.
+                    <li>
+                      <strong className="font-semibold text-ink">Send us your building&apos;s details.</strong>{" "}
+                      {sendDetails} If you know each item&apos;s condition (good, fair or poor), add it, with any notes.
+                    </li>
+                    <li>We make your report by hand and email it to you within 2 business days of getting your details.</li>
+                    <li>
+                      Share it with your lender or a buyer if you like. It&apos;s a planning document, not an inspection,
+                      so they should get their own inspection too.
+                    </li>
                   </>
                 )}
-              </p>
-              <p className="mt-3">
-                {REFUND_TEXT} {FOUNDING_PROMISE_TEXT}
-              </p>
+              </ol>
             </Section>
-          ) : (
-            <Section title="Your report">
-              <p>
-                Its cover says: &ldquo;{REPORT_LABEL}&rdquo;{" "}
-                <a href={SAMPLE_REPORT_PATH} className={link}>
-                  See a sample report (PDF)
-                </a>
-                .
-              </p>
-              <p className="mt-3">{REFUND_TEXT}</p>
-            </Section>
-          )}
 
-          <p className="mt-10 text-slate-600 dark:text-slate-300">
-            Questions? Email{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`} className={link}>
-              {CONTACT_EMAIL}
-            </a>
-            . See our{" "}
-            <Link href="/terms" className={link}>
-              terms
-            </Link>
-            .
-          </p>
+            {offer === "membership" ? (
+              <Section title="Your membership">
+                <p className="font-medium text-ink">
+                  {PORTAL ? OFFER_TEXT.membership.priceNote : MEMBERSHIP_RENEWS_TEXT}
+                </p>
+                <p className="mt-3">
+                  {PORTAL ? (
+                    <>
+                      To cancel, or to change your card, use{" "}
+                      <a href={PORTAL} className={link}>
+                        Manage or cancel membership
+                      </a>
+                      . It&apos;s also at the bottom of every page.
+                    </>
+                  ) : (
+                    <>
+                      To cancel, email{" "}
+                      <a href={`mailto:${CONTACT_EMAIL}`} className={link}>
+                        {CONTACT_EMAIL}
+                      </a>{" "}
+                      and we&apos;ll cancel it.
+                    </>
+                  )}
+                </p>
+                <p className="mt-3">
+                  {REFUND_TEXT} {FOUNDING_PROMISE_TEXT}
+                </p>
+              </Section>
+            ) : (
+              <Section title="Your report">
+                <p>
+                  Its cover says: &ldquo;{REPORT_LABEL}&rdquo;{" "}
+                  <a href={SAMPLE_REPORT_PATH} className={link}>
+                    See a sample report (PDF)
+                  </a>
+                  .
+                </p>
+                <p className="mt-3">{REFUND_TEXT}</p>
+              </Section>
+            )}
+
+            <p className="mt-10 text-muted">
+              Questions? Email{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`} className={link}>
+                {CONTACT_EMAIL}
+              </a>
+              . See our{" "}
+              <Link href="/terms" className={link}>
+                terms
+              </Link>
+              .
+            </p>
+          </div>
         </article>
       </main>
       <SiteFooter />
@@ -183,8 +187,8 @@ export default async function ThanksPage({ params }: PageProps<"/thanks/[offer]"
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-10">
-      <h2 className="text-xl font-semibold text-slate-950 dark:text-white">{title}</h2>
-      <div className="mt-3 text-slate-600 dark:text-slate-300">{children}</div>
+      <h2 className="text-2xl font-extrabold tracking-tight text-balance text-ink">{title}</h2>
+      <div className="mt-3 text-muted">{children}</div>
     </section>
   );
 }

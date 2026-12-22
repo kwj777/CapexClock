@@ -12,12 +12,12 @@ export const PAGE_UPDATED = {
   "/": "2026-12-22",
   "/capex-calculator": "2026-12-22",
   "/reserve-calculator": "2026-12-22",
-  "/capex-spreadsheet-template": "2026-12-21",
-  "/lifespan": "2026-12-21",
-  "/lifespan/*": "2026-12-21",
-  "/pricing": "2026-12-21",
-  "/about": "2026-12-21",
-  "/capexclock-vs-spreadsheet": "2026-12-21",
+  "/capex-spreadsheet-template": "2026-12-22",
+  "/lifespan": "2026-12-22",
+  "/lifespan/*": "2026-12-22",
+  "/pricing": "2026-12-22",
+  "/about": "2026-12-22",
+  "/capexclock-vs-spreadsheet": "2026-12-22",
 } as const satisfies Record<string, string>;
 
 export type DatedPage = keyof typeof PAGE_UPDATED;

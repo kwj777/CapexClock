@@ -10,7 +10,6 @@ import Portfolio from "@/components/account/Portfolio";
 import { CalculatorView } from "@/components/calculator/Calculator";
 import { ComparisonPanel } from "@/components/calculator/CompareAtRisk";
 import ForecastPdf from "@/components/export/ForecastPdf";
-import ForecastMockup from "@/components/ForecastMockup";
 import ConditionReportPdf from "@/components/report/ConditionReportPdf";
 import QuickEstimate from "@/components/reserve/QuickEstimate";
 import { exportDetails } from "@/lib/export/rows";
@@ -193,12 +192,6 @@ describe("the replace-now comparison", () => {
       ).toMatchSnapshot();
     });
   }
-});
-
-describe("the home page illustration", () => {
-  it("in 2026", () => {
-    expect(inYear(2026, () => text(<ForecastMockup />))).toMatchSnapshot();
-  });
 });
 
 describe("the portfolio", () => {

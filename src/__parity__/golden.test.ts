@@ -24,8 +24,6 @@ import {
   lifespanDescription,
   lifespanEstimate,
   lifespanTitle,
-  mockupBadgeReserve,
-  mockupReservePerUnit,
   parseUnitCount,
   quickEstimate,
   quickSystems,
@@ -258,12 +256,6 @@ describe("saved properties and the portfolio", () => {
       ]).toMatchSnapshot();
     });
   }
-});
-
-describe("the home page illustration", () => {
-  it("works out its per-unit reserve", () => {
-    expect([`perUnit ${n(mockupReservePerUnit())}`, `badge $${mockupBadgeReserve()}`]).toMatchSnapshot();
-  });
 });
 
 describe("what if we replace everything at risk now", () => {

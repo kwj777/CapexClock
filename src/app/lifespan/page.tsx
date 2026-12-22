@@ -3,6 +3,7 @@ import Link from "next/link";
 import LifespanChart from "@/components/lifespan/LifespanChart";
 import { lifespanChartRows } from "@/components/lifespan/lifespan-chart";
 import PlanEveryReplacement from "@/components/lifespan/PlanEveryReplacement";
+import PageBand, { pageLead, pageTitle } from "@/components/PageBand";
 import PageByline from "@/components/PageByline";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { getLibrary, getTypicalCosts } from "@/lib/library/source";
@@ -65,8 +66,8 @@ function answers(library: LibraryComponent[]) {
   return { answer, faq };
 }
 
-const link = "text-amber-700 underline underline-offset-2 hover:text-amber-800 dark:text-amber-400";
-const sectionHeading = "text-xl font-semibold text-slate-950 dark:text-white";
+const link = "text-ink underline underline-offset-2 hover:decoration-2";
+const sectionHeading = "text-2xl font-extrabold tracking-tight text-balance text-ink";
 
 export default async function LifespanIndex() {
   const [library, typicalCosts] = await Promise.all([getLibrary(), getTypicalCosts()]);
@@ -78,15 +79,17 @@ export default async function LifespanIndex() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd(faq)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(pageJsonLd) }} />
-      <SiteHeader />
+      <SiteHeader flush />
       <main id="main" className="flex-1">
-        <div className="mx-auto w-full max-w-3xl px-4 pb-20 pt-6 sm:px-6">
-          <h1 className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
+        <PageBand>
+          <h1 className={pageTitle}>
             How long do building components last?
           </h1>
-          <p className="mt-4 text-lg text-pretty text-slate-600 dark:text-slate-300">{answer}</p>
-          <PageByline updated={PAGE_UPDATED["/lifespan"]} className="mt-3" />
-          <p className="mt-4 text-slate-600 dark:text-slate-300">
+          <p className={pageLead}>{answer}</p>
+          <PageByline updated={PAGE_UPDATED["/lifespan"]} onGround className="mt-2" />
+        </PageBand>
+        <div className="mx-auto w-full max-w-6xl px-4 pb-20 pt-2 sm:px-6">
+          <p className="mt-4 text-muted">
             Pick one to see what affects it and when yours is likely due, or put all of yours into the{" "}
             <Link href="/capex-calculator" className={link}>
               free CapEx calculator
@@ -98,17 +101,17 @@ export default async function LifespanIndex() {
             <h2 id="chart-heading" className={sectionHeading}>
               How long does each component last, and what does it cost?
             </h2>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Choose a column heading to sort the chart.</p>
+            <p className="mt-1 text-sm text-muted">Choose a column heading to sort the chart.</p>
             <div className="mt-4">
               <LifespanChart rows={rows} />
             </div>
           </section>
 
-          <section className="mt-10" aria-labelledby="numbers-heading">
+          <section className="mt-14 max-w-3xl" aria-labelledby="numbers-heading">
             <h2 id="numbers-heading" className={sectionHeading}>
               Where do these numbers come from?
             </h2>
-            <div className="mt-3 space-y-3 text-slate-600 dark:text-slate-300">
+            <div className="mt-3 space-y-3 text-muted">
               <p>
                 Typical life is the usual range for each component. Where yours falls depends on how it was installed,
                 how hard it&apos;s used and how well it&apos;s kept up. The calculator starts from the middle of the
@@ -128,15 +131,15 @@ export default async function LifespanIndex() {
             </div>
           </section>
 
-          <section className="mt-10" aria-labelledby="faq-heading">
+          <section className="mt-14 max-w-3xl" aria-labelledby="faq-heading">
             <h2 id="faq-heading" className={sectionHeading}>
               Common questions
             </h2>
-            <dl className="mt-4 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+            <dl className="mt-4 divide-y divide-line border-y border-line">
               {faq.map(({ q, a }) => (
                 <div key={q} className="py-4">
-                  <dt className="font-semibold text-slate-950 dark:text-white">{q}</dt>
-                  <dd className="mt-1 text-slate-600 dark:text-slate-400">{a}</dd>
+                  <dt className="text-lg font-bold text-ink">{q}</dt>
+                  <dd className="mt-1 text-muted">{a}</dd>
                 </div>
               ))}
             </dl>
