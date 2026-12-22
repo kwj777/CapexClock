@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import SignOutButton from "@/components/account/SignOutButton";
 import TrackWelcome from "@/components/account/TrackWelcome";
-import { SiteFooter } from "@/components/SiteChrome";
+import { ClockMark, SiteFooter } from "@/components/SiteChrome";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { getAccount } from "./account";
 
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 // Padded to a comfortable tap size; nowrap so "My properties" never splits over two lines.
 const navLink =
-  "whitespace-nowrap py-2 text-sm font-medium text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white";
+  "whitespace-nowrap py-2 text-sm font-semibold text-on-ground underline-offset-4 hover:underline";
 
 export default async function AppLayout({ children }: LayoutProps<"/app">) {
   // Accounts aren't set up on this deployment.
@@ -24,10 +24,11 @@ export default async function AppLayout({ children }: LayoutProps<"/app">) {
 
   return (
     <>
-      <header className="border-b border-slate-200 dark:border-slate-800">
+      <header className="focus-inherit bg-ground text-on-ground">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2.5 sm:px-6">
           <nav className="flex flex-wrap items-center gap-x-5">
-            <Link href="/app" className="text-lg font-semibold tracking-tight text-slate-950 dark:text-white">
+            <Link href="/app" className="flex items-center gap-2 text-lg font-extrabold tracking-tight">
+              <ClockMark className="h-6 w-6 [--mark-arc:#fff] dark:[--mark-arc:#f7b32b]" />
               CapexClock
             </Link>
             {/* Phones go there with the logo, which keeps the header to one row. */}
@@ -39,7 +40,7 @@ export default async function AppLayout({ children }: LayoutProps<"/app">) {
             </Link>
           </nav>
           <div className="flex items-center gap-3">
-            {email && <span className="hidden text-sm text-slate-500 sm:inline dark:text-slate-400">{email}</span>}
+            {email && <span className="hidden text-sm text-on-ground-muted sm:inline">{email}</span>}
             <SignOutButton className={navLink} />
           </div>
         </div>

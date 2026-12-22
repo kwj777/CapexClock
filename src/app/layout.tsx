@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import Analytics from "@/components/Analytics";
 import RememberCameFrom from "@/components/RememberCameFrom";
 import { SHARED_OPEN_GRAPH, SHARED_TWITTER } from "@/lib/metadata";
@@ -8,8 +8,8 @@ import "./globals.css";
 
 // "optional" keeps the fallback font on slow first loads instead of swapping
 // late, which would push back Largest Contentful Paint.
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const schibsted = Schibsted_Grotesk({
+  variable: "--font-schibsted",
   subsets: ["latin"],
   display: "optional",
 });
@@ -31,8 +31,8 @@ export const revalidate = 86400;
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#020617" },
+    { media: "(prefers-color-scheme: light)", color: "#f7b32b" },
+    { media: "(prefers-color-scheme: dark)", color: "#1d2850" },
   ],
   colorScheme: "light dark",
 };
@@ -41,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} h-full antialiased`}
+      className={`${schibsted.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
         {/* Above the page until a keyboard user tabs to it; every page's main area has id="main". */}

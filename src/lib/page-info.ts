@@ -9,7 +9,7 @@ import { CONTACT_EMAIL, LEGAL_NAME, SITE_URL } from "@/lib/site";
  * keep their own "Last updated" lines.
  */
 export const PAGE_UPDATED = {
-  "/": "2026-12-21",
+  "/": "2026-12-22",
   "/capex-calculator": "2026-12-21",
   "/reserve-calculator": "2026-12-21",
   "/capex-spreadsheet-template": "2026-12-21",

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ForecastMockup from "@/components/ForecastMockup";
+import { formatMoney } from "@/components/calculator/format";
+import BuildingCutaway from "@/components/home/BuildingCutaway";
+import { exampleBuilding, type ExampleBuilding } from "@/components/home/example-building";
 import PageByline from "@/components/PageByline";
 import SignupForm from "@/components/SignupForm";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
@@ -123,169 +125,247 @@ const appJsonLd = {
 
 const pageJsonLd = webPageJsonLd({ page: "/", name: HOME_TITLE, description: SITE_DESCRIPTION });
 
-function CtaButton({ className = "" }: { className?: string }) {
+const h2 = "text-3xl font-extrabold tracking-tight text-balance text-ink sm:text-[2.6rem] sm:leading-[1.08]";
+const h3 = "text-xl font-bold text-ink";
+const textLink = "font-semibold text-ink underline underline-offset-2 hover:decoration-2";
+
+/** onGround: navy on the amber hero. Everywhere else, and at night, the button is amber. */
+function CtaButton({ onGround = false }: { onGround?: boolean }) {
+  const colors = onGround
+    ? "bg-[#17203a] text-white hover:bg-[#26325a] dark:bg-accent dark:text-on-accent dark:hover:bg-accent-hover focus-visible:ring-offset-ground"
+    : "bg-accent text-on-accent hover:bg-accent-hover focus-visible:ring-offset-page";
   return (
     <Link
       href="/capex-calculator"
-      className={`inline-flex items-center justify-center rounded-lg bg-amber-500 px-6 py-3 text-base font-semibold text-slate-950 shadow-sm transition hover:bg-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 ${className}`}
+      className={`inline-flex min-h-13 items-center justify-center rounded-md px-6 py-3 text-center text-[1.06rem] font-bold text-balance transition focus:outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:ring-offset-2 ${colors}`}
     >
       Get my monthly reserve number (free, no signup)
     </Link>
   );
 }
 
+/** A small working picture for each of the three steps, all from the example building. */
+function StepPicture({ step, building }: { step: number; building: ExampleBuilding }) {
+  if (step === 0)
+    return (
+      <ul className="space-y-2">
+        {building.systems.slice(-3).map((s) => (
+          <li key={s.slug} className="flex justify-between gap-2 rounded bg-card px-3 py-2 text-[0.95rem] ring-1 ring-line">
+            {s.name} <strong>{s.installed}</strong>
+          </li>
+        ))}
+      </ul>
+    );
+  if (step === 1)
+    return (
+      <div
+        className="flex items-end gap-1.5"
+        role="img"
+        aria-label={`Example costs by year. The biggest is ${formatMoney(building.biggest.total)} in ${building.biggest.year}.`}
+      >
+        {building.years.map((y, i) => (
+          <div key={y.year} className="flex min-w-0 flex-1 flex-col items-center gap-1">
+            <div className="flex h-26 w-full items-end">
+              <div
+                className={`min-h-0.5 w-full ${y.year === building.biggest.year ? "bg-accent" : i === 0 ? "bg-[#b8321a] dark:bg-[#e8694d]" : "bg-ink"}`}
+                style={{ height: `${y.share * 100}%` }}
+              />
+            </div>
+            <span className="text-[0.8rem]">{`’${String(y.year).slice(2)}`}</span>
+          </div>
+        ))}
+      </div>
+    );
+  return (
+    <p>
+      <span className="block text-7xl font-extrabold tracking-tighter">{formatMoney(building.perUnit)}</span>
+      <span className="mt-1 block font-semibold">per unit, per month</span>
+    </p>
+  );
+}
+
 export default function Home() {
+  const building = exampleBuilding(new Date().getFullYear());
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd(FAQ)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(appJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(pageJsonLd) }} />
 
-      <SiteHeader />
+      <SiteHeader flush />
 
-      <main id="main" className="flex-1">
-        {/* Hero */}
-        <section className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pb-20 pt-10 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:pt-16">
-          <div>
-            <h1 className="text-4xl font-semibold tracking-tight text-balance text-slate-950 dark:text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
-              Know exactly how much to reserve for capex, per unit, every month.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg text-pretty text-slate-600 dark:text-slate-300">{WHAT_IS}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <CtaButton />
-              <span className="text-sm text-slate-500 dark:text-slate-400">For self-managing landlords, from one rental to 100+ units</span>
+      <main id="main" className="flex-1 text-[1.06rem]">
+        {/* Hero: the ground of the drawing runs into the navy strip below it. */}
+        <section className="focus-inherit overflow-hidden bg-ground text-on-ground">
+          <div className="mx-auto grid w-full max-w-6xl items-end gap-x-10 gap-y-8 px-4 pt-8 sm:px-6 lg:grid-cols-[0.92fr_1.08fr]">
+            <div className="lg:pb-28">
+              <h1 className="text-[2.3rem] leading-[1.04] font-extrabold tracking-[-0.03em] text-balance sm:text-5xl lg:text-[3.4rem]">
+                Know exactly how much to reserve for capex, per unit, every month.
+              </h1>
+              <p className="mt-6 max-w-xl text-pretty text-on-ground-muted">{WHAT_IS}</p>
+              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <CtaButton onGround />
+                <span className="text-[0.95rem] text-on-ground-muted">For self-managing landlords, from one rental to 100+ units</span>
+              </div>
+            </div>
+            <div className="mx-auto w-full max-w-2xl">
+              <BuildingCutaway building={building} />
             </div>
           </div>
-          <ForecastMockup />
+        </section>
+        <section aria-label="Example building" className="bg-panel text-white">
+          <div className="mx-auto w-full max-w-6xl px-4 pb-9 pt-6 sm:px-6">
+            <ul className="grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
+              {building.systems.map((s) => (
+                <li key={s.slug}>
+                  <span className={`block text-2xl font-extrabold ${s.yearsLeft === 0 ? "text-[#ffb09c]" : ""}`}>{s.due}</span>
+                  <span className="mt-0.5 block font-semibold">{s.name}</span>
+                  <span className="block text-on-panel-muted">{formatMoney(s.cost)}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-[0.95rem] text-on-panel-muted">
+              Badges show years left. Example {building.units}-unit building: reserve{" "}
+              <strong className="text-white">{formatMoney(building.perUnit)} per unit, a month</strong>
+              {building.neededNow > 0 && `, plus ${formatMoney(building.neededNow)} needed in ${building.year}`}.
+            </p>
+          </div>
         </section>
 
         {/* Problem */}
-        <section className="border-y border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/50">
-          <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
-            <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-slate-950 dark:text-white">
-              The big expenses are predictable. Most owners just aren&apos;t tracking them.
-            </h2>
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
-              {PROBLEMS.map((p) => (
-                <div key={p.title} className="rounded-xl bg-white p-6 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
-                  <h3 className="font-semibold text-slate-950 dark:text-white">{p.title}</h3>
-                  <p className="mt-2 text-slate-600 dark:text-slate-400">{p.body}</p>
-                </div>
-              ))}
-            </div>
-            <p className="mt-10 max-w-3xl text-lg text-pretty text-slate-700 dark:text-slate-300">
+        <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:py-22">
+          <h2 className={`max-w-3xl ${h2}`}>
+            The big expenses are predictable. Most owners just aren&apos;t tracking them.
+          </h2>
+          <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
+            {PROBLEMS.map((p) => (
+              <div key={p.title} className="border-t-4 border-ink pt-4">
+                <h3 className={h3}>{p.title}</h3>
+                <p className="mt-2 text-muted">{p.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+        <section className="bg-tint">
+          <p className="mx-auto w-full max-w-6xl px-4 py-12 text-xl leading-relaxed font-medium text-pretty sm:px-6 sm:text-[1.6rem] sm:leading-[1.42] lg:py-15">
+            <span className="block max-w-[980px]">
               Still reserving a flat 5–10% of rent? That rule ignores how old your roof, boiler and water heaters
               actually are. CapexClock builds your reserve from your building&apos;s real components and install years,
               so you can see whether your number is too low before a big bill proves it.
-            </p>
-          </div>
+            </span>
+          </p>
         </section>
 
         {/* How it works */}
-        <section className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-950 dark:text-white">How does CapexClock work?</h2>
-          <ol className="mt-10 grid gap-8 md:grid-cols-3">
+        <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:py-22">
+          <h2 className={h2}>How does CapexClock work?</h2>
+          <ol className="mt-9 grid gap-8 md:grid-cols-3">
             {STEPS.map((s, i) => (
               <li key={s.title}>
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-950 font-mono text-sm font-semibold text-white dark:bg-amber-500 dark:text-slate-950">
-                  {i + 1}
-                </span>
-                <h3 className="mt-4 text-lg font-semibold text-slate-950 dark:text-white">{s.title}</h3>
-                <p className="mt-2 text-slate-600 dark:text-slate-400">{s.body}</p>
+                <div className="flex h-44 flex-col justify-center rounded-md bg-tint p-5">
+                  <StepPicture step={i} building={building} />
+                </div>
+                <h3 className={`mt-4 ${h3}`}>
+                  {i + 1}. {s.title}
+                </h3>
+                <p className="mt-1.5 text-muted">{s.body}</p>
               </li>
             ))}
           </ol>
-          <div className="mt-12 max-w-3xl rounded-xl bg-slate-50 p-6 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
-            <h3 className="font-semibold text-slate-950 dark:text-white">Where do the numbers come from?</h3>
-            <p className="mt-2 text-slate-600 dark:text-slate-400">
-              Each component starts with a typical lifespan range, and the forecast uses the middle of it until you
-              change it for your building. The calculator works out your reserve only from the replacement costs you enter, in
-              today&apos;s dollars with no inflation: the smallest monthly amount that has enough saved for each
-              replacement by the year it&apos;s due. The typical cost ranges we show for comparison come from published
-              cost guides, named on each{" "}
-              <Link
-                href="/lifespan"
-                className="font-medium text-amber-700 underline underline-offset-2 hover:text-amber-800 dark:text-amber-400"
-              >
-                component&apos;s lifespan page
-              </Link>
-              .
-            </p>
-          </div>
-          <div className="mt-12">
-            <CtaButton />
+          <div className="mt-13 grid gap-x-12 gap-y-4 border-t border-line pt-8 lg:grid-cols-[1fr_2.1fr]">
+            <h3 className={h3}>Where do the numbers come from?</h3>
+            <div>
+              <p className="text-muted">
+                Each component starts with a typical lifespan range, and the forecast uses the middle of it until you
+                change it for your building. The calculator works out your reserve only from the replacement costs you enter, in
+                today&apos;s dollars with no inflation: the smallest monthly amount that has enough saved for each
+                replacement by the year it&apos;s due. The typical cost ranges we show for comparison come from published
+                cost guides, named on each{" "}
+                <Link href="/lifespan" className={textLink}>
+                  component&apos;s lifespan page
+                </Link>
+                .
+              </p>
+              <div className="mt-7">
+                <CtaButton />
+              </div>
+            </div>
           </div>
         </section>
 
         {/* Free tools */}
-        <section className="border-t border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/50">
-          <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
-            <h2 className="text-3xl font-semibold tracking-tight text-slate-950 dark:text-white">
-              What can I use for free?
-            </h2>
-            <p className="mt-3 max-w-2xl text-lg text-slate-600 dark:text-slate-300">No signup needed.</p>
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
-              {TOOLS.map((t) => (
+        <section className="bg-tint">
+          <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:py-22">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+              <h2 className={h2}>What can I use for free?</h2>
+              <p className="text-lg text-muted">No signup needed.</p>
+            </div>
+            <div className="mt-8 grid gap-5 md:grid-cols-[1.35fr_1fr_1fr]">
+              {TOOLS.map((t, i) => (
                 <Link
                   key={t.href}
                   href={t.href}
-                  className="group rounded-xl bg-white p-6 ring-1 ring-slate-200 transition hover:ring-amber-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50 dark:bg-slate-900 dark:ring-slate-800 dark:focus-visible:ring-offset-slate-950 dark:hover:ring-amber-500"
+                  className={`group flex flex-col justify-between gap-7 rounded-md p-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:ring-offset-2 focus-visible:ring-offset-tint ${i === 0 ? "bg-panel text-white" : "bg-card text-ink"}`}
                 >
-                  <h3 className="font-semibold text-slate-950 group-hover:text-amber-700 dark:text-white dark:group-hover:text-amber-400">
-                    {t.title} <span aria-hidden="true">→</span>
-                  </h3>
-                  <p className="mt-2 text-slate-600 dark:text-slate-400">{t.body}</p>
+                  <div>
+                    <h3 className="text-[1.4rem] leading-tight font-bold underline-offset-4 group-hover:underline">{t.title}</h3>
+                    <p className={`mt-2.5 ${i === 0 ? "text-on-panel-muted" : "text-muted"}`}>{t.body}</p>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="flex h-11 w-11 items-center justify-center self-end rounded-full bg-accent text-on-accent transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+                  >
+                    <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <path d="M3 10H16M10.5 4.5 16 10 10.5 15.5" />
+                    </svg>
+                  </span>
                 </Link>
               ))}
             </div>
-            <p className="mt-8 text-slate-600 dark:text-slate-400">
-              Popular:{" "}
-              {POPULAR_LIFESPANS.map((l, i) => (
-                <span key={l.slug}>
-                  {i > 0 && " · "}
-                  <Link
-                    href={`/lifespan/${l.slug}`}
-                    className="font-medium text-amber-700 underline underline-offset-2 hover:text-amber-800 dark:text-amber-400"
-                  >
-                    How long does a {l.label} last?
-                  </Link>
-                </span>
+            <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2.5 text-muted">
+              Popular:
+              {POPULAR_LIFESPANS.map((l) => (
+                <Link key={l.slug} href={`/lifespan/${l.slug}`} className={textLink}>
+                  How long does a {l.label} last?
+                </Link>
               ))}
-            </p>
+            </div>
           </div>
         </section>
 
         {/* Signup */}
-        <section id="signup" className="scroll-mt-8 bg-slate-950 dark:border-y dark:border-slate-800 dark:bg-slate-900">
-          <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2">
+        <section id="signup" className="bg-brick">
+          <div className="mx-auto grid w-full max-w-6xl items-center gap-x-16 gap-y-9 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-22">
             <div className="text-white">
-              <h2 className="text-3xl font-semibold tracking-tight">Using the calculator? Get reminders before something&apos;s due</h2>
-              <p className="mt-4 max-w-md text-lg text-slate-300">
+              <h2 className="text-3xl font-extrabold tracking-tight text-balance sm:text-[2.6rem] sm:leading-[1.08]">
+                Using the calculator? Get reminders before something&apos;s due
+              </h2>
+              <p className="mt-5 max-w-lg text-lg text-[#ffe9e2]">
                 The calculator is free to use today. We&apos;re deciding what to build next, like replacement
                 reminders and a condition report for lenders and buyers. Join the list to hear first. Your
                 answers help us build the right thing first.
               </p>
             </div>
-            <div className="rounded-2xl bg-white p-6 sm:p-8 dark:bg-slate-950 dark:ring-1 dark:ring-slate-800">
+            <div className="rounded-md bg-card p-5 text-base sm:p-8">
               <SignupForm />
             </div>
           </div>
         </section>
 
         {/* FAQ */}
-        <section className="mx-auto w-full max-w-3xl px-4 py-20 sm:px-6">
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-950 dark:text-white">
-            Frequently asked questions
-          </h2>
-          <dl className="mt-8 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
-            {FAQ.map(({ q, a }) => (
-              <div key={q} className="py-5">
-                <dt className="font-semibold text-slate-950 dark:text-white">{q}</dt>
-                <dd className="mt-1.5 text-slate-600 dark:text-slate-400">{a}</dd>
-              </div>
-            ))}
-          </dl>
-          <PageByline updated={PAGE_UPDATED["/"]} className="mt-8" />
+        <section className="mx-auto grid w-full max-w-6xl gap-x-12 gap-y-7 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_2.1fr] lg:py-22">
+          <h2 className={h2}>Frequently asked questions</h2>
+          <div>
+            <dl className="divide-y divide-line border-y border-line">
+              {FAQ.map(({ q, a }) => (
+                <div key={q} className="py-4.5">
+                  <dt className="text-lg font-bold text-ink">{q}</dt>
+                  <dd className="mt-1.5 text-muted">{a}</dd>
+                </div>
+              ))}
+            </dl>
+            <PageByline updated={PAGE_UPDATED["/"]} className="mt-8" />
+          </div>
         </section>
       </main>
 

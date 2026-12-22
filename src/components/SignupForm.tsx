@@ -22,7 +22,7 @@ const METHOD_OPTIONS = [
 type Status = "idle" | "submitting" | "success" | "error";
 
 const fieldClass =
-  "mt-1.5 block w-full rounded-lg border border-slate-500 bg-white px-3.5 py-2.5 text-base text-slate-900 shadow-sm placeholder:text-slate-500 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/30 dark:border-slate-500 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-400";
+  "mt-1.5 block w-full rounded-md border border-slate-500 bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-slate-500 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/30 dark:bg-page dark:placeholder:text-slate-400";
 
 export default function SignupForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -82,7 +82,7 @@ export default function SignupForm() {
               <Link
                 href="/app"
                 prefetch={false}
-                className="inline-flex items-center justify-center rounded-lg bg-amber-500 px-5 py-2.5 text-base font-semibold text-slate-950 shadow-sm transition hover:bg-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-emerald-950"
+                className="inline-flex items-center justify-center rounded-md bg-accent px-5 py-2.5 text-base font-bold text-on-accent transition hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-emerald-950"
               >
                 Save your property with a free account
               </Link>
@@ -126,7 +126,7 @@ function EarlyAccessForm({
       </p>
 
       <div>
-        <label htmlFor="email" className="text-sm font-medium text-slate-700 dark:text-slate-300">
+        <label htmlFor="email" className="text-[0.95rem] font-semibold text-ink">
           Email
         </label>
         <input
@@ -142,7 +142,7 @@ function EarlyAccessForm({
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="units" className="text-sm font-medium text-slate-700 dark:text-slate-300">
+          <label htmlFor="units" className="text-[0.95rem] font-semibold text-ink">
             How many units do you own?
           </label>
           <select id="units" name="units" defaultValue="" className={fieldClass}>
@@ -157,7 +157,7 @@ function EarlyAccessForm({
           </select>
         </div>
         <div>
-          <label htmlFor="current_method" className="text-sm font-medium text-slate-700 dark:text-slate-300">
+          <label htmlFor="current_method" className="text-[0.95rem] font-semibold text-ink">
             How do you plan for big replacements today?
           </label>
           <select
@@ -179,9 +179,9 @@ function EarlyAccessForm({
       </div>
 
       <div>
-        <label htmlFor="biggest_worry" className="text-sm font-medium text-slate-700 dark:text-slate-300">
+        <label htmlFor="biggest_worry" className="text-[0.95rem] font-semibold text-ink">
           What replacement worries you most right now?{" "}
-          <span className="font-normal text-slate-500 dark:text-slate-400">(optional)</span>
+          <span className="font-normal text-muted">(optional)</span>
         </label>
         <input
           id="biggest_worry"
@@ -196,14 +196,14 @@ function EarlyAccessForm({
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="w-full rounded-lg bg-amber-500 px-6 py-3 text-base font-semibold text-slate-950 shadow-sm transition hover:bg-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 disabled:cursor-wait disabled:opacity-70"
+        className="w-full rounded-md bg-panel px-6 py-3.5 text-base font-bold text-white transition hover:bg-[#26325a] focus:outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:ring-offset-2 dark:bg-accent dark:text-on-accent dark:hover:bg-accent-hover dark:focus-visible:ring-offset-card disabled:cursor-wait disabled:opacity-70"
       >
         {status === "submitting" ? "Signing you up…" : "Get early access"}
       </button>
 
-      <p className="text-center text-sm text-slate-500 dark:text-slate-400">
+      <p className="text-center text-sm text-muted">
         See how we handle your answers on our{" "}
-        <Link href="/privacy" className="underline underline-offset-2 hover:text-slate-900 dark:hover:text-white">
+        <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">
           privacy page
         </Link>
         .
