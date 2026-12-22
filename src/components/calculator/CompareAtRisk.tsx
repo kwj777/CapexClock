@@ -41,7 +41,7 @@ import {
 import { formatMoney, formatReserve } from "./format";
 
 const inputClass =
-  "block rounded-md border border-slate-500 bg-white px-2.5 py-2 text-sm text-slate-900 tabular-nums placeholder:text-slate-500 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/30 dark:border-slate-500 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-400";
+  "block rounded-md border border-field bg-card px-2.5 py-2 text-sm text-ink placeholder:text-muted ";
 
 /** A repeat of the same words wouldn't be read again, so vary it invisibly. */
 function sayAgain(current: string, message: string): string {
@@ -168,7 +168,7 @@ export default function CompareAtRisk({
   }
 
   return (
-    <div className="mt-5 border-t border-slate-200 pt-4 dark:border-slate-800">
+    <div className="mt-5 border-t border-line pt-4">
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         {spoken}
       </p>
@@ -178,14 +178,14 @@ export default function CompareAtRisk({
         onClick={toggle}
         aria-expanded={open}
         aria-controls={panelId}
-        className="flex w-full items-center justify-between gap-3 rounded-md px-3 py-2 text-left text-sm font-medium text-slate-800 ring-1 ring-slate-300 hover:bg-slate-50 dark:text-slate-100 dark:ring-slate-700 dark:hover:bg-slate-800"
+        className="flex w-full items-center justify-between gap-3 rounded-md px-3 py-2 text-left text-sm font-medium text-ink ring-1 ring-field hover:bg-tint"
       >
         What if we replace everything at risk now?
         <svg
           viewBox="0 0 20 20"
           fill="currentColor"
           aria-hidden="true"
-          className={`h-4 w-4 shrink-0 text-slate-500 transition-transform dark:text-slate-400 ${open ? "rotate-180" : ""}`}
+          className={`h-4 w-4 shrink-0 text-muted transition-transform ${open ? "rotate-180" : ""}`}
         >
           <path
             fillRule="evenodd"
@@ -219,13 +219,13 @@ export default function CompareAtRisk({
       </div>
       {/* Below the panel, so appearing after Apply doesn't push the panel or Apply down. */}
       {canUndo && (
-        <p className="mt-4 text-sm text-slate-700 dark:text-slate-300">
+        <p className="mt-4 text-sm text-ink">
           {appliedText(applied.count)}{" "}
           <button
             id={undoId}
             type="button"
             onClick={undo}
-            className="font-medium text-amber-700 underline underline-offset-2 hover:text-amber-800 dark:text-amber-400"
+            className="font-medium text-ink underline underline-offset-2 hover:decoration-2"
           >
             Undo
           </button>
@@ -286,7 +286,7 @@ export function ComparisonPanel({
   const shownHint = showPercentError ? errorId : percent > 0 ? noteId : hintId;
 
   if (items.length === 0) {
-    return <p className="text-sm text-slate-600 dark:text-slate-300">Everything at risk is set to Replace this year.</p>;
+    return <p className="text-sm text-muted">Everything at risk is set to Replace this year.</p>;
   }
 
   const choice = (item: CompareItem) => {
@@ -300,15 +300,15 @@ export function ComparisonPanel({
             type="checkbox"
             checked={!unticked.has(item.componentId)}
             onChange={(e) => onTick(item.componentId, e.target.checked)}
-            className="mt-0.5 h-4 w-4 shrink-0 accent-amber-500"
+            className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
           />
           <span className="min-w-0 flex-1">
-            <span className="text-slate-900 dark:text-white">{item.name}</span>
-            <span className="block text-xs text-slate-500 dark:text-slate-400">
+            <span className="text-ink">{item.name}</span>
+            <span className="block text-xs text-muted">
               {itemDetail(item, component.installYear, row !== undefined && guessedYear(row))}
             </span>
           </span>
-          <span className="shrink-0 tabular-nums text-slate-900 dark:text-white">
+          <span className="shrink-0 text-ink">
             {formatMoney(item.cost)}
           </span>
         </label>
@@ -319,10 +319,10 @@ export function ComparisonPanel({
   return (
     <div className="space-y-5">
       <div>
-        {eitherWayFirst && <OneOf variants={eitherWay} className="mb-3 text-sm font-medium text-slate-800 dark:text-slate-200" />}
+        {eitherWayFirst && <OneOf variants={eitherWay} className="mb-3 text-sm font-medium text-ink" />}
         <OneOf
           variants={leadVariants(chosen.length, items.length, startYear)}
-          className="text-sm text-slate-700 dark:text-slate-300"
+          className="text-sm text-ink"
         />
         <dl className="mt-3 space-y-3">
           <Figure
@@ -342,16 +342,16 @@ export function ComparisonPanel({
         {!eitherWayFirst && (
           <OneOf
             variants={reserveVariants(asPlanned.monthlyReserve, replaceNow.monthlyReserve)}
-            className="mt-3 text-sm text-slate-700 dark:text-slate-300"
+            className="mt-3 text-sm text-ink"
           />
         )}
         {eitherWay.length > 0 && !eitherWayFirst && (
-          <OneOf variants={eitherWay} className="mt-2 text-sm text-slate-500 dark:text-slate-400" />
+          <OneOf variants={eitherWay} className="mt-2 text-sm text-muted" />
         )}
       </div>
 
       <div>
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-700 dark:text-slate-300">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink">
           <label id={percentLabelId} htmlFor={percentId}>
             Emergency replacements cost
           </label>
@@ -374,18 +374,18 @@ export function ComparisonPanel({
         <OneOf
           className="mt-1.5 text-xs"
           variants={[
-            { id: hintId, text: EMERGENCY_HINT, shown: shownHint === hintId, className: "text-slate-500 dark:text-slate-400" },
+            { id: hintId, text: EMERGENCY_HINT, shown: shownHint === hintId, className: "text-muted" },
             {
               id: noteId,
               text: emergencyNote(percent || 25),
               shown: shownHint === noteId,
-              className: "text-slate-600 dark:text-slate-300",
+              className: "text-muted",
             },
             {
               id: errorId,
               text: EMERGENCY_PERCENT_TEXT,
               shown: shownHint === errorId,
-              className: "text-amber-800 dark:text-amber-300",
+              className: "text-warn",
             },
           ]}
         />
@@ -393,20 +393,20 @@ export function ComparisonPanel({
 
       {sure.length > 0 && (
         <fieldset>
-          <legend className="text-sm font-semibold text-slate-950 dark:text-white">Replace in {startYear}</legend>
+          <legend className="text-sm font-semibold text-ink">Replace in {startYear}</legend>
           <ul className="mt-1">{sure.map(choice)}</ul>
         </fieldset>
       )}
       {toCheck.length > 0 && (
         <fieldset>
-          <legend className="text-sm font-semibold text-slate-950 dark:text-white">
+          <legend className="text-sm font-semibold text-ink">
             Check these install years before applying.
           </legend>
           <ul className="mt-1">{toCheck.map(choice)}</ul>
         </fieldset>
       )}
       {alreadyReplacing > 0 && (
-        <p className="text-sm text-slate-500 dark:text-slate-400">
+        <p className="text-sm text-muted">
           {alreadyReplacing === 1
             ? "1 more is already set to Replace this year."
             : `${alreadyReplacing} more are already set to Replace this year.`}
@@ -422,13 +422,13 @@ export function ComparisonPanel({
           // A secondary button when it changes little but the plan: everything is paid this year either way.
           className={`rounded-md px-4 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50 ${
             eitherWayFirst
-              ? "text-slate-800 ring-1 ring-slate-300 hover:bg-slate-50 dark:text-slate-100 dark:ring-slate-700 dark:hover:bg-slate-800"
-              : "bg-amber-500 text-slate-950 hover:bg-amber-400"
+              ? "text-ink ring-1 ring-field hover:bg-tint"
+              : "bg-accent text-on-accent hover:bg-accent-hover"
           }`}
         >
           {applyLabel(chosen.length)}
         </button>
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-xs text-muted">
           Apply ticks Replace this year for the items you chose. Nothing changes until you click it.
         </p>
       </div>
@@ -440,14 +440,14 @@ export function ComparisonPanel({
 function Figure({ label, value, detail, extra }: { label: string; value: string; detail: string; extra?: string | null }) {
   return (
     <div>
-      <dt className="text-xs font-medium text-slate-600 dark:text-slate-400">{label}</dt>
+      <dt className="text-xs font-medium text-muted">{label}</dt>
       <dd>
         {/* The hidden commas keep the parts apart when read aloud: "$1,800 less, $201,200 in total, …". */}
-        <span className="block text-xl font-semibold tabular-nums text-slate-950 dark:text-white">{value}</span>
+        <span className="block text-xl font-semibold text-ink">{value}</span>
         <span className="sr-only">, </span>
-        <span className="block text-sm tabular-nums text-slate-500 dark:text-slate-400">{detail}</span>
+        <span className="block text-sm text-muted">{detail}</span>
         {extra && <span className="sr-only">, </span>}
-        {extra && <span className="block text-sm tabular-nums text-slate-500 dark:text-slate-400">{extra}</span>}
+        {extra && <span className="block text-sm text-muted">{extra}</span>}
       </dd>
     </div>
   );

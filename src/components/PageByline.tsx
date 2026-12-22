@@ -7,11 +7,11 @@ import { AUTHOR, formatDay } from "@/lib/page-info";
  * page also gives as dateModified (src/lib/page-info.ts), so what people see and what search
  * engines read can't disagree.
  */
-export default function PageByline({ updated, label = "Last updated", className = "" }: { updated: string; label?: string; className?: string }) {
+export default function PageByline({ updated, label = "Last updated", onGround = false, className = "" }: { updated: string; label?: string; /** On the amber band under the header. */ onGround?: boolean; className?: string }) {
   return (
-    <p className={`text-sm text-slate-500 dark:text-slate-400 ${className}`}>
+    <p className={`text-sm ${onGround ? "text-on-ground-muted" : "text-muted"} ${className}`}>
       By{" "}
-      <Link href={AUTHOR.aboutPath} rel="author" className="underline underline-offset-2 hover:text-slate-900 dark:hover:text-white">
+      <Link href={AUTHOR.aboutPath} rel="author" className="underline underline-offset-2 hover:decoration-2">
         {AUTHOR.name}
       </Link>
       {`, ${AUTHOR.byline}`}
@@ -24,9 +24,9 @@ export default function PageByline({ updated, label = "Last updated", className 
 /** The 40 to 60 word answer a page opens with, the one an assistant can quote whole. */
 export function DirectAnswer({ question, children, className = "" }: { question: string; children: ReactNode; className?: string }) {
   return (
-    <section aria-label={question} className={`rounded-xl bg-amber-50 p-5 ring-1 ring-amber-200 dark:bg-amber-950/40 dark:ring-amber-900 ${className}`}>
-      <h2 className="text-base font-semibold text-slate-950 dark:text-white">{question}</h2>
-      <p className="mt-1.5 text-pretty text-slate-700 dark:text-slate-200">{children}</p>
+    <section aria-label={question} className={`rounded-lg bg-tint p-5 ring-1 ring-line ${className}`}>
+      <h2 className="text-base font-semibold text-ink">{question}</h2>
+      <p className="mt-1.5 text-pretty text-ink">{children}</p>
     </section>
   );
 }

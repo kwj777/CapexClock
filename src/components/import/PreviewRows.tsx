@@ -15,14 +15,14 @@ import {
 } from "@/lib/import/wording";
 
 const inputClass =
-  "block w-full rounded-md border border-slate-500 bg-white px-2.5 py-2 text-sm text-slate-900 tabular-nums placeholder:text-slate-500 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/30 dark:border-slate-500 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-400";
-const headingClass = "text-sm font-semibold text-slate-950 dark:text-white";
+  "block w-full rounded-md border border-field bg-card px-2.5 py-2 text-sm text-ink placeholder:text-muted ";
+const headingClass = "text-sm font-semibold text-ink";
 
 const SECTIONS: { status: RowStatus; blurb: string; badge: string }[] = [
   {
     status: "needs_you",
     blurb: NEEDS_YOU_TEXT.section,
-    badge: "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300",
+    badge: "bg-accent text-on-accent",
   },
   {
     status: "changed",
@@ -32,7 +32,7 @@ const SECTIONS: { status: RowStatus; blurb: string; badge: string }[] = [
   {
     status: "ready",
     blurb: "Read just as the sheet has them.",
-    badge: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300",
+    badge: "bg-tint text-ink",
   },
 ];
 
@@ -131,8 +131,8 @@ function PreviewRows({
       {skipped.length > 0 && (
         <div>
           <Heading className={headingClass}>Skipped ({preview.counts.skipped.toLocaleString("en-US")})</Heading>
-          <p className="text-sm text-slate-600 dark:text-slate-400">These rows aren&apos;t added.</p>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-300">
+          <p className="text-sm text-muted">These rows aren&apos;t added.</p>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink">
             {skipped.map((line) => (
               <li key={line}>{line}</li>
             ))}
@@ -172,13 +172,13 @@ function RowSection({
         <span className="sr-only">, </span>
         {count.toLocaleString("en-US")} {count === 1 ? "row" : "rows"}
       </Heading>
-      <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{blurb}</p>
-      <ul className="mt-2 divide-y divide-slate-200 dark:divide-slate-800">{children(shown)}</ul>
+      <p className="mt-1 text-sm text-muted">{blurb}</p>
+      <ul className="mt-2 divide-y divide-line">{children(shown)}</ul>
       {count > SHOWN_AT_FIRST && !showAll && (
         <button
           type="button"
           onClick={() => setShowAll(true)}
-          className="mt-2 text-sm font-medium text-amber-700 underline underline-offset-2 hover:text-amber-800 dark:text-amber-400"
+          className="mt-2 text-sm font-medium text-ink underline underline-offset-2 hover:decoration-2"
         >
           Show all {count.toLocaleString("en-US")} rows
         </button>
@@ -209,30 +209,30 @@ function Row({
   return (
     <li className="py-3">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-        <p className="min-w-0 text-sm font-medium wrap-anywhere text-slate-900 dark:text-white">
+        <p className="min-w-0 text-sm font-medium wrap-anywhere text-ink">
           {name || "No name yet"}
           {duplicate && (
             <>
               {" "}
-              <span className="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-normal text-amber-900 dark:bg-amber-950 dark:text-amber-300">
+              <span className="ml-1 rounded-full bg-accent px-2 py-0.5 text-xs font-normal text-on-accent">
                 Already in your list
               </span>
             </>
           )}
         </p>
-        <p className="text-xs text-slate-500 dark:text-slate-400">{rowNumbers(row.sheetRows)}</p>
+        <p className="text-xs text-muted">{rowNumbers(row.sheetRows)}</p>
       </div>
-      <p className="mt-0.5 text-sm wrap-anywhere text-slate-600 dark:text-slate-300">{detailsText(row.row, row.lifeIsTypical, yearBuiltKnown)}</p>
+      <p className="mt-0.5 text-sm wrap-anywhere text-muted">{detailsText(row.row, row.lifeIsTypical, yearBuiltKnown)}</p>
       {listNote && (
         <p className="mt-0.5 text-sm font-medium wrap-anywhere text-emerald-800 dark:text-emerald-300">{listNote}</p>
       )}
       {notes && (
-        <p className="mt-0.5 text-xs whitespace-pre-line wrap-anywhere text-slate-500 dark:text-slate-400">
+        <p className="mt-0.5 text-xs whitespace-pre-line wrap-anywhere text-muted">
           Notes: {clip(notes, 300)}
         </p>
       )}
       {row.changes.length > 0 && (
-        <ul className="mt-1 list-disc space-y-0.5 pl-5 text-xs wrap-anywhere text-slate-600 dark:text-slate-400">
+        <ul className="mt-1 list-disc space-y-0.5 pl-5 text-xs wrap-anywhere text-muted">
           {row.changes.map((c) => (
             <li key={c}>{c}</li>
           ))}
@@ -273,10 +273,10 @@ function FixForm({
       id={formId}
       aria-label={`Fix ${label}`}
       onSubmit={submit}
-      className="mt-2 rounded-lg bg-amber-50 p-3 ring-1 ring-amber-200 dark:bg-amber-500/10 dark:ring-amber-500/30"
+      className="mt-2 rounded-lg bg-tint p-3 ring-1 ring-line"
     >
       {asked.map((issue) => (
-        <p key={issue.text} className="text-sm wrap-anywhere text-amber-900 dark:text-amber-200">
+        <p key={issue.text} className="text-sm wrap-anywhere text-warn">
           {say(issue.text)}
         </p>
       ))}
@@ -285,7 +285,7 @@ function FixForm({
         const textId = `${inputId}-why`;
         return (
           <div key={field} className="mt-2 first:mt-0">
-            <label htmlFor={inputId} className="text-xs font-medium text-slate-700 dark:text-slate-300">
+            <label htmlFor={inputId} className="text-xs font-medium text-ink">
               {FIX_LABEL[field]}
               <span className="sr-only"> for {label}</span>
             </label>
@@ -298,7 +298,7 @@ function FixForm({
               aria-describedby={textId}
               onChange={(e) => setValues((v) => ({ ...v, [field]: e.target.value }))}
             />
-            <p id={textId} className="mt-1 text-sm wrap-anywhere text-amber-900 dark:text-amber-200">
+            <p id={textId} className="mt-1 text-sm wrap-anywhere text-warn">
               {fixable
                 .filter((i) => i.field === field)
                 .map((i) => say(i.text))
@@ -310,7 +310,7 @@ function FixForm({
       {fields.length > 0 && (
         <button
           type="submit"
-          className="mt-3 rounded-md bg-white px-3 py-1.5 text-sm font-semibold text-slate-900 ring-1 ring-slate-300 hover:bg-slate-50 dark:bg-slate-900 dark:text-white dark:ring-slate-700 dark:hover:bg-slate-800"
+          className="mt-3 rounded-md bg-card px-3 py-1.5 text-sm font-semibold text-ink ring-1 ring-field hover:bg-tint"
         >
           Apply<span className="sr-only"> to {label}</span>
         </button>

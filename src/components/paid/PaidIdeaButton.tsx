@@ -20,19 +20,21 @@ import { usePaidIdeas } from "./PaidIdeas";
 import PresaleOffer from "./PresaleOffer";
 import TellMeFirstForm from "./TellMeFirstForm";
 
-/** "dark" for a button on the dark reserve card. */
-type Tone = "light" | "dark";
+/** "ground" for a button on the amber band (night blue in dark mode). */
+type Tone = "light" | "ground";
 
 const buttonClass: Record<Tone, string> = {
   light:
-    "inline-flex items-center gap-2 rounded-md px-3 py-2 text-left text-sm font-medium text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50 dark:text-slate-200 dark:ring-slate-700 dark:hover:bg-slate-800",
-  dark: "inline-flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-sm font-medium text-white ring-1 ring-white/30 hover:bg-white/10",
+    "inline-flex items-center gap-2 rounded-md px-3 py-2 text-left text-sm font-medium text-ink ring-1 ring-field hover:bg-tint",
+  ground:
+    "inline-flex items-center gap-2 rounded-md px-3 py-2 text-left text-sm font-semibold text-on-ground ring-1 ring-on-ground/60 hover:ring-2",
 };
 
 const badgeClass: Record<Tone, string> = {
   light:
-    "shrink-0 rounded-full bg-amber-100 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-amber-900 dark:bg-amber-500/20 dark:text-amber-200",
-  dark: "shrink-0 rounded-full bg-amber-400 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-950",
+    "shrink-0 rounded-full bg-accent px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-on-accent",
+  ground:
+    "shrink-0 rounded-full bg-[#17203a] px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-white dark:bg-accent dark:text-on-accent",
 };
 
 /**
@@ -170,7 +172,7 @@ function PaidIdeaPanel({
         if (e.key === "Escape") onClose();
       }}
       // ph-no-capture: PostHog's click capture skips the email box.
-      className="ph-no-capture rounded-xl bg-amber-50 p-4 text-left text-slate-900 ring-1 ring-amber-200 sm:p-5 dark:bg-slate-900 dark:text-white dark:ring-amber-500/40"
+      className="ph-no-capture rounded-lg bg-tint p-4 text-left text-ink ring-1 ring-line sm:p-5"
     >
       <div className="flex items-start justify-between gap-3">
         {/* "Not built yet" only goes with the "tell me first" list, never above a Buy now. */}
@@ -179,7 +181,7 @@ function PaidIdeaPanel({
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="-m-2.5 flex size-10 shrink-0 items-center justify-center rounded-md text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+          className="-m-2.5 flex size-10 shrink-0 items-center justify-center rounded-md text-muted hover:text-ink"
         >
           <span aria-hidden="true">✕</span>
         </button>
@@ -188,7 +190,7 @@ function PaidIdeaPanel({
         <PresaleOffer offer={onSale} link={buyLink} />
       ) : (
         <>
-          <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">
+          <p className="mt-1 text-sm text-ink">
             {PAID_IDEA_TEXT[idea].pitch} Want to hear first if we build it?
           </p>
           {/* Always in the panel, so screen readers announce the message when it appears. */}
@@ -225,14 +227,14 @@ function PaidIdeaPanel({
 /** The photo idea's free offer: we read a label emailed to us and reply with what to enter. */
 export function PhotoOffer({
   where,
-  className = "mt-4 border-t border-amber-200 pt-3 dark:border-amber-500/30",
+  className = "mt-4 border-t border-line pt-3",
 }: {
   where: PaidWhere;
   /** Spacing and border; the panel's default sets it apart from the form above. */
   className?: string;
 }) {
   return (
-    <p className={`${className} text-sm text-slate-700 dark:text-slate-300`}>
+    <p className={`${className} text-sm text-ink`}>
       {PHOTO_OFFER.before}{" "}
       <a
         href={photoOfferHref(CONTACT_EMAIL)}
@@ -241,7 +243,7 @@ export function PhotoOffer({
         // goes at once: a phone pauses the page while the mail app is open, which would
         // hold it until the person comes back.
         onClick={() => void track("photo_offer_clicked", paidIdeaEvent("photo", where), { sendNow: true })}
-        className="font-medium text-amber-800 underline underline-offset-2 hover:text-amber-900 dark:text-amber-300 dark:hover:text-amber-200"
+        className="font-medium text-warn underline underline-offset-2"
       >
         {CONTACT_EMAIL}
       </a>{" "}

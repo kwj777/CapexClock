@@ -48,7 +48,7 @@ import { isSignedOut, readBack } from "./read-back";
 
 const NO_DUPLICATES = new Set<string>();
 // Fields of a property that's created (or left out) can't be changed here any more.
-const lockedClass = "read-only:bg-slate-100 read-only:text-slate-600 dark:read-only:bg-slate-800 dark:read-only:text-slate-300";
+const lockedClass = "read-only:bg-tint read-only:text-muted";
 
 interface TabPlan {
   tab: number;
@@ -380,24 +380,24 @@ export default function PortfolioImport({ library, existing, onClose, id }: Port
     <section
       id={id}
       aria-labelledby={headingId}
-      className="ph-no-capture mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-6 dark:border-slate-700 dark:bg-slate-950/40"
+      className="ph-no-capture mt-6 rounded-lg border border-line bg-tint p-4 sm:p-6"
     >
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         {announcement}
       </p>
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <h2 id={headingId} className="text-lg font-semibold text-slate-950 dark:text-white">
+        <h2 id={headingId} className="text-lg font-semibold text-ink">
           Import properties from a spreadsheet
         </h2>
         <button type="button" onClick={onClose} disabled={running} className={secondaryButton}>
           Close
         </button>
       </div>
-      <p className="mt-1 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
+      <p className="mt-1 max-w-2xl text-sm text-muted">
         Make a property for each building in your sheet, up to {MAX_PROPERTIES} at once. Give each building its own tab,
         or name it in a Building column. Your sheet is read in this browser and never uploaded.
       </p>
-      <p className="mt-1 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
+      <p className="mt-1 max-w-2xl text-sm text-muted">
         Starting from scratch? <TemplateLink file="template" format="xlsx" where="import_portfolio" /> or{" "}
         <TemplateLink file="template" format="csv" where="import_portfolio">
           the CSV version
@@ -414,7 +414,7 @@ export default function PortfolioImport({ library, existing, onClose, id }: Port
       )}
 
       {read && (
-        <div className="mt-6 space-y-6 border-t border-slate-200 pt-5 dark:border-slate-800">
+        <div className="mt-6 space-y-6 border-t border-line pt-5">
           {/* Usable after some are created, for the ones that aren't yet. */}
           <fieldset disabled={running} className="space-y-6">
             {read.tabs.length > 1 && (
@@ -422,29 +422,29 @@ export default function PortfolioImport({ library, existing, onClose, id }: Port
                 <p className={headingClass} id={`${baseId}-tabs`}>
                   Which tabs?
                 </p>
-                <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                <p className="mt-1 text-sm text-muted">
                   Each ticked tab becomes a property, or one for each building when it has a Building column.
                   {anyHidden ? " Tabs hidden in your spreadsheet are marked hidden and start unticked." : ""}
                   {sent.size > 0 ? " Tabs with properties already created stay ticked." : ""}
                 </p>
                 <div role="group" aria-labelledby={`${baseId}-tabs`} className="mt-2 flex flex-col gap-1.5">
                   {read.tabs.map((tab, i) => (
-                    <label key={i} className="flex items-start gap-2 text-sm text-slate-800 dark:text-slate-200">
+                    <label key={i} className="flex items-start gap-2 text-sm text-ink">
                       <input
                         type="checkbox"
                         checked={ticked.includes(i)}
                         disabled={typeof tabs[i] !== "object" || sent.has(i)}
                         onChange={(e) => tick(i, e.target.checked)}
-                        className="mt-0.5 h-4 w-4 shrink-0 accent-amber-500"
+                        className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
                       />
                       <span className="wrap-anywhere">
                         {tab.name}{" "}
-                        <span className="text-slate-500 dark:text-slate-400">({tabNote(tab, tabs[i], tabRows[i] ?? null)})</span>
+                        <span className="text-muted">({tabNote(tab, tabs[i], tabRows[i] ?? null)})</span>
                       </span>
                     </label>
                   ))}
                 </div>
-                {usable === 0 && <p className="mt-2 text-sm text-amber-800 dark:text-amber-300">None of the tabs have headings we can read.</p>}
+                {usable === 0 && <p className="mt-2 text-sm text-warn">None of the tabs have headings we can read.</p>}
               </div>
             )}
 
@@ -480,12 +480,12 @@ export default function PortfolioImport({ library, existing, onClose, id }: Port
                     {reviewOpen ? "Hide the columns and rows" : "Check the columns and rows"}
                   </button>
                 </div>
-                <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                <p className="mt-2 text-sm text-muted">
                   {plans.length > 1 ? `${read.tabs[review.tab]?.name}: ` : ""}
                   {previewSummary(review.preview.counts)}
                 </p>
                 {started && (
-                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                  <p className="mt-1 text-sm text-muted">
                     Properties already created stay as they are. What you change here is for the ones not created yet.
                   </p>
                 )}
@@ -515,7 +515,7 @@ export default function PortfolioImport({ library, existing, onClose, id }: Port
           </fieldset>
 
           {fromDownload && (
-            <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200 dark:bg-amber-500/10 dark:text-amber-200 dark:ring-amber-500/30">
+            <p className="rounded-lg bg-tint p-3 text-sm text-ink">
               This file came from a CapexClock download. Each building here becomes a new property. To update a property
               you already have, open it and import the file there.
             </p>
@@ -526,14 +526,14 @@ export default function PortfolioImport({ library, existing, onClose, id }: Port
               Properties to create
             </h3>
             {planned.length === 0 ? (
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Tick a tab with rows to make a property of it.</p>
+              <p className="mt-1 text-sm text-muted">Tick a tab with rows to make a property of it.</p>
             ) : (
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              <p className="mt-1 text-sm text-muted">
                 Check each one&apos;s name, rental units and year built. You can change anything else once it&apos;s created.
               </p>
             )}
             {planned.length > MAX_PROPERTIES && (
-              <p className="mt-2 rounded-lg bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200 dark:bg-amber-500/10 dark:text-amber-200 dark:ring-amber-500/30">
+              <p className="mt-2 rounded-lg bg-tint p-3 text-sm text-ink">
                 This sheet has {planned.length} buildings. You can create up to {MAX_PROPERTIES} at a time
                 {picks.size === MAX_PROPERTIES
                   ? `, so the first ${MAX_PROPERTIES} are ticked. Once they're created, tick the rest here and create those too.`
@@ -541,7 +541,7 @@ export default function PortfolioImport({ library, existing, onClose, id }: Port
               </p>
             )}
             {unpicked > 0 && (
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+              <p className="mt-2 text-sm text-muted">
                 {unpicked === 1
                   ? "One of these has the same name as a property you already have, so it starts unticked. Tick it to make it again."
                   : `${unpicked} of these have the same names as properties you already have, so they start unticked. Tick any you want to make again.`}
@@ -568,16 +568,16 @@ export default function PortfolioImport({ library, existing, onClose, id }: Port
                 const whose = p.name.trim() || `property ${i + 1}`;
                 const locked = created || running || !on;
                 return (
-                  <li key={p.id} className="rounded-xl bg-white p-4 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+                  <li key={p.id} className="rounded-lg bg-card p-4 ring-1 ring-line">
                     {planned.length > 1 && (
-                      <label className="mb-3 flex items-center gap-2 text-sm font-medium text-slate-800 dark:text-slate-200">
+                      <label className="mb-3 flex items-center gap-2 text-sm font-medium text-ink">
                         <input
                           type="checkbox"
                           checked={on}
                           disabled={created || running}
                           aria-label={`Create this property: ${p.name.trim() || "no name yet"}`}
                           onChange={(e) => setIncluded((s) => ({ ...s, [p.id]: e.target.checked }))}
-                          className="h-4 w-4 accent-amber-500"
+                          className="h-4 w-4 accent-ink"
                         />
                         <span>Create this property</span>
                       </label>
@@ -612,7 +612,7 @@ export default function PortfolioImport({ library, existing, onClose, id }: Port
                           aria-invalid={unitsBad || undefined}
                           aria-describedby={showLines ? problemId : undefined}
                           onChange={(e) => edit(p, "unitCount", e.target.value)}
-                          className={`${inputClass} ${lockedClass} mt-1 tabular-nums`}
+                          className={`${inputClass} ${lockedClass} mt-1`}
                         />
                       </div>
                       <div>
@@ -629,24 +629,24 @@ export default function PortfolioImport({ library, existing, onClose, id }: Port
                           aria-invalid={yearBad || undefined}
                           aria-describedby={showLines ? problemId : undefined}
                           onChange={(e) => edit(p, "yearBuilt", e.target.value)}
-                          className={`${inputClass} ${lockedClass} mt-1 tabular-nums`}
+                          className={`${inputClass} ${lockedClass} mt-1`}
                         />
                       </div>
                     </div>
-                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                    <p className="mt-2 text-sm text-muted">
                       {components} {components === 1 ? "component" : "components"}
                       {plans.length > 1 || (read.source === "xlsx" && read.tabs.length > 1) ? `, from the ${read.tabs[p.tab]?.name} tab` : ""}
                     </p>
                     {twin && (
-                      <p className="mt-1 text-sm text-amber-800 dark:text-amber-300">You already have a property with this name.</p>
+                      <p className="mt-1 text-sm text-warn">You already have a property with this name.</p>
                     )}
                     {p.notes.map((n) => (
-                      <p key={n} className="mt-1 text-sm text-amber-800 dark:text-amber-300">
+                      <p key={n} className="mt-1 text-sm text-warn">
                         {n}
                       </p>
                     ))}
                     {showLines && (
-                      <ul id={problemId} className="mt-2 space-y-1 text-sm text-amber-800 dark:text-amber-300">
+                      <ul id={problemId} className="mt-2 space-y-1 text-sm text-warn">
                         {lines.map((l) => (
                           <li key={l}>{l}</li>
                         ))}
@@ -656,7 +656,7 @@ export default function PortfolioImport({ library, existing, onClose, id }: Port
                       <button
                         type="button"
                         onClick={() => showWaiting(p.tab)}
-                        className="mt-2 text-sm font-medium text-amber-700 underline underline-offset-2 hover:text-amber-800 dark:text-amber-400"
+                        className="mt-2 text-sm font-medium text-ink underline underline-offset-2 hover:decoration-2"
                       >
                         {p.waiting.length === 1 ? "Fix the row" : `Fix the ${p.waiting.length} rows`}
                         <span className="sr-only"> for {whose}</span>
@@ -671,7 +671,7 @@ export default function PortfolioImport({ library, existing, onClose, id }: Port
                         >
                           Open {p.name}
                         </Link>
-                        {result.detailsDropped && <span className="block text-amber-800 dark:text-amber-300">{DETAILS_NOT_SAVED_TEXT}</span>}
+                        {result.detailsDropped && <span className="block text-warn">{DETAILS_NOT_SAVED_TEXT}</span>}
                       </p>
                     )}
                     {result?.status === "failed" && (
@@ -683,25 +683,25 @@ export default function PortfolioImport({ library, existing, onClose, id }: Port
             </ol>
           </section>
 
-          <div className="space-y-3 border-t border-slate-200 pt-4 dark:border-slate-800">
+          <div className="space-y-3 border-t border-line pt-4">
             {sheetYearBad && (
-              <p className="text-sm text-amber-800 dark:text-amber-300">
+              <p className="text-sm text-warn">
                 Fix the year the sheet was last updated (under Check the columns and rows) to create these.
               </p>
             )}
             {showProblems && (blockedFor(pending) || blockedFor(failed)) && (
-              <p role="alert" className="text-sm text-amber-800 dark:text-amber-300">
+              <p role="alert" className="text-sm text-warn">
                 Some properties need something fixed first. It&apos;s listed under each one.
               </p>
             )}
-            <p role="status" className="text-sm text-slate-700 empty:hidden dark:text-slate-300">
+            <p role="status" className="text-sm text-ink empty:hidden">
               {progress}
             </p>
             <p
               id={resultId}
               ref={resultRef}
               tabIndex={-1}
-              className="text-sm font-medium text-slate-900 empty:hidden focus:outline-none dark:text-white"
+              className="text-sm font-medium text-ink empty:hidden focus:outline-none"
             >
               {running ? "" : summary}
             </p>
@@ -711,7 +711,7 @@ export default function PortfolioImport({ library, existing, onClose, id }: Port
                   type="button"
                   onClick={() => void create(false)}
                   disabled={running || pending.length > MAX_PROPERTIES}
-                  className="rounded-md bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-md bg-accent px-4 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {createLabel(pending.length)}
                 </button>
@@ -721,7 +721,7 @@ export default function PortfolioImport({ library, existing, onClose, id }: Port
                   type="button"
                   onClick={() => void create(true)}
                   disabled={running}
-                  className="rounded-md bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-md bg-accent px-4 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Retry failed ({failed.length})
                 </button>
@@ -731,7 +731,7 @@ export default function PortfolioImport({ library, existing, onClose, id }: Port
               </button>
             </div>
             {pending.length > MAX_PROPERTIES && (
-              <p className="text-sm text-amber-800 dark:text-amber-300">
+              <p className="text-sm text-warn">
                 Untick {pending.length - MAX_PROPERTIES} to create {MAX_PROPERTIES} now.
               </p>
             )}

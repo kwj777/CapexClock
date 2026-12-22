@@ -57,10 +57,10 @@ export default async function PropertyPage({ params }: PageProps<"/app/propertie
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-20 pt-6 sm:px-6">
-      <Link href="/app" className="text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
+      <Link href="/app" className="text-sm font-medium text-muted hover:text-ink">
         ← My properties
       </Link>
-      <h1 className="mt-2 mb-6 text-3xl font-semibold tracking-tight text-slate-950 dark:text-white">{property.name}</h1>
+      <h1 className="mt-2 mb-6 text-3xl font-extrabold tracking-tight text-ink">{property.name}</h1>
       <PropertyEditorLoader
         library={library}
         typicalCosts={typicalCosts}

@@ -14,10 +14,10 @@ type Format = "csv" | "pdf";
 
 // aria-disabled rather than disabled while busy, so keyboard focus stays on the button.
 const button =
-  "rounded-md px-3 py-2 text-sm font-medium text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50 aria-disabled:opacity-60 dark:text-slate-200 dark:ring-slate-700 dark:hover:bg-slate-800";
+  "rounded-md bg-card px-3 py-2 text-sm font-medium text-ink ring-1 ring-field hover:ring-2 aria-disabled:opacity-60";
 // The PDF is the main download, so it leads.
 const mainButton =
-  "rounded-md bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-400 aria-disabled:opacity-60";
+  "rounded-md bg-accent px-4 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover aria-disabled:opacity-60";
 
 export default function ExportButtons({
   name,
@@ -78,8 +78,8 @@ export default function ExportButtons({
     // The condition report idea sits with the downloads; its panel opens below them.
     <PaidIdeaDisclosure idea="report">
       {(reportButton, reportPanel) => (
-        <section aria-labelledby={headingId}>
-          <h3 id={headingId} className="text-base font-semibold text-slate-950 dark:text-white">
+        <section aria-labelledby={headingId} className="rounded-lg bg-tint p-5 sm:p-6">
+          <h3 id={headingId} className="text-xl font-bold text-ink">
             Download your forecast
           </h3>
           {/* Phones stack them full width, so the row doesn't wrap unevenly. */}
@@ -120,7 +120,7 @@ export default function ExportButtons({
               ))}
             {reportButton}
             {failed && (
-              <span role="alert" className="text-sm text-red-700 dark:text-red-400">
+              <span role="alert" className="text-sm text-alert">
                 The download didn&apos;t work. Please try again.
               </span>
             )}

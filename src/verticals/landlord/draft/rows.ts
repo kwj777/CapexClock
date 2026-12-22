@@ -208,15 +208,6 @@ export function typicalCostFor(
 }
 
 /**
- * Whether a row's condition and notes show on narrow screens: as the owner last
- * chose with More or Less (null until they do), or else open while the notes need
- * fixing. The row forgets the choice when a new problem comes up, so it opens again.
- */
-export function detailsShown(chosen: boolean | null, notesNeedFixing: boolean): boolean {
-  return chosen ?? notesNeedFixing;
-}
-
-/**
  * Notes longer than a save takes, counted as the database counts them (an emoji is
  * one). The box stops typing at the limit, so only a kept draft or an import gets here.
  */
@@ -238,7 +229,7 @@ export function notesLeftText(notes: string): string | null {
   return `${left.toLocaleString("en-US")} character${left === 1 ? "" : "s"} left`;
 }
 
-/** What a row's hidden condition and notes hold, e.g. "Fair, notes"; empty when nothing. */
+/** What a closed row's condition and notes hold, e.g. "Fair, notes"; empty when nothing. */
 export function detailsSummary(row: Pick<DraftRow, "condition" | "notes">): string {
   return [row.condition ? CONDITION_TEXT[row.condition] : "", (row.notes ?? "").trim() ? "notes" : ""]
     .filter(Boolean)

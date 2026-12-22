@@ -17,7 +17,7 @@ export default function TemplateLink({
   file,
   format,
   where,
-  className = "font-medium text-amber-700 underline underline-offset-2 hover:text-amber-800 dark:text-amber-400 dark:hover:text-amber-300",
+  className = "font-medium text-ink underline underline-offset-2 hover:decoration-2",
   children,
 }: {
   file: TemplateFile;

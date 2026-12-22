@@ -7,6 +7,11 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  /* Borders of fields and outlined buttons, 3:1 on the page. */
+  --color-field: var(--field);
+  /* Text that asks for attention but isn't an error. */
+  --color-warn: var(--warn);
+  --color-alert: var(--alert);
   --color-tint: var(--tint);
   --color-card: var(--card);
   --color-ground: var(--ground);
@@ -29,6 +34,12 @@
   --ink: #17203a;
   --muted: #4c5468;
   --line: #d9dbe1;
+  --field: #6b7286;
+  --warn: #8a4600;
+  --alert: #a8321c;
+  /* The calculator's year bars, on the ground; --bar-now is this year's. */
+  --bar: #17203a;
+  --bar-now: #a8321c;
   --tint: #fdf0d0;
   --card: #ffffff;
   --ground: #f7b32b;
@@ -57,6 +68,11 @@
     --ink: #ffffff;
     --muted: #b9c1d6;
     --line: #2f3a5c;
+    --field: #8590b0;
+    --warn: #fbc65c;
+    --alert: #ff9d85;
+    --bar: #f7b32b;
+    --bar-now: #ff9d85;
     --tint: #161e38;
     --card: #1f294a;
     --ground: #1d2850;
@@ -144,9 +160,9 @@ a[href^="mailto:"] {
 
 /* Chart palette (validated categorical order; see calculator ForecastChart). */
 .viz-root {
-  --viz-surface: #ffffff;
-  --viz-grid: #e2e8f0;
-  --viz-axis: #64748b;
+  --viz-surface: var(--card);
+  --viz-grid: var(--line);
+  --viz-axis: var(--muted);
   --series-1: #2a78d6;
   --series-2: #eb6834;
   --series-3: #1baf7a;
@@ -160,9 +176,6 @@ a[href^="mailto:"] {
 
 @media (prefers-color-scheme: dark) {
   .viz-root {
-    --viz-surface: #0f172a;
-    --viz-grid: #1e293b;
-    --viz-axis: #94a3b8;
     --series-1: #3987e5;
     --series-2: #d95926;
     --series-3: #199e70;

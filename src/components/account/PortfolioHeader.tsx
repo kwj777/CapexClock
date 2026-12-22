@@ -9,7 +9,7 @@ import type { LibraryComponent } from "@/verticals/landlord";
 // The importer (and the readers it loads) only once the owner opens it.
 const PortfolioImport = dynamic(() => import("./PortfolioImport"), {
   ssr: false,
-  loading: () => <p className="mt-6 text-sm text-slate-500 dark:text-slate-400">Loading the importer…</p>,
+  loading: () => <p className="mt-6 text-sm text-muted">Loading the importer…</p>,
 });
 
 /** My properties' heading, with Add a property and the spreadsheet import. */
@@ -33,7 +33,7 @@ export default function PortfolioHeader({
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-3xl font-semibold tracking-tight text-slate-950 dark:text-white">My properties</h1>
+        <h1 className="text-3xl font-semibold tracking-tight text-ink">My properties</h1>
         <div className="flex flex-wrap items-center gap-3">
           <button
             ref={buttonRef}
@@ -41,13 +41,13 @@ export default function PortfolioHeader({
             aria-expanded={open}
             aria-controls={open ? panelId : undefined}
             onClick={() => (open ? close() : setOpen(true))}
-            className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-slate-800 ring-1 ring-slate-300 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-100 dark:ring-slate-700 dark:hover:bg-slate-800"
+            className="rounded-lg bg-card px-4 py-2 text-sm font-semibold text-ink ring-1 ring-field hover:bg-tint"
           >
             Import a spreadsheet
           </button>
           <Link
             href="/app/properties/new"
-            className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-400"
+            className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover"
           >
             Add a property
           </Link>

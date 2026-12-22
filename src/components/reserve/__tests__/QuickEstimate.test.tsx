@@ -81,7 +81,7 @@ describe("the reserve calculator's tabs as the page is built", () => {
       ["Quick estimate", "true", "0"],
       ["List your expenses", "false", "-1"],
     ]);
-    expect(html).toMatch(/role="tabpanel"[^>]*class="mt-4"><p>Quick panel/);
+    expect(html).toMatch(/role="tabpanel"[^>]*class="mt-6"><p>Quick panel/);
     expect(html).toMatch(/role="tabpanel"[^>]*hidden=""[^>]*><p>Expense panel/);
   });
 

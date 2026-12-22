@@ -3,7 +3,7 @@ import type { CostSource } from "@/verticals/landlord";
 /** A link to a cost guide or other source, opening in a new tab. */
 export function SourceLink({ source }: { source: CostSource }) {
   return (
-    <a href={source.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-slate-900 dark:hover:text-white">
+    <a href={source.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">
       {source.name}
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
@@ -17,7 +17,7 @@ export function SourceLink({ source }: { source: CostSource }) {
 export function CostSources({ sources }: { sources: readonly CostSource[] | undefined }) {
   if (!sources?.length) return null;
   return (
-    <span className="block text-xs text-slate-500 dark:text-slate-400">
+    <span className="block text-xs text-muted">
       {sources.length === 1 ? "Source: " : "Sources: "}
       {sources.map((source, i) => (
         <span key={source.url}>

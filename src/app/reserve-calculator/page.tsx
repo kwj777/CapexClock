@@ -53,14 +53,18 @@ export default async function ReserveCalculatorPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd(FAQ)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(pageJsonLd) }} />
-      <SiteHeader />
+      <SiteHeader flush />
       <main id="main" className="flex-1">
-        <div className="mx-auto w-full max-w-3xl px-4 pb-20 pt-6 sm:px-6">
-          <h1 className="text-3xl font-semibold tracking-tight text-balance text-slate-950 sm:text-4xl dark:text-white">
-            Reserve calculator for rental properties
-          </h1>
-          <p className="mt-3 text-lg text-pretty text-slate-600 dark:text-slate-300">{ANSWER} Free, no signup.</p>
-          <PageByline updated={PAGE_UPDATED["/reserve-calculator"]} className="mt-3" />
+        <div className="focus-inherit bg-ground text-on-ground">
+          <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-4 sm:px-6">
+            <h1 className="text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
+              Reserve calculator for rental properties
+            </h1>
+            <p className="mt-3 max-w-4xl text-pretty">{ANSWER} Free, no signup.</p>
+            <PageByline updated={PAGE_UPDATED["/reserve-calculator"]} onGround className="mt-2" />
+          </div>
+        </div>
+        <div className="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-6">
           <div className="mt-8">
             <ReserveTabs
               panels={{
@@ -69,22 +73,22 @@ export default async function ReserveCalculatorPage() {
               }}
             />
           </div>
-          <section className="mt-16" aria-labelledby="faq-heading">
-            <h2 id="faq-heading" className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">
+          <section className="mt-16 max-w-3xl" aria-labelledby="faq-heading">
+            <h2 id="faq-heading" className="text-3xl font-extrabold tracking-tight text-balance text-ink">
               How does the reserve calculator work?
             </h2>
-            <dl className="mt-6 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+            <dl className="mt-6 divide-y divide-line border-y border-line">
               {FAQ.map(({ q, a }) => (
                 <div key={q} className="py-5">
-                  <dt className="font-semibold text-slate-950 dark:text-white">{q}</dt>
-                  <dd className="mt-2 text-slate-600 dark:text-slate-400">{a}</dd>
+                  <dt className="text-lg font-bold text-ink">{q}</dt>
+                  <dd className="mt-2 text-muted">{a}</dd>
                 </div>
               ))}
             </dl>
           </section>
-          <p className="mt-10 text-slate-600 dark:text-slate-400">
+          <p className="mt-10 text-muted">
             Not sure how long your components last? See{" "}
-            <Link href="/lifespan" className="font-medium text-amber-700 underline underline-offset-2 hover:text-amber-800 dark:text-amber-400">
+            <Link href="/lifespan" className="font-medium text-ink underline underline-offset-2 hover:decoration-2">
               typical lifespans
             </Link>
             .

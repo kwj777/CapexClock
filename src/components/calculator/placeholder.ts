@@ -27,9 +27,9 @@ export function placeholderHeight(saved: string | null, width: number): number |
     return text(r.name) !== "" && text(r.costEach) !== "" && (text(r.installYear) !== "" || text(yearBuilt) !== "");
   });
 
-  // [cards without rows, each row, forecast section] at phone, tablet (640px+) and desktop (1024px+) widths.
-  // On wide screens each row has a second line for condition and notes.
-  const sizes = width >= 1024 ? [502, 160, 600] : width >= 640 ? [532, 300, 900] : [632, 420, 1150];
+  // [figures and sections without rows, each row, forecast section] at phone, tablet (640px+) and desktop (1024px+) widths.
+  // Each row counts as its closed, one-line height; one still missing something opens taller.
+  const sizes = width >= 1024 ? [640, 85, 700] : width >= 640 ? [790, 85, 900] : [1030, 130, 1100];
   return sizes[0] + sizes[1] * rows.length + (showsForecast ? sizes[2] : 0);
 }
 

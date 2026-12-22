@@ -66,7 +66,6 @@ exports[`has a deliberate public API 1`] = `
   "countNoun",
   "customRow",
   "defaultLife",
-  "detailsShown",
   "detailsSummary",
   "editRow",
   "estimateFigures",

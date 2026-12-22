@@ -87,16 +87,16 @@ export default function BuyNow({ offer, link }: { offer: Offer; link: string }) 
           // says which offer, since a page can have two.
           aria-label={`Buy now: ${name}`}
           aria-describedby={noteId}
-          className="inline-block rounded-md bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
+          className="inline-block rounded-md bg-accent px-4 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:ring-offset-2"
         >
           Buy now
         </a>
-        <p id={noteId} className="text-sm font-medium text-slate-900 dark:text-white">
+        <p id={noteId} className="text-sm font-medium text-ink">
           {priceNote}
         </p>
       </div>
       {isTestLink(link) && (
-        <p className="mt-2 text-xs font-semibold text-amber-800 dark:text-amber-300">
+        <p className="mt-2 text-xs font-semibold text-warn">
           Stripe test mode: no real payment is taken.
         </p>
       )}

@@ -1,3 +1,4 @@
+import { rowStatuses, yearBars } from "@/components/calculator/row-status";
 import { exampleDraft, forecastDraft, roundUpReserve } from "@/verticals/landlord";
 
 /** One system in the home page's example building. */
@@ -35,23 +36,22 @@ export interface ExampleBuilding {
 export function exampleBuilding(currentYear: number): ExampleBuilding {
   const draft = exampleDraft();
   const { forecast, components } = forecastDraft(draft, currentYear);
-  const nextById = new Map(forecast.nextReplacements.map((n) => [n.componentId, n]));
+  const statuses = rowStatuses(components, forecast);
   const componentById = new Map(components.map((c) => [c.id, c]));
   const systems = draft.rows.flatMap((row) => {
-    const next = nextById.get(row.id);
+    const status = statuses.get(row.id);
     const component = componentById.get(row.id);
-    if (!next || !component) return [];
-    const yearsLeft = next.year - currentYear;
+    if (!status || !component) return [];
     return [
       {
         slug: row.librarySlug ?? row.name,
         name: row.name,
         installed: row.installYear || draft.yearBuilt,
-        yearsLeft,
-        lifeLeft: Math.min(1, yearsLeft / component.usefulLifeYears),
-        due: next.overdue ? "Overdue" : String(next.year),
+        yearsLeft: status.yearsLeft,
+        lifeLeft: status.lifeLeft,
+        due: status.due,
         cost: component.quantity * component.replacementCostEach,
-        order: next.overdue ? currentYear - 1 : next.year,
+        order: status.due === "Overdue" ? currentYear - 1 : Number(status.due),
       },
     ];
   });
@@ -60,7 +60,7 @@ export function exampleBuilding(currentYear: number): ExampleBuilding {
   return {
     units: draft.unitCount,
     systems: systems.map(({ slug, name, installed, yearsLeft, lifeLeft, due, cost }) => ({ slug, name, installed, yearsLeft, lifeLeft, due, cost })),
-    years: forecast.years.map((y) => ({ year: y.year, total: y.total, share: biggest.total > 0 ? y.total / biggest.total : 0 })),
+    years: yearBars(forecast),
     biggest: { year: biggest.year, total: biggest.total },
     perUnit: roundUpReserve(forecast.monthlyReservePerUnit ?? 0),
     neededNow: forecast.neededNow,

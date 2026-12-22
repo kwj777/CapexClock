@@ -3,7 +3,6 @@ import { toComponents } from "../components";
 import { exampleDraft } from "../example";
 import { cleanDetails, upgradeDraft, type Draft, type DraftRow } from "../model";
 import {
-  detailsShown,
   detailsSummary,
   editRow,
   notesLeftText,
@@ -102,14 +101,6 @@ describe("condition, notes and a guessed install year", () => {
     expect(notesLeftText("x".repeat(1800))).toBe("200 characters left");
     expect(notesLeftText("x".repeat(1999))).toBe("1 character left");
     expect(notesLeftText("x".repeat(2000))).toBe("0 characters left");
-  });
-
-  it("shows condition and notes as the owner chose, or while the notes need fixing", () => {
-    expect(detailsShown(null, false)).toBe(false);
-    expect(detailsShown(null, true)).toBe(true);
-    // Less closes them even while the notes need fixing, and More opens them.
-    expect(detailsShown(false, true)).toBe(false);
-    expect(detailsShown(true, false)).toBe(true);
   });
 
   it("says how far over the limit kept notes are, counting an emoji as one", () => {
