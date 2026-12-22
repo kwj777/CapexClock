@@ -16,9 +16,9 @@ import {
 import { CONTACT_EMAIL } from "@/lib/site";
 
 const fieldClass =
-  "mt-1 block w-full rounded-md border border-slate-500 bg-white px-2.5 py-2 text-sm text-slate-900 placeholder:text-slate-500 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/30 aria-[invalid=true]:border-red-600 dark:border-slate-500 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-400 dark:aria-[invalid=true]:border-red-400";
-const labelClass = "text-xs font-medium text-slate-700 dark:text-slate-300";
-const errorClass = "mt-1 text-xs text-red-700 dark:text-red-400";
+  "mt-1 block w-full rounded-md border border-field bg-card px-2.5 py-2 text-sm text-ink placeholder:text-muted aria-[invalid=true]:border-red-600 dark:aria-[invalid=true]:border-red-400";
+const labelClass = "text-xs font-medium text-ink";
+const errorClass = "mt-1 text-xs text-alert";
 
 /**
  * The "tell me first" list for one paid idea. Posts to the Netlify form
@@ -169,13 +169,13 @@ export default function TellMeFirstForm({
           type="submit"
           // aria-disabled rather than disabled while sending, so keyboard focus stays here.
           aria-disabled={status === "submitting"}
-          className="rounded-md bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-400 aria-disabled:cursor-wait aria-disabled:opacity-70"
+          className="rounded-md bg-accent px-4 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover aria-disabled:cursor-wait aria-disabled:opacity-70"
         >
           {status === "submitting" ? "Sending…" : "Tell me first"}
         </button>
-        <p className="text-xs text-slate-600 dark:text-slate-400">
+        <p className="text-xs text-muted">
           We&apos;ll only email you about this {where === "pricing" ? "offer" : "idea"}. See our{" "}
-          <Link href="/privacy" className="underline underline-offset-2 hover:text-slate-900 dark:hover:text-white">
+          <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">
             privacy page
           </Link>
           .
@@ -183,7 +183,7 @@ export default function TellMeFirstForm({
       </div>
 
       {status === "error" && (
-        <p role="alert" className="text-sm text-red-700 dark:text-red-400">
+        <p role="alert" className="text-sm text-alert">
           Something went wrong. Please try again, or email us at {CONTACT_EMAIL}.
         </p>
       )}

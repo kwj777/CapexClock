@@ -74,7 +74,7 @@ export default function ReserveTabs({ panels }: { panels: Record<ReserveTab, Rea
       <div
         role="tablist"
         aria-label="Ways to work out your reserve"
-        className="flex gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-800/70"
+        className="flex gap-1 rounded-lg bg-tint p-1 sm:max-w-xl"
       >
         {RESERVE_TABS.map((t) => {
           const selected = t === tab;
@@ -92,10 +92,10 @@ export default function ReserveTabs({ panels }: { panels: Record<ReserveTab, Rea
               tabIndex={selected ? 0 : -1}
               onClick={() => choose(t)}
               onKeyDown={onKeyDown}
-              className={`flex-1 rounded-lg px-3 py-2 text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:ring-offset-2 focus-visible:ring-offset-slate-100 dark:focus-visible:ring-offset-slate-800 ${
+              className={`flex-1 rounded-md px-3 py-2.5 text-sm font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:ring-offset-2 ${
                 selected
-                  ? "bg-white text-slate-950 shadow-sm dark:bg-slate-950 dark:text-white"
-                  : "text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+                  ? "bg-ink text-page"
+                  : "text-muted hover:text-ink"
               }`}
             >
               {TAB_LABELS[t]}
@@ -110,7 +110,7 @@ export default function ReserveTabs({ panels }: { panels: Record<ReserveTab, Rea
           role="tabpanel"
           aria-labelledby={`${baseId}-${t}-tab`}
           hidden={t !== tab}
-          className="mt-4"
+          className="mt-6"
         >
           <TabShown.Provider value={t === tab}>{panels[t]}</TabShown.Provider>
         </div>

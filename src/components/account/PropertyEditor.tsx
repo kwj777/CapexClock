@@ -584,7 +584,7 @@ export default function PropertyEditor({
               ? "Saved"
               : "";
   const actionClass =
-    "mt-2 inline-block rounded-md bg-white px-3 py-1.5 text-sm font-semibold text-red-800 ring-1 ring-red-300 hover:bg-red-100 dark:bg-transparent dark:text-red-200 dark:ring-red-400/40 dark:hover:bg-red-500/10";
+    "mt-2 inline-block rounded-md bg-card px-3 py-1.5 text-sm font-semibold text-red-800 ring-1 ring-red-300 hover:bg-red-100 dark:text-red-200 dark:ring-red-400/40 dark:hover:bg-red-500/10";
 
   // On phones Save is far above most rows, so a bar at the bottom carries it while there's something to save.
   const showSaveBar = (dirty || save.kind === "saving") && save.kind !== "opening";
@@ -597,17 +597,17 @@ export default function PropertyEditor({
       // onSave ignores clicks while a save is in flight.
       aria-disabled={save.kind === "saving"}
       disabled={save.kind === "opening"}
-      className="shrink-0 rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-400 disabled:opacity-60 aria-disabled:opacity-60"
+      className="shrink-0 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover disabled:opacity-60 aria-disabled:opacity-60"
     >
       {propertyId ? "Save changes" : "Save property"}
     </button>
   );
 
   const header = (
-    <div ref={headerRef} className="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-5 dark:border-slate-800">
+    <div ref={headerRef} className="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
       {/* The minimum width makes the Save controls wrap below on phones instead of squeezing the name. */}
       <label className="block min-w-48 flex-1 sm:max-w-md">
-        <span className="text-xs font-medium text-slate-600 dark:text-slate-400">Property name</span>
+        <span className="text-xs font-medium text-muted">Property name</span>
         <input
           value={name}
           maxLength={200}
@@ -616,10 +616,10 @@ export default function PropertyEditor({
             setName(e.target.value);
             edited();
           }}
-          className="mt-1 block w-full rounded-md border border-slate-500 bg-white px-2.5 py-2 text-base font-medium text-slate-900 placeholder:text-slate-500 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/30 dark:border-slate-500 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-400"
+          className="mt-1 block w-full rounded-md border border-field bg-card px-2.5 py-2 text-base font-medium text-ink placeholder:text-muted "
         />
         {importFromCalculator && !name.trim() && (
-          <span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">
+          <span className="mt-1 block text-xs text-muted">
             Give it a name so you can find it later.
           </span>
         )}
@@ -629,8 +629,8 @@ export default function PropertyEditor({
         <span
           className={`max-w-xs text-sm ${
             save.kind === "saved_without_details"
-              ? "font-medium text-amber-800 dark:text-amber-300"
-              : "text-slate-500 dark:text-slate-400"
+              ? "font-medium text-warn"
+              : "text-muted"
           }`}
           aria-live="polite"
         >
@@ -639,18 +639,18 @@ export default function PropertyEditor({
         {saveButton}
       </div>
       {calculator?.empty && !restored && (
-        <p className="w-full text-sm text-slate-600 dark:text-slate-300">
+        <p className="w-full text-sm text-muted">
           No calculator work found in this browser. Add your property below, or open the calculator where you used it
           and choose Save to my account.
         </p>
       )}
       {restored && !arrivedDetailsDropped && (
-        <div className="w-full rounded-lg bg-amber-50 p-3 text-sm text-slate-800 ring-1 ring-amber-200 dark:bg-amber-500/10 dark:text-slate-200 dark:ring-amber-500/30">
+        <div className="w-full rounded-lg bg-tint p-3 text-sm text-ink ring-1 ring-line">
           <p>We brought back changes you hadn&apos;t saved. Save to keep them.</p>
           <button
             type="button"
             onClick={discardRestored}
-            className="mt-1 font-semibold text-slate-700 underline hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+            className="mt-1 font-semibold text-ink underline hover:text-ink"
           >
             Discard them
           </button>
@@ -709,7 +709,6 @@ export default function PropertyEditor({
         draft={draft}
         setDraft={updateDraft}
         header={header}
-        quickSummary={savedId !== undefined}
         exportName={name.trim() || "My property"}
         listName={name.trim()}
         importWhere="editor"
@@ -722,7 +721,7 @@ export default function PropertyEditor({
         ownerEmail={userEmail}
       />
       {propertyId && (
-        <div className="border-t border-slate-200 pt-6 dark:border-slate-800">
+        <div className="border-t border-line pt-6">
           <button
             type="button"
             onClick={onDelete}
@@ -735,7 +734,7 @@ export default function PropertyEditor({
       {/* Sticky, not fixed: past the end of the editor it settles below "Delete this property"
           instead of covering it or the footer. */}
       {showSaveBar && (
-        <div className="sticky bottom-0 z-30 -mx-4 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur sm:hidden dark:border-slate-800 dark:bg-slate-950/95">
+        <div className="sticky bottom-0 z-30 -mx-4 border-t border-line bg-page/95 px-4 py-3 backdrop-blur sm:hidden">
           <div className="flex items-center justify-between gap-3">
             {/* Not a live region: the status at the top already announces changes. */}
             {notSaved && save.kind !== "saving" ? (
@@ -747,7 +746,7 @@ export default function PropertyEditor({
                 Not saved. See why
               </button>
             ) : (
-              <span className="text-sm text-slate-600 dark:text-slate-300">{status}</span>
+              <span className="text-sm text-muted">{status}</span>
             )}
             {saveButton}
           </div>

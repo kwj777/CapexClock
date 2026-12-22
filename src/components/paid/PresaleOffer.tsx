@@ -9,7 +9,7 @@ import {
 } from "@/lib/paid-ideas";
 import BuyNow from "./BuyNow";
 
-const link = "underline underline-offset-2 hover:text-slate-900 dark:hover:text-white";
+const link = "underline underline-offset-2 hover:text-ink";
 
 /**
  * What a paid idea's panel shows once its Stripe link is set, in place of the
@@ -19,11 +19,11 @@ export default function PresaleOffer({ offer, link: buyLink }: { offer: Offer; l
   const text = OFFER_TEXT[offer];
   return (
     <div className="mt-1 space-y-4">
-      <p className="text-sm text-slate-700 dark:text-slate-300">{text.pitch}</p>
+      <p className="text-sm text-ink">{text.pitch}</p>
       {offer === "membership" ? (
-        <p className="text-sm font-medium text-slate-900 dark:text-white">{FOUNDING_PRICE_TEXT}</p>
+        <p className="text-sm font-medium text-ink">{FOUNDING_PRICE_TEXT}</p>
       ) : (
-        <p className="text-sm text-slate-700 dark:text-slate-300">
+        <p className="text-sm text-ink">
           It&apos;s a planning document, not an inspection.{" "}
           <a href={SAMPLE_REPORT_PATH} className={link}>
             See a sample report (PDF)
@@ -32,7 +32,7 @@ export default function PresaleOffer({ offer, link: buyLink }: { offer: Offer; l
         </p>
       )}
       <BuyNow offer={offer} link={buyLink} />
-      <p className="text-xs text-slate-600 dark:text-slate-400">
+      <p className="text-xs text-muted">
         {REFUND_TEXT} {offer === "membership" && `${FOUNDING_PROMISE_TEXT} `}You pay on Stripe&apos;s secure page, and
         we never see your card number.{" "}
         <Link href="/terms" className={link}>

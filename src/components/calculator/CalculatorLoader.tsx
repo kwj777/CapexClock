@@ -23,11 +23,13 @@ function CalculatorPlaceholder() {
   }
   return (
     <>
-      <div
-        className="h-[532px] motion-safe:animate-pulse rounded-2xl bg-slate-100 sm:h-[412px] lg:h-[392px] dark:bg-slate-900"
-        style={height ? { height } : undefined}
-        aria-hidden="true"
-      />
+      <div className="h-[1056px] overflow-hidden sm:h-[810px] lg:h-[652px]" style={height ? { height } : undefined} aria-hidden="true">
+        {/* The amber figures, then the fields. */}
+        <div className="h-[294px] bg-ground sm:h-[286px] lg:h-[302px]" />
+        <div className="mx-auto h-full w-full max-w-6xl px-4 pt-8 sm:px-6">
+          <div className="h-full rounded-lg bg-tint motion-safe:animate-pulse" />
+        </div>
+      </div>
       {onServer && <script dangerouslySetInnerHTML={{ __html: placeholderScript(DRAFT_STORAGE_KEY) }} />}
     </>
   );

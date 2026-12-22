@@ -99,13 +99,13 @@ export default function PayQuestion({
     onDismiss?.();
   }
 
-  const card = "mt-4 rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800";
+  const card = "mt-4 rounded-lg bg-tint p-5 ring-1 ring-line";
   // Questions stand out from the page around them, so they're seen right after a download.
   const askCard =
-    "mt-4 rounded-2xl bg-white p-5 shadow-md ring-2 ring-amber-400 sm:p-6 dark:bg-slate-900 dark:ring-amber-500/70";
-  const eyebrow = "text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400";
+    "mt-4 rounded-lg bg-card p-5 shadow-md ring-2 ring-accent sm:p-6";
+  const eyebrow = "text-xs font-semibold uppercase tracking-wide text-ink";
   const answerButton =
-    "rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 ring-1 ring-slate-300 hover:bg-amber-50 hover:ring-amber-400 dark:bg-slate-950 dark:text-slate-100 dark:ring-slate-700 dark:hover:bg-slate-800 dark:hover:ring-amber-500";
+    "rounded-md bg-card px-5 py-2.5 text-sm font-semibold text-ink ring-1 ring-field hover:bg-tint hover:ring-accent";
 
   return (
     <>
@@ -116,7 +116,7 @@ export default function PayQuestion({
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className={eyebrow}>One quick question</p>
-                <p id={questionId} className="mt-1 text-base font-semibold text-slate-900 dark:text-white">
+                <p id={questionId} className="mt-1 text-base font-semibold text-ink">
                   {PAY_QUESTION}
                 </p>
               </div>
@@ -124,7 +124,7 @@ export default function PayQuestion({
                 type="button"
                 onClick={dismiss}
                 aria-label="Dismiss question"
-                className="-m-2.5 flex size-10 shrink-0 items-center justify-center rounded-md text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                className="-m-2.5 flex size-10 shrink-0 items-center justify-center rounded-md text-muted hover:text-ink"
               >
                 <span aria-hidden="true">✕</span>
               </button>
@@ -152,7 +152,7 @@ export default function PayQuestion({
             ref={followUp}
             id={followUpId}
             tabIndex={-1}
-            className="text-base font-semibold text-slate-900 focus:outline-none dark:text-white"
+            className="text-base font-semibold text-ink focus:outline-none"
           >
             {FIRST_PICK_QUESTION}
           </p>
@@ -170,7 +170,7 @@ export default function PayQuestion({
             <button
               type="button"
               onClick={() => setPick("skipped")}
-              className="rounded-md px-3 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+              className="rounded-md px-3 py-2 text-sm font-medium text-muted hover:text-ink"
             >
               Skip
             </button>
@@ -179,7 +179,7 @@ export default function PayQuestion({
       )}
       {open && thanked && (
         <div className={card}>
-          <p ref={thanks} tabIndex={-1} className="text-sm text-slate-700 focus:outline-none dark:text-slate-200">
+          <p ref={thanks} tabIndex={-1} className="text-sm text-ink focus:outline-none">
             Thanks, that helps us decide what to build next.
           </p>
           {pick !== null && pick !== "skipped" && <NextStep pick={pick} />}
@@ -201,7 +201,7 @@ function NextStep({ pick }: { pick: FirstPick }) {
   const offer = offerForIdea(pick);
   return (
     <>
-      <p className="mt-3 text-sm text-slate-700 dark:text-slate-200">
+      <p className="mt-3 text-sm text-ink">
         {offer && offerLinks[offer] ? "You can get it now:" : "Get on the list for it:"}
       </p>
       <PaidIdeaButton idea={pick} className="mt-2" />

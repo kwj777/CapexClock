@@ -72,7 +72,7 @@ export default function ComponentListButton({
         {LABEL[format]}
       </button>
       {failed && (
-        <span role="alert" className="text-sm text-red-700 dark:text-red-400">
+        <span role="alert" className="text-sm text-alert">
           The download didn&apos;t work. Please try again.
         </span>
       )}

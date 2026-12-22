@@ -162,7 +162,7 @@ export default function SheetReview({
           Check the columns
         </Heading>
         {folded ? (
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-sm text-muted">
             All {columnList.length} columns match the CapexClock template.{" "}
             <button
               type="button"
@@ -171,53 +171,53 @@ export default function SheetReview({
                 focusColumns.current = true;
                 setShowColumns(true);
               }}
-              className="font-medium text-amber-700 underline underline-offset-2 hover:text-amber-800 dark:text-amber-400"
+              className="font-medium text-ink underline underline-offset-2 hover:decoration-2"
             >
               Check or change them
             </button>
           </p>
         ) : (
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-sm text-muted">
             We guessed what each column holds. Change any guess, or choose Ignore to leave a column out.
           </p>
         )}
         {lockBuildings && (
-          <p id={`${baseId}-locked`} className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <p id={`${baseId}-locked`} className="mt-1 text-sm text-muted">
             Some of these buildings are created, so the Building column and the layout stay as they are.
           </p>
         )}
         {opened.offersColumnLayout && (
-          <label className="mt-3 flex items-start gap-2 text-sm text-slate-800 dark:text-slate-200">
+          <label className="mt-3 flex items-start gap-2 text-sm text-ink">
             <input
               type="checkbox"
               checked={choices.layout === "columns"}
               disabled={lockBuildings}
               aria-describedby={lockBuildings ? `${baseId}-locked` : undefined}
               onChange={(e) => setLayout(e.target.checked ? "columns" : "rows")}
-              className="mt-0.5 h-4 w-4 shrink-0 accent-amber-500"
+              className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
             />
             <span>
               <span className="font-medium">Each column is a component</span>
-              <span className="block text-slate-600 dark:text-slate-400">
+              <span className="block text-muted">
                 For sheets with a row per apartment and a column per item, like &ldquo;Water heater installed&rdquo;. Each
                 apartment&apos;s items become rows, and matching ones are added up.
               </span>
             </span>
           </label>
         )}
-        <ul className={`mt-3 divide-y divide-slate-200 dark:divide-slate-800 ${folded ? "hidden" : ""}`}>
+        <ul className={`mt-3 divide-y divide-line ${folded ? "hidden" : ""}`}>
           {columnList.map(({ heading, i, examples }) => {
             const selectId = `${baseId}-column-${i}`;
             const fixed = lockBuildings && choices.columns[i] === "building";
             return (
               <li key={i} className="grid gap-2 py-2.5 sm:grid-cols-[minmax(0,1fr)_16rem] sm:items-center">
                 <div className="min-w-0">
-                  <label htmlFor={selectId} className="block text-sm font-medium wrap-anywhere text-slate-900 dark:text-white">
-                    <span className="mr-1.5 text-xs font-normal text-slate-500 dark:text-slate-400">{columnLetter(i)}</span>
+                  <label htmlFor={selectId} className="block text-sm font-medium wrap-anywhere text-ink">
+                    <span className="mr-1.5 text-xs font-normal text-muted">{columnLetter(i)}</span>
                     {heading || "(no heading)"}
                   </label>
                   {examples.length > 0 && (
-                    <p className="truncate text-xs text-slate-500 dark:text-slate-400">e.g. {examples.join(", ")}</p>
+                    <p className="truncate text-xs text-muted">e.g. {examples.join(", ")}</p>
                   )}
                 </div>
                 {/* Named in full here: hidden words inside the label are read as their own block, with a stray space. */}
@@ -228,7 +228,7 @@ export default function SheetReview({
                   disabled={fixed}
                   aria-describedby={fixed ? `${baseId}-locked` : undefined}
                   onChange={(e) => setColumn(i, parseRole(e.target.value))}
-                  className={`${inputClass} disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-600 dark:disabled:bg-slate-800 dark:disabled:text-slate-300`}
+                  className={`${inputClass} disabled:cursor-not-allowed disabled:bg-tint disabled:text-muted`}
                 >
                   <option value="ignore">Ignore</option>
                   {(choices.layout === "columns" ? COLUMN_LAYOUT_FIELDS : FIELDS).map((f) => (
@@ -257,7 +257,7 @@ export default function SheetReview({
           <label htmlFor={sheetYearId} className={headingClass}>
             What year was this sheet last updated?
           </label>
-          <p id={`${sheetYearId}-hint`} className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <p id={`${sheetYearId}-hint`} className="mt-1 text-sm text-muted">
             We count ages, years left and replace-by years from it, and mark those install years as guesses.
           </p>
           <input
@@ -267,10 +267,10 @@ export default function SheetReview({
             onChange={(e) => setSheetYear(e.target.value)}
             aria-invalid={sheetYearBad || undefined}
             aria-describedby={`${sheetYearId}-hint${sheetYearBad ? ` ${sheetYearId}-error` : ""}`}
-            className={`${inputClass} mt-2 w-32 tabular-nums`}
+            className={`${inputClass} mt-2 w-32`}
           />
           {sheetYearBad && (
-            <p id={`${sheetYearId}-error`} className="mt-1 text-sm text-amber-800 dark:text-amber-300">
+            <p id={`${sheetYearId}-error`} className="mt-1 text-sm text-warn">
               Type a 4-digit year from 1900 to {currentYear}.
             </p>
           )}
@@ -283,14 +283,14 @@ export default function SheetReview({
           <legend className={`${headingClass} wrap-anywhere`}>{quantityQuestionText(preview.quantityQuestion)}</legend>
           <div className="mt-2 flex flex-col gap-1.5">
             {quantityAnswers(preview.quantityQuestion).map(([value, text]) => (
-              <label key={value} className="flex items-start gap-2 text-sm text-slate-800 dark:text-slate-200">
+              <label key={value} className="flex items-start gap-2 text-sm text-ink">
                 <input
                   type="radio"
                   name={`${baseId}-quantity`}
                   value={value}
                   checked={preview.quantityQuestion?.answer === value}
                   onChange={() => preview.quantityQuestion && answerQuantity(preview.quantityQuestion, value)}
-                  className="mt-0.5 h-4 w-4 shrink-0 accent-amber-500"
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
                 />
                 {text}
               </label>
@@ -304,29 +304,29 @@ export default function SheetReview({
           <Heading id={`${baseId}-questions`} className={headingClass}>
             Which items are these?
           </Heading>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-sm text-muted">
             We weren&apos;t sure, so we haven&apos;t matched them. Any you leave are added as their own items.
           </p>
           <div className="mt-2 space-y-3">
             {preview.questions.map((q, qi) => (
-              <fieldset key={q.key} className="rounded-lg bg-white p-3 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+              <fieldset key={q.key} className="rounded-lg bg-card p-3 ring-1 ring-line">
                 <legend className="sr-only">{`"${q.text}", ${q.rows} ${q.rows === 1 ? "row" : "rows"}`}</legend>
-                <p aria-hidden="true" className="text-sm font-medium wrap-anywhere text-slate-900 dark:text-white">
+                <p aria-hidden="true" className="text-sm font-medium wrap-anywhere text-ink">
                   &ldquo;{q.text}&rdquo;{" "}
-                  <span className="font-normal text-slate-500 dark:text-slate-400">
+                  <span className="font-normal text-muted">
                     ({q.rows} {q.rows === 1 ? "row" : "rows"})
                   </span>
                 </p>
                 <div className="mt-1.5 flex flex-col gap-1.5">
                   {[...q.suggestions, KEEP_OWN].map((value) => (
-                    <label key={value} className="flex items-center gap-2 text-sm text-slate-800 dark:text-slate-200">
+                    <label key={value} className="flex items-center gap-2 text-sm text-ink">
                       <input
                         type="radio"
                         name={`${baseId}-question-${qi}`}
                         value={value}
                         checked={choices.answers[q.key] === value}
                         onChange={() => answer(q.key, value)}
-                        className="h-4 w-4 accent-amber-500"
+                        className="h-4 w-4 accent-ink"
                       />
                       {value === KEEP_OWN ? `Keep it as its own item` : names.get(value)}
                     </label>
@@ -342,11 +342,11 @@ export default function SheetReview({
         <Heading id={`${baseId}-preview`} className={headingClass}>
           Preview
         </Heading>
-        <p id={summaryId} tabIndex={-1} className="mt-1 text-sm font-medium text-slate-900 focus:outline-none dark:text-white">
+        <p id={summaryId} tabIndex={-1} className="mt-1 text-sm font-medium text-ink focus:outline-none">
           {summary}
         </p>
         {previewHints(preview, knownYearBuilt).map((hint) => (
-          <p key={hint} className="mt-1 text-sm wrap-anywhere text-slate-600 dark:text-slate-400">
+          <p key={hint} className="mt-1 text-sm wrap-anywhere text-muted">
             {hint}
           </p>
         ))}

@@ -9,7 +9,7 @@ import { importReplaces, withImport, type Draft, type DraftImport, type LibraryC
 // The importer (and the readers it loads) only once the owner opens it.
 const ImportPanel = dynamic(() => import("./ImportPanel"), {
   ssr: false,
-  loading: () => <p className="mt-5 text-sm text-slate-500 dark:text-slate-400">Loading the importer…</p>,
+  loading: () => <p className="mt-5 text-sm text-muted">Loading the importer…</p>,
 });
 
 /**
@@ -61,11 +61,11 @@ export default function TemplateImport({
         aria-expanded={draft !== null}
         aria-controls={draft ? panelId : undefined}
         onClick={() => (draft ? close() : open())}
-        className="rounded-md bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-400"
+        className="rounded-md bg-accent px-4 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover"
       >
         Import your spreadsheet
       </button>
-      <p role="status" className="mt-2 text-sm text-slate-700 empty:hidden dark:text-slate-300">
+      <p role="status" className="mt-2 text-sm text-ink empty:hidden">
         {status}
       </p>
       {draft && (

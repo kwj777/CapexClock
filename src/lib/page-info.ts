@@ -10,8 +10,8 @@ import { CONTACT_EMAIL, LEGAL_NAME, SITE_URL } from "@/lib/site";
  */
 export const PAGE_UPDATED = {
   "/": "2026-12-22",
-  "/capex-calculator": "2026-12-21",
-  "/reserve-calculator": "2026-12-21",
+  "/capex-calculator": "2026-12-22",
+  "/reserve-calculator": "2026-12-22",
   "/capex-spreadsheet-template": "2026-12-21",
   "/lifespan": "2026-12-21",
   "/lifespan/*": "2026-12-21",

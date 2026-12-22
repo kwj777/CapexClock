@@ -2,6 +2,7 @@
 // on each system. Colors come from the --cut-* values in globals.css, so dark mode is the same
 // building at night with its lights on.
 
+import { CountdownBadge } from "@/components/CountdownRing";
 import type { ExampleBuilding } from "./example-building";
 
 const FLOORS = [247, 356, 465];
@@ -19,32 +20,6 @@ const TAGS: Record<string, { at: [number, number]; to: [number, number]; label: 
   carpet: { at: [705, 468], to: [560, 461], label: ["Carpet"] },
   "parking-lot-seal-coat": { at: [640, 612], to: [640, 578], label: ["Parking"], onGround: true },
 };
-
-const RING = 2 * Math.PI * 26;
-
-/** Years left inside a ring that runs down; a full red ring once it's due. Drawn around 0,0. */
-function CountdownBadge({ yearsLeft, lifeLeft }: { yearsLeft: number; lifeLeft: number }) {
-  const due = yearsLeft === 0;
-  return (
-    <>
-      <circle r="32" fill="#fff" />
-      <circle r="26" fill="none" stroke={due ? "#b8321a" : "#dfe2ea"} strokeWidth="7" />
-      {!due && (
-        <circle
-          r="26"
-          fill="none"
-          stroke="#e08e00"
-          strokeWidth="7"
-          strokeDasharray={`${(RING * Math.max(lifeLeft, 0.06)).toFixed(1)} ${RING.toFixed(1)}`}
-          transform="rotate(-90)"
-        />
-      )}
-      <text textAnchor="middle" y="10" fontSize="29" fontWeight="800" fill={due ? "#b8321a" : "#17203a"}>
-        {yearsLeft}
-      </text>
-    </>
-  );
-}
 
 /** One apartment: window, carpet, fridge, water heater and furnace. */
 function Apartment() {

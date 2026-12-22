@@ -24,9 +24,9 @@ export default function SetupOffer({ where, id, className = "" }: { where: Setup
     <aside
       id={id}
       aria-label="We can set up your buildings"
-      className={`rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-slate-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-slate-300 ${className}`}
+      className={`rounded-lg border border-line bg-tint p-4 text-sm text-ink ${className}`}
     >
-      <p className="font-semibold text-slate-950 dark:text-white">{SETUP_OFFER.heading}</p>
+      <p className="font-semibold text-ink">{SETUP_OFFER.heading}</p>
       <p className="mt-1">
         {SETUP_OFFER.before}{" "}
         <a
@@ -34,12 +34,12 @@ export default function SetupOffer({ where, id, className = "" }: { where: Setup
           // Opens the mail app and the page stays. The event goes at once: a phone
           // pauses the page while the mail app is open, which would hold it.
           onClick={() => void track("setup_offer_clicked", { where }, { sendNow: true })}
-          className="font-medium text-amber-800 underline underline-offset-2 hover:text-amber-900 dark:text-amber-300 dark:hover:text-amber-200"
+          className="font-medium text-warn underline underline-offset-2"
         >
           {CONTACT_EMAIL}
         </a>{" "}
         {SETUP_OFFER.after} {SETUP_OFFER.reply} We delete your file within 30 days of sending it back (see our{" "}
-        <Link href="/privacy" className="underline underline-offset-2 hover:text-slate-900 dark:hover:text-white">
+        <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">
           privacy page
         </Link>
         ).
@@ -48,11 +48,11 @@ export default function SetupOffer({ where, id, className = "" }: { where: Setup
         <button
           type="button"
           onClick={() => void copy()}
-          className="font-medium text-amber-800 underline underline-offset-2 hover:text-amber-900 dark:text-amber-300 dark:hover:text-amber-200"
+          className="font-medium text-warn underline underline-offset-2"
         >
           Copy the address
         </button>
-        <span role="status" className="ml-2 text-slate-600 dark:text-slate-400">
+        <span role="status" className="ml-2 text-muted">
           {copied ? "Copied." : ""}
         </span>
       </p>

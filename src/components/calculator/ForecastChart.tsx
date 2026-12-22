@@ -29,12 +29,12 @@ function ChartTooltip({ active, payload, label }: TooltipContentProps<TooltipVal
   );
   const total = tooltipTotal(items.map((p) => p.value));
   return (
-    <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm shadow-lg dark:border-slate-700 dark:bg-slate-900">
-      <p className="font-semibold text-slate-900 dark:text-white">
+    <div className="rounded-lg border border-line bg-card px-3 py-2 text-sm shadow-lg">
+      <p className="font-semibold text-ink">
         {label}: {formatMoney(total)}
       </p>
       {items.map((p) => (
-        <p key={String(p.dataKey)} className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
+        <p key={String(p.dataKey)} className="flex items-center gap-2 text-muted">
           <span className="h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: p.color }} />
           {p.name}: {formatMoney(p.value)}
         </p>
@@ -101,7 +101,7 @@ export default memo(function ForecastChart({ forecast }: { forecast: LandlordFor
             itemSorter={(item) => CHART_CATEGORIES.indexOf(item.value as ChartCategory)}
             wrapperStyle={{ fontSize: 13, paddingTop: 8 }}
             formatter={(value: string) => (
-              <span className="text-slate-600 dark:text-slate-300">{value}</span>
+              <span className="text-muted">{value}</span>
             )}
           />
           {present.map((category) => (

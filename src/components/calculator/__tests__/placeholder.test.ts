@@ -6,9 +6,9 @@ const saved = (draft: Draft) => JSON.stringify(draft);
 
 // Heights of the rendered calculator, measured in Chromium (px).
 const MEASURED = {
-  390: { oneRow: 1090, twoRows: 1537, oneRowWithForecast: 2349, example: 5147 },
-  640: { oneRow: 856, twoRows: 1185, oneRowWithForecast: 1845, example: 4049 },
-  1280: { oneRow: 667, twoRows: 842, oneRowWithForecast: 1326, example: 2604 },
+  390: { oneRow: 2237, twoRows: 3141, oneRowWithForecast: 2617, example: 4146 },
+  640: { oneRow: 1779, twoRows: 2491, oneRowWithForecast: 2137, example: 3504 },
+  1280: { oneRow: 1204, twoRows: 1655, oneRowWithForecast: 1589, example: 2671 },
 };
 
 describe("the calculator's loading placeholder", () => {

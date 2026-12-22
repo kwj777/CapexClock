@@ -7,7 +7,7 @@ import type { ComponentRow, PropertyRow } from "@/lib/supabase/database.types";
 import { byNeedsMoneyFirst, countNoun, LANDLORD_LABELS, summarizePortfolio } from "@/verticals/landlord";
 import { keptPropertyIds } from "./unsaved";
 
-const card = "rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900";
+const card = "rounded-lg border border-line bg-card p-5";
 
 function subscribe(): () => void {
   return () => {};
@@ -87,7 +87,7 @@ export default function Portfolio({
       </div>
 
       {summaries.length > 1 && (
-        <p className="mt-8 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-8 text-sm text-muted">
           Sorted by what each property needs in {startYear}, most first.
         </p>
       )}
@@ -97,17 +97,17 @@ export default function Portfolio({
             {/* The whole card opens the property through the name's link, stretched over it, so
                 screen readers hear the name as a heading and a link rather than every figure. */}
             <div
-              className={`${card} relative transition hover:border-amber-400 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-(--focus-ring) dark:hover:border-amber-500`}
+              className={`${card} relative transition hover:border-accent has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-(--focus-ring)`}
             >
-              <h2 className="text-lg font-semibold text-slate-950 dark:text-white">
+              <h2 className="text-lg font-semibold text-ink">
                 <Link
                   href={`/app/properties/${property.id}`}
-                  className="after:absolute after:inset-0 after:rounded-2xl focus:outline-none"
+                  className="after:absolute after:inset-0 after:rounded-lg focus:outline-none"
                 >
                   {property.name}
                 </Link>
               </h2>
-              <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
+              <p className="mt-0.5 text-sm text-muted">
                 {property.unit_count > 0
                   ? `${property.unit_count} ${countNoun(LANDLORD_LABELS.divisor, property.unit_count)}`
                   : "No unit count"}{" "}
@@ -116,32 +116,32 @@ export default function Portfolio({
               </p>
               <dl className="mt-4 grid grid-cols-3 gap-3 text-sm">
                 <div>
-                  <dt className="text-slate-500 dark:text-slate-400">Monthly</dt>
-                  <dd className="font-semibold tabular-nums text-slate-950 dark:text-white">
+                  <dt className="text-muted">Monthly</dt>
+                  <dd className="font-semibold text-ink">
                     {formatReserve(forecast.monthlyReserve)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate-500 dark:text-slate-400">Per unit</dt>
-                  <dd className="font-semibold tabular-nums text-slate-950 dark:text-white">
+                  <dt className="text-muted">Per unit</dt>
+                  <dd className="font-semibold text-ink">
                     {forecast.monthlyReservePerUnit === null ? "–" : formatReserve(forecast.monthlyReservePerUnit)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate-500 dark:text-slate-400">Needed {startYear}</dt>
-                  <dd className="font-semibold tabular-nums text-slate-950 dark:text-white">
+                  <dt className="text-muted">Needed {startYear}</dt>
+                  <dd className="font-semibold text-ink">
                     {formatMoney(forecast.neededNow)}
                   </dd>
                 </div>
               </dl>
               {forecast.atRisk.length > 0 && (
-                <p className="mt-3 text-sm text-amber-800 dark:text-amber-300">
+                <p className="mt-3 text-sm text-warn">
                   {forecast.atRisk.length} at risk: {atRiskNames(forecast.atRisk).slice(0, 3).join(", ")}
                   {atRiskNames(forecast.atRisk).length > 3 && "…"}
                 </p>
               )}
               {unsaved.has(property.id) && (
-                <p className="mt-3 text-sm font-medium text-slate-700 dark:text-slate-200">
+                <p className="mt-3 text-sm font-medium text-ink">
                   You have unsaved changes to this property on this device. Open it to save them.
                 </p>
               )}
@@ -166,18 +166,18 @@ function Stat({
 }) {
   return (
     <div
-      className={`rounded-2xl p-5 ${
+      className={`rounded-lg p-5 ${
         emphasis
-          ? "bg-slate-950 text-white dark:bg-slate-800"
-          : "border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
+          ? "bg-panel text-white"
+          : "border border-line bg-card"
       }`}
     >
-      <p className={`text-sm ${emphasis ? "text-slate-300" : "text-slate-500 dark:text-slate-400"}`}>{label}</p>
-      <p className={`mt-1 text-3xl font-semibold tabular-nums ${emphasis ? "" : "text-slate-950 dark:text-white"}`}>
+      <p className={`text-sm ${emphasis ? "text-on-panel-muted" : "text-muted"}`}>{label}</p>
+      <p className={`mt-1 text-3xl font-semibold ${emphasis ? "" : "text-ink"}`}>
         {value}
       </p>
       {note && (
-        <p className={`mt-1 text-xs ${emphasis ? "text-slate-300" : "text-slate-500 dark:text-slate-400"}`}>{note}</p>
+        <p className={`mt-1 text-xs ${emphasis ? "text-on-panel-muted" : "text-muted"}`}>{note}</p>
       )}
     </div>
   );

@@ -17,11 +17,11 @@ import { loadCsvParser } from "./csv";
 import { inflateRaw, loadXlsxReader } from "./xlsx";
 
 export const inputClass =
-  "block w-full rounded-md border border-slate-500 bg-white px-2.5 py-2 text-sm text-slate-900 placeholder:text-slate-500 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/30 dark:border-slate-500 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-400";
-export const labelClass = "text-xs font-medium text-slate-600 dark:text-slate-400";
-export const headingClass = "text-sm font-semibold text-slate-950 dark:text-white";
+  "block w-full rounded-md border border-field bg-card px-2.5 py-2 text-sm text-ink placeholder:text-muted ";
+export const labelClass = "text-xs font-medium text-muted";
+export const headingClass = "text-sm font-semibold text-ink";
 export const secondaryButton =
-  "rounded-md bg-white px-3 py-2 text-sm font-medium text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-900 dark:text-slate-200 dark:ring-slate-700 dark:hover:bg-slate-800";
+  "rounded-md bg-card px-3 py-2 text-sm font-medium text-ink ring-1 ring-field hover:bg-tint disabled:cursor-not-allowed disabled:opacity-50";
 
 /** Rows read from the paste box or a file, as one or more tabs. */
 export interface SourceRead {
@@ -146,7 +146,7 @@ export default function SourcePicker({ where, onRead, onProblem, intro }: Source
 
   return (
     <div className="mt-4">
-      {intro && <p className="mb-4 max-w-2xl text-sm text-slate-600 dark:text-slate-400">{intro}</p>}
+      {intro && <p className="mb-4 max-w-2xl text-sm text-muted">{intro}</p>}
       <label htmlFor={pasteId} className={labelClass}>
         Paste rows here
       </label>
@@ -170,7 +170,7 @@ export default function SourcePicker({ where, onRead, onProblem, intro }: Source
         }}
         className={`${inputClass} mt-1 font-mono text-xs`}
       />
-      <p id={pasteHintId} className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+      <p id={pasteHintId} className="mt-1 text-xs text-muted">
         Up to 2,000 rows or 5 MB. Excel (.xlsx) and CSV files both work. For .xls, .ods or Numbers files, save as
         .xlsx or CSV first, or copy and paste the rows.
       </p>
@@ -178,10 +178,10 @@ export default function SourcePicker({ where, onRead, onProblem, intro }: Source
         <button type="button" onClick={() => readPasted(text)} disabled={!parse} className={secondaryButton}>
           {parse || loadFailed ? "Read pasted rows" : "Loading…"}
         </button>
-        <span className="text-sm text-slate-500 dark:text-slate-400">or</span>
+        <span className="text-sm text-muted">or</span>
         {/* The label is the visible button; the file input inside it keeps the keyboard focus. */}
         <label
-          className={`${secondaryButton} cursor-pointer focus-within:ring-2 focus-within:ring-amber-500 ${parse && !reading ? "" : "pointer-events-none opacity-50"}`}
+          className={`${secondaryButton} cursor-pointer focus-within:ring-2 focus-within:ring-accent ${parse && !reading ? "" : "pointer-events-none opacity-50"}`}
         >
           Choose a file (.xlsx or .csv)
           <input
@@ -193,7 +193,7 @@ export default function SourcePicker({ where, onRead, onProblem, intro }: Source
           />
         </label>
         {reading && (
-          <span role="status" className="text-sm text-slate-600 dark:text-slate-400">
+          <span role="status" className="text-sm text-muted">
             Reading your file…
           </span>
         )}

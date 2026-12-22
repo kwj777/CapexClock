@@ -10,8 +10,8 @@ import { createClient } from "@/lib/supabase/client";
 import type { EmailSwitches } from "@/lib/supabase/database.types";
 import { isSignedOut } from "./read-back";
 
-const card = "rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900";
-const link = "text-amber-700 underline underline-offset-2 hover:text-amber-800 dark:text-amber-400";
+const card = "rounded-lg border border-line bg-card p-5";
+const link = "text-ink underline underline-offset-2 hover:decoration-2";
 
 /** Email settings in My properties: three switches for founding members. */
 export default function EmailSettings({ view }: { view: EmailSettingsView }) {
@@ -19,12 +19,12 @@ export default function EmailSettings({ view }: { view: EmailSettingsView }) {
   return (
     // The emails' "change your email settings" link points at this id.
     <section id="email-settings" aria-labelledby={headingId} className={`${card} mt-10`}>
-      <h2 id={headingId} className="text-lg font-semibold text-slate-950 dark:text-white">
+      <h2 id={headingId} className="text-lg font-semibold text-ink">
         Email settings
       </h2>
       {view.state === "member" && <Switches initial={view.switches} />}
       {view.state === "not_member" && (
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+        <p className="mt-2 text-sm text-muted">
           Replacement reminders, a yearly budget summary and a yearly condition report, made from the properties you
           save here, come with the{" "}
           <Link href="/pricing" className={link}>
@@ -34,7 +34,7 @@ export default function EmailSettings({ view }: { view: EmailSettingsView }) {
         </p>
       )}
       {view.state === "unavailable" && (
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+        <p className="mt-2 text-sm text-muted">
           Email settings aren&apos;t available right now. To change them, email {CONTACT_EMAIL}.
         </p>
       )}
@@ -75,7 +75,7 @@ function Switches({ initial }: { initial: EmailSwitches }) {
 
   return (
     <>
-      <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+      <p className="mt-1 text-sm text-muted">
         Sent to the email you sign in with, made from the properties you save here.
       </p>
       <ul className="mt-4 space-y-4">
@@ -84,28 +84,28 @@ function Switches({ initial }: { initial: EmailSwitches }) {
             <label className="flex items-start gap-3">
               <input
                 type="checkbox"
-                className="mt-1 size-4 accent-amber-600"
+                className="mt-1 size-4 accent-ink"
                 checked={switches[kind]}
                 onChange={(e) => void change(kind, e.target.checked)}
               />
               <span>
-                <span className="block font-medium text-slate-950 dark:text-white">{EMAIL_KIND_TEXT[kind].label}</span>
-                <span className="block text-sm text-slate-600 dark:text-slate-400">{EMAIL_KIND_TEXT[kind].when}</span>
+                <span className="block font-medium text-ink">{EMAIL_KIND_TEXT[kind].label}</span>
+                <span className="block text-sm text-muted">{EMAIL_KIND_TEXT[kind].when}</span>
               </span>
             </label>
           </li>
         ))}
       </ul>
-      <p role="status" className="mt-3 text-sm text-slate-600 empty:hidden dark:text-slate-400">
+      <p role="status" className="mt-3 text-sm text-muted empty:hidden">
         {saved ? "Saved." : ""}
       </p>
       {failed === "error" && (
-        <p role="alert" className="mt-3 text-sm text-red-700 dark:text-red-400">
+        <p role="alert" className="mt-3 text-sm text-alert">
           That change didn&apos;t save. Please try again.
         </p>
       )}
       {failed === "signed_out" && (
-        <p role="alert" className="mt-3 text-sm text-red-700 dark:text-red-400">
+        <p role="alert" className="mt-3 text-sm text-alert">
           You&apos;ve been signed out, so this wasn&apos;t changed.{" "}
           <Link href="/auth/sign-in?next=%2Fapp" className="font-semibold underline underline-offset-2">
             Sign in again

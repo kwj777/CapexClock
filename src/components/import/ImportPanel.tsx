@@ -212,24 +212,24 @@ export default function ImportPanel({ id, library, draft, onApply, onClose, wher
     <section
       id={id}
       aria-labelledby={headingId}
-      className="ph-no-capture mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5 dark:border-slate-700 dark:bg-slate-950/40"
+      className="ph-no-capture mt-5 rounded-lg border border-line bg-tint p-4 sm:p-5"
     >
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         {announcement}
       </p>
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <h3 id={headingId} className="text-base font-semibold text-slate-950 dark:text-white">
+        <h3 id={headingId} className="text-base font-semibold text-ink">
           Import from a spreadsheet
         </h3>
         <button type="button" onClick={onClose} className={secondaryButton}>
           Close
         </button>
       </div>
-      <p className="mt-1 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
+      <p className="mt-1 max-w-2xl text-sm text-muted">
         Copy your rows from Excel or Google Sheets, headings included, and paste them below. Or choose an Excel or CSV
         file. Your sheet is read in this browser and never uploaded.
       </p>
-      <p className="mt-1 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
+      <p className="mt-1 max-w-2xl text-sm text-muted">
         {/* The template page already offers the template, just above. */}
         {where !== "template_page" && (
           <>
@@ -252,27 +252,27 @@ export default function ImportPanel({ id, library, draft, onApply, onClose, wher
       )}
 
       {read && sheet && openedSheet && preview && plan && (
-        <div className="mt-6 space-y-6 border-t border-slate-200 pt-5 dark:border-slate-800">
+        <div className="mt-6 space-y-6 border-t border-line pt-5">
           {read.tabs.length > 1 && (
             <fieldset>
               <legend className={headingClass}>Which tab?</legend>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              <p className="mt-1 text-sm text-muted">
                 {usable > 1 ? "This file has more than one tab. Choose the one to import." : "We'll import the only tab with headings."}
                 {anyHidden && usable > 1 ? " Tabs hidden in your spreadsheet are marked hidden, and we start with one that isn't." : ""}
               </p>
               <div className="mt-2 flex flex-col gap-1.5">
                 {read.tabs.map((tab, i) => (
-                  <label key={i} className="flex items-start gap-2 text-sm text-slate-800 dark:text-slate-200">
+                  <label key={i} className="flex items-start gap-2 text-sm text-ink">
                     <input
                       type="radio"
                       name={`${baseId}-tab`}
                       checked={tabIndex === i}
                       disabled={typeof tabs[i] !== "object"}
                       onChange={() => showTab(tabs, i)}
-                      className="mt-0.5 h-4 w-4 shrink-0 accent-amber-500"
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
                     />
                     <span className="wrap-anywhere">
-                      {tab.name} <span className="text-slate-500 dark:text-slate-400">({tabNote(tab, tabs[i], tabRows[i] ?? null)})</span>
+                      {tab.name} <span className="text-muted">({tabNote(tab, tabs[i], tabRows[i] ?? null)})</span>
                     </span>
                   </label>
                 ))}
@@ -285,7 +285,7 @@ export default function ImportPanel({ id, library, draft, onApply, onClose, wher
               <label htmlFor={`${baseId}-building`} className={headingClass}>
                 Which building?
               </label>
-              <p id={`${baseId}-building-hint`} className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              <p id={`${baseId}-building-hint`} className="mt-1 text-sm text-muted">
                 This sheet has {preview.buildings.length} buildings.{" "}
                 {where === "editor" ? (
                   "A property holds one, so choose the one to import. To make a property of each, use Import on My properties."
@@ -295,7 +295,7 @@ export default function ImportPanel({ id, library, draft, onApply, onClose, wher
                     {accountsEnabled && (
                       <>
                         {" "}
-                        <Link href="/auth/sign-in?next=/app" className="font-medium text-amber-700 underline underline-offset-2 hover:text-amber-800 dark:text-amber-400">
+                        <Link href="/auth/sign-in?next=/app" className="font-medium text-ink underline underline-offset-2 hover:decoration-2">
                           Sign in free
                         </Link>{" "}
                         (no password) and import all {preview.buildings.length} buildings at once from My properties.
@@ -335,9 +335,9 @@ export default function ImportPanel({ id, library, draft, onApply, onClose, wher
             hasYearBuilt={hasYearBuilt}
           />
 
-          <div className="space-y-3 border-t border-slate-200 pt-4 dark:border-slate-800">
+          <div className="space-y-3 border-t border-line pt-4">
             {(details.fill.length > 0 || details.ask.length > 0 || (building?.notes.length ?? 0) > 0) && (
-              <div className="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">
+              <div className="space-y-1.5 text-sm text-ink">
                 {details.fill.length > 0 && <p>{fillText(details.fill)}</p>}
                 {details.ask.map((a) => (
                   <label key={a.field} className="flex items-start gap-2">
@@ -345,20 +345,20 @@ export default function ImportPanel({ id, library, draft, onApply, onClose, wher
                       type="checkbox"
                       checked={takesDetail(a.field)}
                       onChange={(e) => setDetailAnswers((d) => ({ ...d, [a.field]: e.target.checked }))}
-                      className="mt-0.5 h-4 w-4 shrink-0 accent-amber-500"
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
                     />
                     {askText(a)}
                   </label>
                 ))}
                 {building?.notes.map((n) => (
-                  <p key={n} className="text-amber-800 dark:text-amber-300">
+                  <p key={n} className="text-warn">
                     {n}
                   </p>
                 ))}
               </div>
             )}
             {summaryLines.length > 0 && (
-              <div className="rounded-lg bg-white p-3 text-sm text-slate-800 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-200 dark:ring-slate-800">
+              <div className="rounded-lg bg-card p-3 text-sm text-ink ring-1 ring-line">
                 {summaryLines.map((line) => (
                   <p key={line}>{line}</p>
                 ))}
@@ -379,7 +379,7 @@ export default function ImportPanel({ id, library, draft, onApply, onClose, wher
                         checked={removeMissing}
                         aria-describedby={`${baseId}-remove-hint`}
                         onChange={(e) => setRemoveMissing(e.target.checked)}
-                        className="mt-0.5 h-4 w-4 shrink-0 accent-amber-500"
+                        className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
                       />
                       {removeText(plan.missing)}
                     </label>
@@ -391,27 +391,27 @@ export default function ImportPanel({ id, library, draft, onApply, onClose, wher
               </div>
             )}
             {dup.names.length > 0 && (
-              <p className="rounded-lg bg-amber-50 p-3 text-sm wrap-anywhere text-amber-900 ring-1 ring-amber-200 dark:bg-amber-500/10 dark:text-amber-200 dark:ring-amber-500/30">
+              <p className="rounded-lg bg-tint p-3 text-sm wrap-anywhere text-ink">
                 {duplicateText(dup.names)}
               </p>
             )}
             {longList && (
-              <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200 dark:bg-amber-500/10 dark:text-amber-200 dark:ring-amber-500/30">
+              <p className="rounded-lg bg-tint p-3 text-sm text-ink">
                 {longList}
               </p>
             )}
             {(preview.counts.needsYou > 0 || unanswered > 0) && (
-              <p className="text-sm text-slate-600 dark:text-slate-400">{NEEDS_YOU_TEXT.beforeAdd}</p>
+              <p className="text-sm text-muted">{NEEDS_YOU_TEXT.beforeAdd}</p>
             )}
             {sheetYearBad && (
-              <p className="text-sm text-amber-800 dark:text-amber-300">Fix the year the sheet was last updated to add these rows.</p>
+              <p className="text-sm text-warn">Fix the year the sheet was last updated to add these rows.</p>
             )}
             <div className="flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={apply}
                 disabled={!canApply}
-                className="rounded-md bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-md bg-accent px-4 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {label ?? "Nothing to change"}
               </button>
@@ -419,7 +419,7 @@ export default function ImportPanel({ id, library, draft, onApply, onClose, wher
                 Cancel
               </button>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-muted">
               {plan.matched
                 ? "Rows with a CapexClock ID are changed in place. New rows go after the ones you already have."
                 : "Adding puts these rows after the ones you already have. It doesn't replace anything."}
