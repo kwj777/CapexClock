@@ -40,7 +40,7 @@ Here's how common winter and year-round costs usually sort out for planning.
 
 **Usually capital expenses**
 - Full roof tear-off and replacement
-- New furnace, boiler or heat pump
+- New [furnace](/lifespan/gas-furnace), [boiler](/lifespan/boiler) or heat pump
 - New water heater (tank or tankless)
 - Replacing an AC condenser or full split system
 - Replacing all windows in a unit
@@ -57,7 +57,7 @@ Here's how common winter and year-round costs usually sort out for planning.
 - Water heater flushing
 - Gutter and downspout cleaning
 
-These aren't tax categories, just a planning sort. Your preparer may classify some items differently, and that's fine. You can keep a column for their treatment separately.
+These aren't tax categories, just a planning sort. Your preparer may classify some items differently, and that's fine. You can keep a column for their treatment separately. For quick answers on rent, roofs and appliances, see [is it a capital expenditure?](/blog/capex-or-repair-is-rent-a-capital-expenditure)
 
 ## The gray areas
 

@@ -281,9 +281,9 @@ exports[`lifespan pages asphalt-shingle-roof 1`] = `
 exports[`lifespan pages boiler 1`] = `
 [
   "life 25 (20-30) per building",
-  "title How Long Does a Boiler Last? (20–30 Years) | CapexClock",
-  "description A boiler typically lasts 20 to 30 years. See when yours is likely due and what to set aside to replace it.",
-  "description with notes A boiler typically lasts 20 to 30 years. See what shortens its life, the signs it's near the end, and what to set aside to replace it.",
+  "title How Long Does a Boiler Last? Signs, Repair & Cost",
+  "description A boiler typically lasts 20 to 30 years, less with leaks and skipped service. See the signs it's done, when to repair it and what a new one costs.",
+  "description with notes A boiler typically lasts 20 to 30 years, less with leaks and skipped service. See the signs it's done, when to repair it and what a new one costs.",
   "drivers "how it was installed, how heavily it's used and how well it's maintained"",
   "[1900|1|1400] due 1925 range 1920-1930 left -101 monthly 4.666666666666667 now 1400 for 2051 counts null",
   "[1900|12|1100] due 1925 range 1920-1930 left -101 monthly 44 now 13200 for 2051 counts null",
@@ -865,9 +865,9 @@ exports[`lifespan pages flat-membrane-roof 1`] = `
 exports[`lifespan pages gas-furnace 1`] = `
 [
   "life 18 (15-20) per apartment",
-  "title How Long Does a Gas Furnace Last? (15–20 Years) | CapexClock",
-  "description A gas furnace typically lasts 15 to 20 years. See when yours is likely due and what to set aside to replace it.",
-  "description with notes A gas furnace typically lasts 15 to 20 years. See what shortens its life, the signs it's near the end, and what to set aside to replace it.",
+  "title How Long Does a Gas Furnace Last? Signs, Repair & Cost",
+  "description A gas furnace typically lasts 15 to 20 years, less with clogged filters. See the signs it's done, when to repair it and what a new one costs.",
+  "description with notes A gas furnace typically lasts 15 to 20 years, less with clogged filters. See the signs it's done, when to repair it and what a new one costs.",
   "drivers "how it was installed, how heavily it's used and how well it's maintained"",
   "[1900|1|1400] due 1918 range 1915-1920 left -108 monthly 6.481481481481482 now 1400 for 2044 counts null",
   "[1900|12|1100] due 1918 range 1915-1920 left -108 monthly 61.111111111111114 now 13200 for 2044 counts null",

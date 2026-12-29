@@ -2,6 +2,7 @@
 title: How to Build a 10-Year CapEx Plan for Your Rental Property
 description: A step-by-step way to turn your roofs, boilers and water heaters into a 10-year capital plan and a monthly per-unit reserve, before the new year starts.
 date: 2026-12-22
+updated: 2026-12-29
 ---
 
 The last week of December is a good time to look further ahead than next month's rent roll. The holidays slow things down, tenants are mostly settled, and January is when a lot of owners set their numbers for the year.
@@ -35,7 +36,7 @@ If you'd rather not set up columns from scratch, the [capex spreadsheet template
 
 For each row, add two more columns: **expected replacement year** and **estimated cost**.
 
-For the replacement year, take the install year and add a typical lifespan for that system. The [lifespan reference](/lifespan) lists common ranges for roofs, HVAC and water heaters. Then adjust for what you know: a water heater in an area with hard water, or a furnace that's been nursed along with repairs, probably sits on the short end.
+For the replacement year, take the install year and add a typical lifespan for that system. The [lifespan reference](/lifespan) lists common ranges for roofs, HVAC and water heaters, including [gas furnaces](/lifespan/gas-furnace) and [boilers](/lifespan/boiler). Then adjust for what you know: a water heater in an area with hard water, or a furnace that's been nursed along with repairs, probably sits on the short end.
 
 For cost, use your own numbers wherever possible. A recent quote, an invoice from a similar job, or a call to the contractor you already use will beat any national average. Costs vary a lot by region and building, so a rough local figure is more useful than a precise one from somewhere else.
 

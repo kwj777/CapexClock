@@ -154,6 +154,16 @@ export const MAX_DESCRIPTION_LENGTH = 155;
  * dashboard still shows; one that no longer fits falls back to the generated text.
  */
 const SEARCH_OVERRIDES: Record<string, { title: string; description: (item: LibraryComponent) => string }> = {
+  boiler: {
+    title: "How Long Does a Boiler Last? Signs, Repair & Cost",
+    description: (item) =>
+      `A boiler typically lasts ${item.lifeLow} to ${item.lifeHigh} years, less with leaks and skipped service. See the signs it's done, when to repair it and what a new one costs.`,
+  },
+  "gas-furnace": {
+    title: "How Long Does a Gas Furnace Last? Signs, Repair & Cost",
+    description: (item) =>
+      `A gas furnace typically lasts ${item.lifeLow} to ${item.lifeHigh} years, less with clogged filters. See the signs it's done, when to repair it and what a new one costs.`,
+  },
   "laminate-countertops": {
     title: "How Long Do Laminate Countertops Last? Signs, Care & Cost",
     description: (item) =>

@@ -2,7 +2,7 @@
 title: How long do roofs, HVAC and water heaters last in a rental?
 description: Typical lifespans for the big-ticket systems in a rental property, why your building may not match the average, and how to use the numbers to plan replacements.
 date: 2026-11-17
-updated: 2026-12-21
+updated: 2026-12-29
 answer: Typical ranges in a rental: an asphalt shingle roof lasts about 20 to 25 years, a gas furnace 15 to 20, central AC 12 to 15, a boiler 20 to 30 and a tank water heater 8 to 12. Climate, water quality, install quality, maintenance and tenant turnover move yours up or down, so treat them as a starting point.
 ---
 
@@ -22,10 +22,10 @@ These are common ranges, in years. Your building may land outside them, and the 
 
 ### Heating and cooling
 
-- **Gas furnace:** about 15 to 20
+- **[Gas furnace](/lifespan/gas-furnace):** about 15 to 20
 - **Central AC or condenser:** about 12 to 15
 - **Heat pump:** about 12 to 15
-- **Boiler:** about 20 to 30
+- **[Boiler](/lifespan/boiler):** about 20 to 30
 
 ### Plumbing
 

@@ -2,7 +2,7 @@
 title: How Much to Set Aside for CapEx on a Rental (5% or 10%?)
 description: Is 5% or 10% of rent enough for CapEx? Work out a monthly reserve from your roof, HVAC and water heater instead, with a worked example and free calculator.
 date: 2026-11-10
-updated: 2026-12-21
+updated: 2026-12-29
 answer: There's no single right percentage. 5% or 10% of rent and $100 a door are rules of thumb that can over-save on a newer building and badly under-save on an older one. For your own number, take each system's replacement cost, spread it over the months until it's due, and add the lines up.
 ---
 
@@ -74,7 +74,7 @@ How much should you set aside? Enough to cover each system's replacement by the 
 
 ## Common questions
 
-**Is CapEx the same as maintenance?** No. Maintenance is the steady stream of small repairs. CapEx is the big, occasional replacements: roof, HVAC, water heaters, appliances, flooring. Budget them separately so a repair-heavy month doesn't eat the roof money.
+**Is CapEx the same as maintenance?** No. Maintenance is the steady stream of small repairs. CapEx is the big, occasional replacements: roof, HVAC, water heaters, appliances, flooring. Budget them separately so a repair-heavy month doesn't eat the roof money. Not sure which is which? See [CapEx or repair](/blog/capex-or-repair-is-rent-a-capital-expenditure).
 
 **Should my CapEx budget include inflation?** You can keep it simple by working in today's dollars and updating your costs once a year from new quotes. That's how the CapexClock calculator works.
 

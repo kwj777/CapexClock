@@ -14,7 +14,7 @@ export const PAGE_UPDATED = {
   "/reserve-calculator": "2026-12-22",
   "/capex-spreadsheet-template": "2026-12-22",
   "/lifespan": "2026-12-22",
-  "/lifespan/*": "2026-12-22",
+  "/lifespan/*": "2026-12-29",
   "/pricing": "2026-12-22",
   "/about": "2026-12-22",
   "/capexclock-vs-spreadsheet": "2026-12-22",

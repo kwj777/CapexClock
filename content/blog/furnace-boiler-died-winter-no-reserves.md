@@ -2,6 +2,7 @@
 title: Furnace or Boiler Died in Winter and No Reserves? What to Do
 description: A calm plan for landlords when a rental's heat fails in winter with no capex reserves: keep tenants safe, fund the fix, then rebuild your reserve.
 date: 2026-12-15
+updated: 2026-12-29
 ---
 
 It's mid-December, the first real cold snap arrives, and a tenant texts at 11 p.m.: no heat. The furnace or boiler is done. You check your accounts and there's no capex reserve, or not one big enough to cover a replacement.
@@ -33,7 +34,7 @@ A few questions worth asking:
 - If I repair now, what's likely to fail next?
 - Is the current unit sized correctly for the building?
 
-If the unit is near or past its expected life, a large repair is often money spent on equipment you'll replace soon anyway. If it's mid-life with one bad part, repair usually makes sense. Get a second quote on any replacement if your local code and the temperature allow you a few days. You can check typical lifespans for heating equipment on our [lifespan page](/lifespan).
+If the unit is near or past its expected life, a large repair is often money spent on equipment you'll replace soon anyway. If it's mid-life with one bad part, repair usually makes sense. Get a second quote on any replacement if your local code and the temperature allow you a few days. You can check the typical lifespan and replacement cost of a [gas furnace](/lifespan/gas-furnace) or a [boiler](/lifespan/boiler), or see the full [lifespan chart](/lifespan).
 
 ## How to pay for it without reserves
 
