@@ -14,7 +14,7 @@ import {
 } from "../phrasing";
 
 const bySlug = (s: string) => COMPONENT_LIBRARY.find((c) => c.slug === s)!;
-const HAND_WRITTEN = new Set(["laminate-countertops"]);
+const HAND_WRITTEN = new Set(["boiler", "gas-furnace", "laminate-countertops"]);
 const added = (name: string, category = "Other"): LibraryComponent => ({
   slug: "new-thing",
   category,
@@ -130,8 +130,19 @@ describe("lifespan titles and descriptions", () => {
     expect(lifespanDescription({ ...item, lifeLow: 12, lifeHigh: 18 }, true)).toContain("last 12 to 18 years");
   });
 
+  it("uses the hand-written titles and descriptions for the boiler and gas furnace", () => {
+    expect(lifespanTitle(bySlug("boiler"))).toBe("How Long Does a Boiler Last? Signs, Repair & Cost");
+    expect(lifespanDescription(bySlug("boiler"), true)).toBe(
+      "A boiler typically lasts 20 to 30 years, less with leaks and skipped service. See the signs it's done, when to repair it and what a new one costs.",
+    );
+    expect(lifespanTitle(bySlug("gas-furnace"))).toBe("How Long Does a Gas Furnace Last? Signs, Repair & Cost");
+    expect(lifespanDescription(bySlug("gas-furnace"), true)).toBe(
+      "A gas furnace typically lasts 15 to 20 years, less with clogged filters. See the signs it's done, when to repair it and what a new one costs.",
+    );
+  });
+
   it("adds the brand only when it fits and falls back to a shorter form", () => {
-    expect(lifespanTitle(bySlug("boiler"))).toBe("How Long Does a Boiler Last? (20–30 Years) | CapexClock");
+    expect(lifespanTitle(bySlug("heat-pump"))).toBe("How Long Does a Heat Pump Last? (12–15 Years) | CapexClock");
     expect(lifespanTitle(bySlug("tank-water-heater"))).toBe("How Long Does a Tank Water Heater Last? (8–12 Years)");
     expect(lifespanTitle(bySlug("luxury-vinyl-plank"))).toBe("Luxury Vinyl Plank Flooring Lifespan: 15–25 Years");
     expect(lifespanTitle(added("Smoke detectors"))).toBe("How Long Do Smoke Detectors Last? (20–30 Years) | CapexClock");
@@ -159,8 +170,8 @@ describe("lifespan titles and descriptions", () => {
   });
 
   it("only promises the factors and signs when the page has them", () => {
-    expect(lifespanDescription(bySlug("boiler"), true)).toBe(
-      "A boiler typically lasts 20 to 30 years. See what shortens its life, the signs it's near the end, and what to set aside to replace it.",
+    expect(lifespanDescription(bySlug("heat-pump"), true)).toBe(
+      "A heat pump typically lasts 12 to 15 years. See what shortens its life, the signs it's near the end, and what to set aside to replace it.",
     );
     const bare = lifespanDescription(added("Smoke detectors"), false);
     expect(bare).toBe(

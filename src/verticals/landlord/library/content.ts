@@ -45,6 +45,11 @@ export const LIFESPAN_NOTES: Record<string, LifespanNotes> = {
     safety: "A cracked heat exchanger can leak carbon monoxide. If a CO alarm goes off or you smell gas, get everyone outside and call 911. If a technician finds a crack, shut the furnace off and call a licensed HVAC pro now.",
     rental: "Tenants rarely change filters on time, and a clogged filter is one of the most common reasons a furnace works harder and fails early. Change filters on a schedule yourself, or at every inspection.",
     repairOrReplace: "Igniters, flame sensors and blower motors are routine repairs. A common rule of thumb: if a repair costs more than about half the price of a new furnace and the furnace is past the middle of its life, replace it. A cracked heat exchanger usually means replacement.",
+    care: "Change or clean the filter on the schedule in the manual, and keep supply and return vents clear of furniture. Have a licensed HVAC pro service the furnace every year before the heating season, including the burners, blower, venting and heat exchanger. Write down the install date and each repair, so you can see when calls are getting closer together.",
+    compare: {
+      heading: "Gas furnace vs heat pump or boiler in a rental",
+      text: "A furnace in each apartment means one failure leaves one tenant without heat, but you have several units to track and replace. A heat pump also cools, so it can replace the furnace and the AC together, though it runs all year and typically doesn't last as long. A central boiler typically lasts longer than a furnace, but it's one large bill, and when it stops the whole building is cold.",
+    },
   },
   "central-ac": {
     factors: ["Coil cleaning and filter changes", "Coastal salt air or heavy dust", "Correct refrigerant charge", "Runtime in hot climates"],
@@ -65,6 +70,11 @@ export const LIFESPAN_NOTES: Record<string, LifespanNotes> = {
     safety: "A gas or oil boiler can leak carbon monoxide. If a CO alarm goes off or you smell gas, get everyone outside and call 911. If you see soot, a yellow, flickering flame or a relief valve that drips or sprays, shut the boiler off and call a licensed pro now.",
     rental: "One boiler heats every apartment, so a failure in winter is a building-wide emergency. Annual service and a relationship with a boiler company before you need one matter more here than with any single-unit system.",
     repairOrReplace: "Pumps, valves and controls are routine repairs that keep an older boiler going for years. Leaking sections or a failed heat exchanger on an old boiler usually mean it's time to replace, ideally planned for summer.",
+    care: "Have a licensed boiler company service it every year before the heating season, including the burners, controls, venting and relief valve. Find and fix leaks quickly: a system that keeps taking on fresh water also takes on oxygen and minerals that corrode it from the inside. Ask whether your system needs water treatment, and keep a log of the pressure, each repair and each time water is added.",
+    compare: {
+      heading: "Boiler vs a furnace in each apartment",
+      text: "A boiler typically lasts longer than a gas furnace, and there's only one to service. The trade-off is that it's one large bill, and one failure takes out the heat for the whole building. Separate furnaces spread the cost and the risk across apartments, but switching usually means adding ductwork and gas lines, so in a building with radiators a new boiler is often the simpler swap.",
+    },
   },
   "tank-water-heater": {
     factors: ["Water hardness: sediment builds up in the tank", "Flushing the tank and checking the anode rod", "Temperature setting and demand", "Installation in unheated spaces"],

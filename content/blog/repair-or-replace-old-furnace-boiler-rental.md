@@ -2,6 +2,7 @@
 title: Repair or Replace an Old Furnace or Boiler in a Rental?
 description: A calm, step-by-step way to decide whether to repair or replace an aging furnace or boiler in a rental, especially when it fails in the middle of winter.
 date: 2026-12-08
+updated: 2026-12-29
 ---
 
 It's December, the heating season is in full swing, and a tenant calls to say the heat is out. The technician fixes it, or quotes a repair, and then says the line every landlord eventually hears: "Honestly, this unit is getting old. You might want to think about replacing it."
@@ -16,7 +17,7 @@ Before any rule of thumb, get three pieces of information written down. Most bad
 2. **The repair quote, in writing.** Ask what failed, what the repair includes, and whether the technician expects other parts to fail soon.
 3. **The repair history.** How many service calls in the last two or three years? A unit that has needed one repair in a decade is different from one that needs a visit every winter.
 
-With those three facts, you can compare the system's age to its typical lifespan. You can look up typical ranges for furnaces and boilers at /lifespan. Boilers often outlast furnaces, but the range for both is wide and depends on maintenance, water quality and how hard the system works.
+With those three facts, you can compare the system's age to its typical lifespan. See [how long a gas furnace lasts](/lifespan/gas-furnace) and [how long a boiler lasts](/lifespan/boiler), with typical costs and the signs each is near the end. Boilers often outlast furnaces, but the range for both is wide and depends on maintenance, water quality and how hard the system works.
 
 ## Rules of thumb, and where they break
 

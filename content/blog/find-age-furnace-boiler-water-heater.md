@@ -2,6 +2,7 @@
 title: How to Find the Age of a Furnace, Boiler or Water Heater
 description: A practical guide for landlords to find how old the heating equipment and water heaters in each rental are, using labels, serial numbers, and paperwork.
 date: 2026-12-01
+updated: 2026-12-29
 ---
 
 December is when heating equipment does its hardest work. Furnaces and boilers run for long stretches, and water heaters take in colder water and work harder to warm it. If one of them is near the end of its life, winter is a likely time for it to fail.
@@ -84,6 +85,6 @@ A simple way to sort what you found:
 
 Water heaters in multiple units often share a similar age if they were installed during the same renovation. That can mean several replacements land close together, which is worth knowing before it happens.
 
-You can check typical ranges for each system on our [lifespan reference](/lifespan). If you'd rather not do the math by hand, CapexClock takes the ages you've gathered and lays out a 10-year replacement forecast for each building, along with the reserve amount that schedule implies.
+You can check the typical range for a [gas furnace](/lifespan/gas-furnace), [boiler](/lifespan/boiler) or [water heater](/lifespan/tank-water-heater), or see every system on our [lifespan reference](/lifespan). If you'd rather not do the math by hand, CapexClock takes the ages you've gathered and lays out a 10-year replacement forecast for each building, along with the reserve amount that schedule implies.
 
 Whichever way you track it, a short walk-through this month with a phone camera can save you from finding out a boiler's age the hard way in January.
