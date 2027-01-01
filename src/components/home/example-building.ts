@@ -30,11 +30,11 @@ export interface ExampleBuilding {
 
 /**
  * The building drawn on the home page: the calculator's own "Load an example" list, put through
- * the same forecast. A visitor who loads the example sees these figures, and they move on with
- * the calendar.
+ * the same forecast. A visitor who loads the example sees these figures. Its years move on with
+ * the calendar, so the amounts stay the same.
  */
 export function exampleBuilding(currentYear: number): ExampleBuilding {
-  const draft = exampleDraft();
+  const draft = exampleDraft(currentYear);
   const { forecast, components } = forecastDraft(draft, currentYear);
   const statuses = rowStatuses(components, forecast);
   const componentById = new Map(components.map((c) => [c.id, c]));

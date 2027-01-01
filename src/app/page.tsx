@@ -81,7 +81,7 @@ const FAQ = [
   { q: "Is it free?", a: "Yes. The calculator, saved properties and exports are free." },
   {
     q: "Who is it for?",
-    a: "Landlords with anything from a single rental to about 50 units. It works for bigger portfolios too.",
+    a: "Self-managing landlords with anything from a single rental to 100 or more units.",
   },
   { q: "Do I need to connect my accounting software?", a: "No." },
   {

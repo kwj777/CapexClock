@@ -547,7 +547,7 @@ function CalculatorBody({
   }
 
   function loadExample() {
-    replaceDraft(exampleDraft(), "example");
+    replaceDraft(exampleDraft(startYear), "example");
     announce(hasEntries(draft) ? "Loaded the example in place of your entries. Undo brings them back." : "Loaded the example.");
     markStarted("example");
   }
