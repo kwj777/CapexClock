@@ -7,7 +7,7 @@ describe("the home page's example building", () => {
   it("shows what the calculator's example shows", () => {
     for (const year of [2026, 2027, 2031]) {
       const building = exampleBuilding(year);
-      const { forecast } = forecastDraft(exampleDraft(), year);
+      const { forecast } = forecastDraft(exampleDraft(year), year);
       expect(building.perUnit).toBe(roundUpReserve(forecast.monthlyReservePerUnit!));
       expect(building.neededNow).toBe(forecast.neededNow);
       expect(building.years.map((y) => y.total)).toEqual(forecast.years.map((y) => y.total));
@@ -29,10 +29,12 @@ describe("the home page's example building", () => {
     expect(building.biggest).toEqual({ year: 2030, total: 88400 });
   });
 
-  it("moves on with the calendar", () => {
-    const next = exampleBuilding(2027).systems;
-    expect(next.find((s) => s.slug === "tank-water-heater")).toMatchObject({ due: "Overdue", yearsLeft: 0 });
-    expect(next.find((s) => s.slug === "asphalt-shingle-roof")).toMatchObject({ due: "2030", yearsLeft: 3 });
+  it("moves its years on with the calendar and keeps its amounts", () => {
+    for (const year of [2026, 2027, 2031]) {
+      const building = exampleBuilding(year);
+      expect([building.year, building.perUnit, building.neededNow]).toEqual([year, 224, 30000]);
+      expect(building.systems.map((s) => s.due)).toEqual(["Overdue", year, year + 1, year + 2, year + 4, year + 4].map(String));
+    }
   });
 
   it("puts a badge on every system", () => {

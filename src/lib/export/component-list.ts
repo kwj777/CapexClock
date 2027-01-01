@@ -98,11 +98,11 @@ const EXAMPLE_DETAILS: Record<string, Partial<DraftRow>> = {
   "gas-furnace": { installYearIsGuess: true, condition: "fair" },
   "tank-water-heater": { condition: "good", notes: "40 gallon, gas" },
   refrigerator: { notes: "Original to the building, as far as we know" },
-  // No Replace now here: the example should forecast the same as the calculator's Load an example.
+  // No Replace now here: the example should forecast the same as exampleDraft().
   carpet: { condition: "poor" },
 };
 
-/** The example building, as a filled-in template: the same one the calculator's Load an example shows. */
+/** The example building, as a filled-in template: the calculator's example with its years as written. */
 export function exampleRows(): DraftRow[] {
   return exampleDraft().rows.map((r) => ({ ...r, ...(r.librarySlug ? EXAMPLE_DETAILS[r.librarySlug] : undefined) }));
 }
