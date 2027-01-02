@@ -16,7 +16,7 @@ export const PAGE_UPDATED = {
   "/lifespan": "2026-12-22",
   "/lifespan/*": "2026-12-29",
   "/pricing": "2026-12-22",
-  "/about": "2026-12-22",
+  "/about": "2027-01-02",
   "/capexclock-vs-spreadsheet": "2026-12-22",
 } as const satisfies Record<string, string>;
 

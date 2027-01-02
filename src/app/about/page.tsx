@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESC
 
 // The page's opening answer, 40 to 60 words so an assistant can quote it whole. Only facts the
 // site states elsewhere, and only what Kevin says about himself on lunarwebstudio.com/about.
-const ANSWER = `CapexClock is a free CapEx forecasting tool for landlords with anything from one rental to about 50 units. ${AUTHOR.name} builds and runs it through ${AUTHOR.studio.name}, a small ${LEGAL_STATE} software studio. It turns each building's components and install years into a 10-year replacement forecast and a monthly reserve per unit.`;
+const ANSWER = `CapexClock is a free CapEx forecasting tool for landlords with anything from one rental to 100 or more units. ${AUTHOR.name} builds and runs it through ${AUTHOR.studio.name}, a small ${LEGAL_STATE} software studio. It turns each building's components and install years into a 10-year replacement forecast and a monthly reserve per unit.`;
 
 const pageJsonLd = {
   ...webPageJsonLd({ page: "/about", name: TITLE, description: DESCRIPTION, type: "AboutPage" }),
